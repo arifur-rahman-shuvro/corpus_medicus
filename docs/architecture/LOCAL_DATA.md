@@ -1,8 +1,10 @@
 # Local Data and Backup
 
-**Task:** CM-107 · **Status:** Proposed (G1)
+**Task:** CM-107 · **Status:** Implemented in Phase 5 (`src/core/store/`, `src/engines/backup.ts`)
 
-## Database `corpus-medica.v1` (Dexie)
+## Database `corpus-medica.v1` (IndexedDB)
+
+Every record has `updated` (milliseconds). Mastery is computed from attempts when shown, not stored. History rows use one ID per page per hour so that backups merge cleanly. Search history arrives with Phase 6.
 
 | Table | Key | Holds |
 |---|---|---|
@@ -10,9 +12,8 @@
 | bookmarks | targetId | created |
 | highlights | uuid | targetId, quoted text, context, colour |
 | progress | targetId | state, last visit |
-| history | auto | targetId, time (kept 180 days) |
+| history | page and hour | targetId, time (kept 180 days) |
 | attempts | uuid | see assessment engine |
-| mastery | conceptId | state, estimate, reason (rebuildable) |
 | cards | cardId | schedule state |
 | reviews | uuid | cardId, rating, time, algorithm version |
 | journal | uuid | date, text |

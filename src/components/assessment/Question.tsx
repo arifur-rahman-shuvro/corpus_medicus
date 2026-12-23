@@ -1,5 +1,7 @@
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useRef, useState, type ReactNode } from 'react';
 import type { Question as Model } from '../../core/content/questions';
+import { addCard, recordAttempt } from '../../core/store/records';
+import type { Confidence } from '../../engines/mastery';
 import { move, score, scrambled, shuffle, type Response, type Result } from '../../engines/assessment';
 
 interface Props {
@@ -7,9 +9,11 @@ interface Props {
   image?: { src: string; alt: string } | undefined;
   /** Fixes option order so the server and browser render the same page. */
   seed?: number;
+  mode?: 'practice' | 'review';
+  onSaved?: () => void;
 }
 
-export default function Question({ question: q, image, seed = 1 }: Props) {
+export default function Question({ question: q, image, seed = 1, mode = 'practice', onSaved }: Props) {
   const name = useId();
   const [truth, setTruth] = useState<Record<string, boolean>>({});
   const [picks, setPicks] = useState<string[]>([]);
@@ -18,8 +22,20 @@ export default function Question({ question: q, image, seed = 1 }: Props) {
   const [revealed, setRevealed] = useState(false);
   const [result, setResult] = useState<Result>();
   const done = result !== undefined;
+  const [confidence, setConfidence] = useState<Confidence>();
+  const [saved, setSaved] = useState('');
+  const started = useRef(0);
 
-  const submit = (response: Response) => setResult(score(q, response));
+  const submit = (response: Response) => {
+    const marked = score(q, response);
+    setResult(marked);
+    const seconds = started.current ? Math.round((Date.now() - started.current) / 1000) : 0;
+    const attempt = { questionId: q.id, questionVersion: q.version, conceptIds: q.conceptIds, difficulty: q.difficulty, score: marked.score, selfRated: marked.selfRated, confidence, seconds, mode };
+    recordAttempt(attempt, response.kind === 'card' ? response.value : undefined).then(
+      () => { setSaved('Saved on this device.'); onSaved?.(); },
+      () => setSaved('Your browser did not let the app save this answer.'),
+    );
+  };
   const reset = () => {
     setTruth({});
     setPicks([]);
@@ -27,6 +43,9 @@ export default function Question({ question: q, image, seed = 1 }: Props) {
     setOrder('items' in q ? scrambled(q.items, seed) : []);
     setRevealed(false);
     setResult(undefined);
+    setConfidence(undefined);
+    setSaved('');
+    started.current = 0;
   };
   const tick = (id: string) => (done && id in result.parts ? (result.parts[id] ? ' ✓ right' : ' ✗ wrong') : '');
   const check = (response: Response, ready: boolean) =>
@@ -179,16 +198,33 @@ export default function Question({ question: q, image, seed = 1 }: Props) {
   }
 
   return (
-    <article className="question" aria-labelledby={`${name}-stem`}>
+    <article className="question" aria-labelledby={`${name}-stem`} onPointerDown={() => (started.current ||= Date.now())}>
       <h3 id={`${name}-stem`}>{q.stem}</h3>
       {image && <img src={image.src} alt={image.alt} />}
+      {!done && !['short-answer', 'viva', 'flashcard'].includes(q.format) && (
+        <label className="stack">
+          <span>How sure are you? (optional)</span>
+          <select value={confidence ?? ''} onChange={(e) => setConfidence((e.target.value || undefined) as Confidence | undefined)}>
+            <option value="">Not saying</option>
+            <option value="low">Not sure</option>
+            <option value="medium">Fairly sure</option>
+            <option value="high">Very sure</option>
+          </select>
+        </label>
+      )}
       {body}
       <div aria-live="polite">
         {done && (
           <div className="notice">
             <p><strong>{result.selfRated ? 'Your own rating' : 'Score'}: {Math.round(result.score * 100)}%</strong></p>
             <p>{q.explanation}</p>
-            <button type="button" onClick={reset}>Try again</button>
+            <p className="muted">{saved}</p>
+            <div className="row">
+              <button type="button" onClick={reset}>Try again</button>
+              {q.format !== 'flashcard' && result.score === 1 && (
+                <button type="button" onClick={() => addCard(q.id).then(() => { setSaved('Added to revision.'); onSaved?.(); })}>Add to revision</button>
+              )}
+            </div>
           </div>
         )}
       </div>

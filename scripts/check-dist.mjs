@@ -6,7 +6,8 @@ import { gzipSync } from 'node:zlib';
 
 const dist = 'dist';
 const base = '/corpus_medicus/';
-const limits = { '.js': 100 * 1024, '.css': 40 * 1024 };
+// The script budget is per page, so tests/e2e/budget.spec.ts measures what each page really downloads.
+const limits = { '.css': 40 * 1024 };
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);

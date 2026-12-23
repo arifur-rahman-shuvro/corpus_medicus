@@ -9,7 +9,7 @@ const parts = [
 ---
 <Base noindex title="Tool demo">
   <h1>Tool demo</h1>
-  <p class="notice"><strong>Test data only.</strong> Bicycles, shapes and tea: nothing here is medical content. Nothing you enter is saved.</p>
+  <p class="notice"><strong>Test data only.</strong> Bicycles, shapes and tea: nothing here is medical content. Answers and notes are saved on this device only, and you can delete them in <a href={withBase('my-learning')}>your learning space</a>.</p>
   <ul class="cards">
     {parts.map(([path, title, text]) => (
       <li><a href={withBase(path)}><h3>{title}</h3><p>{text}</p></a></li>

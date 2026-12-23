@@ -49,6 +49,10 @@ export const links = [
 ];
 export const linkNames = { pedals: 'Pedals', chain: 'Chain', wheel: 'Back wheel' };
 
+export const demoConcepts = { 'concept.demo': 'Demo: shapes and everyday things' };
+export const demoPages = { 'topic.demo': 'demo/topic' };
+export const demoTitles = { 'topic.demo': 'Demo topic: how a bicycle moves' };
+
 const common = {
   schemaVersion: 1 as const,
   version: 1,

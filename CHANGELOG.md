@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-24
+
+- Bookmarks, notes, highlights, progress, history and journal, saved on the device.
+- Answer history, mastery states with reasons and FSRS revision.
+- Backup export, checked import (merge or replace) and delete-all.
+- Script budget now measured per page in the browser.
+
 ## 0.3.0 — 2026-12-24
 
 - Topic pages with citations, references and status notices.

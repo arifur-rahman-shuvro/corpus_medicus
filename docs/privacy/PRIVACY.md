@@ -1,6 +1,6 @@
 # Privacy and Security
 
-**Task:** CM-107 · **Status:** Proposed (G1)
+**Task:** CM-107 · **Status:** Approved (G1); local data handling implemented in Phase 5
 
 - No accounts, analytics, advertising, cookies or third-party requests at runtime.
 - Study data stays in the browser and leaves only in a file the learner exports.

@@ -1,0 +1,25 @@
+---
+import { join } from 'node:path';
+import Base from '../layouts/Base.astro';
+import Dashboard from '../components/study/Dashboard';
+import { loadContent } from '../core/content/load';
+import { isVisible, publishedTopics } from '../core/content/schema';
+import { withBase } from '../core/urls';
+import { demoConcepts, demoPages, demoTitles, questions as demo } from '../demo/data';
+
+const { records } = loadContent(join(process.cwd(), 'src/content'));
+const questions = [...records.assessments.filter((q) => isVisible(q.status)), ...demo];
+const pages = {
+  ...Object.fromEntries(publishedTopics(records.topics).map((t) => [t.id, `topics/${t.id.slice('topic.'.length)}`])),
+  ...demoPages,
+};
+const titles = { ...Object.fromEntries(records.topics.map((t) => [t.id, t.title])), ...demoTitles };
+const concepts = { ...Object.fromEntries(records.concepts.map((c) => [c.id, c.name])), ...demoConcepts };
+const image = { src: withBase('images/demo-shapes.svg'), alt: 'Three outlined shapes numbered 1 to 3, from left to right.' };
+---
+<Base title="Personal Learning Space" current="my-learning">
+  <h1>Personal Learning Space</h1>
+  <p class="lead">Your study record, kept only on this device.</p>
+  <noscript><p>Saving your work needs JavaScript.</p></noscript>
+  <Dashboard questions={questions} pages={pages} titles={titles} concepts={concepts} image={image} client:load />
+</Base>
