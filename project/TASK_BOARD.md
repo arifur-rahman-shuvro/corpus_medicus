@@ -1,14 +1,23 @@
 # Project Task Board
 
-This is the durable high-level task index. Detailed tasks should link to GitHub Issues or phase-plan documents when those are introduced.
+High-level index. Task IDs are defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md).
 
 | ID | Task | Phase | Status | Priority |
 |---|---|---:|---|---|
-| CM-001 | Complete discovery and technical audit | 0 | Ready for planning | Critical |
-| CM-002 | Produce detailed master roadmap | 0 | Pending | Critical |
-| CM-003 | Obtain owner approval for roadmap | 0 | Awaiting approval | Critical |
-| CM-004 | Finalize product and architecture specifications | 1 | Blocked by CM-003 | High |
-| CM-005 | Implement application foundation | 2 | Not started | High |
+| CM-001 | Audit repository and requirements | 0 | Completed | Critical |
+| CM-002 | Evaluate technology with a disposable trial | 0 | Completed | Critical |
+| CM-003 | Architecture, structure, risks and roadmap | 0 | In Review | Critical |
+| CM-004 | Owner approval of roadmap | 0 | Awaiting Approval | Critical |
+| CM-101–109 | Specifications and decisions | 1 | Blocked by CM-004 | High |
+| CM-201–207 | Application foundation | 2 | Backlog | High |
+| CM-301–306 | Content engine | 3 | Backlog | High |
+| CM-401–407 | Learning engines | 4 | Backlog | High |
+| CM-501–506 | Personal learning | 5 | Backlog | High |
+| CM-601–605 | Search and offline | 6 | Backlog | High |
+| CM-701–707 | Learning environments | 7 | Backlog | Medium |
+| CM-801–805 | Quality | 8 | Backlog | High |
+| CM-901–903 | Release | 9 | Backlog | High |
+| CM-1001–1003 | Validation topics | 10 | Backlog | Medium |
 
 ## Status definitions
 

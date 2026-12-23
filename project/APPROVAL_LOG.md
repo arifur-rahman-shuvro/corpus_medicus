@@ -16,6 +16,11 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 
 ## Current recorded approvals
 
-No implementation roadmap or application architecture approval is recorded in this file yet.
+### DEC-2026-12-23-001 — Roadmap 1.0, architecture and recommended decisions
 
-The product direction and constraints described in the project specifications are treated as supplied requirements, but the detailed implementation roadmap remains subject to explicit review and approval.
+- **Date:** 2026-12-23
+- **Decision:** Approved. Owner's words, in chat: "Everything approved, start building".
+- **Scope:** G0: roadmap 1.0, proposed architecture and technology choices; open decisions D-02, D-03, D-04, D-06 (keep the current address for preview), D-07 and D-08 as recommended.
+- **Constraints:** Follow phase order. Specifications (Phase 1) need their own approval (G1) before application code. D-05 (medical reviewer) has no default and stays open.
+- **Affected:** Master roadmap, open decisions, Phase 1 onwards.
+- **Follow-up actions:** Merge pull request #1; start Phase 1.
