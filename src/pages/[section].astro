@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { sections, type Section } from '../config/sections';
+import { withBase } from '../core/urls';
+
+export function getStaticPaths() {
+  return sections.map((section) => ({ params: { section: section.slug }, props: { section } }));
+}
+interface Props {
+  section: Section;
+}
+const { section } = Astro.props;
+---
+<Base title={section.title} description={section.summary} current={section.slug}>
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  <div class="notice">
+    <p><strong>Not built yet.</strong> {section.planned}</p>
+    <p>Planned for build phase {section.phase}.</p>
+  </div>
+  <p><a href={withBase('')}>Back to Home</a></p>
+</Base>

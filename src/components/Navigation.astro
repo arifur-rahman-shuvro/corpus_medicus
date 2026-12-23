@@ -1,0 +1,44 @@
+---
+import { sections } from '../config/sections';
+import { withBase } from '../core/urls';
+
+interface Props {
+  current?: string | undefined;
+}
+const { current } = Astro.props;
+const here = (slug: string) => (current === slug ? ('page' as const) : undefined);
+const all = [
+  { slug: '', title: 'Home', short: 'Home' },
+  ...sections,
+  { slug: 'settings', title: 'Settings', short: 'Settings' },
+];
+const primary = [all[0]!, ...sections.filter((s) => s.primary)];
+---
+<nav class="side" aria-label="Main">
+  <ul>
+    {all.map((s) => (
+      <li>
+        <a href={withBase(s.slug)} aria-current={here(s.slug)}>
+          <span class="long">{s.title}</span>
+          <span class="short">{s.short}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<nav class="bar" aria-label="Quick">
+  {primary.map((s) => <a href={withBase(s.slug)} aria-current={here(s.slug)}>{s.short}</a>)}
+  <button type="button" popovertarget="drawer">More</button>
+</nav>
+
+<div id="drawer" class="drawer" popover>
+  <nav aria-label="All sections">
+    <ul>
+      {all.map((s) => (
+        <li><a href={withBase(s.slug)} aria-current={here(s.slug)}>{s.title}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <button type="button" popovertarget="drawer" popovertargetaction="hide">Close</button>
+</div>

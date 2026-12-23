@@ -1,5 +1,5 @@
 # Third-Party Notices
 
-No third-party code or asset is distributed yet.
+The published site currently contains only this project's own HTML, CSS, JavaScript and icon. No third-party code or asset is distributed. Astro (MIT) and the test tools run at build time only.
 
-From Phase 2 this file lists each shipped package (name, version, licence, notice) generated from the lockfile, including Apache-2.0 NOTICE text, and each external asset with creator, source, licence, attribution and modifications. See the [asset workflow](docs/assets/ASSET_WORKFLOW.md).
+When shipped code or external assets are added, list each with version or source, licence, notice, attribution and modifications. See the [asset workflow](docs/assets/ASSET_WORKFLOW.md).

@@ -31,9 +31,13 @@ Corpus Medica is designed to help medical students understand, visualize, connec
 
 13. Specifications: [product](docs/product/PRODUCT_REQUIREMENTS.md), [decisions](docs/decisions/README.md), [content model](docs/content/CONTENT_MODEL.md), [assets](docs/assets/ASSET_WORKFLOW.md), [assessment](docs/architecture/ASSESSMENT_ENGINE.md), [simulation](docs/architecture/SIMULATION_ENGINE.md), [graph](docs/architecture/KNOWLEDGE_GRAPH.md), [local data](docs/architecture/LOCAL_DATA.md), [offline](docs/architecture/OFFLINE_AND_SEARCH.md), [privacy](docs/privacy/PRIVACY.md), [design](docs/design/DESIGN_SYSTEM.md), [testing](docs/testing/TESTING_AND_RELEASE.md), [scientific review](docs/content/SCIENTIFIC_REVIEW_POLICY.md).
 
+## Run it
+
+Node 24. `npm ci`, then `npm run dev`. `npm run verify` runs every check (set `CHROME_PATH` to use an installed Chrome, or run `npx playwright install chromium` once).
+
 ## Current status
 
-The repository has been initialized with project governance and planning documentation. The application foundation has **not** yet been implemented. See [PROJECT_STATUS.md](project/PROJECT_STATUS.md).
+Phases 0 and 1 are approved. Phase 2 (application frame) is built. There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
 
 ## Non-negotiable architecture direction
 
