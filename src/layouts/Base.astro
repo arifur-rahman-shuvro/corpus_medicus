@@ -8,20 +8,19 @@ interface Props {
   description?: string;
   /** Slug of the current section; '' is Home. */
   current?: string;
+  noindex?: boolean;
 }
-const { title, description = 'A visual, offline-first medical learning platform.', current } = Astro.props;
-// The dev server injects inline styles and scripts, so the policy applies to builds only.
-const csp = "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'";
+const { title, description = 'A visual, offline-first medical learning platform.', current, noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#0B6170" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{current === '' ? title : `${title} · Corpus Medica`}</title>
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
     <script is:inline src={withBase('theme.js')}></script>

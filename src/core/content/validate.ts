@@ -2,6 +2,7 @@
 import { existsSync, statSync } from 'node:fs';
 import { join, normalize, sep } from 'node:path';
 import type { Loaded } from './load.ts';
+import { isVisible } from './schema.ts';
 
 export interface Options {
   publicDir: string;
@@ -70,7 +71,7 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
   };
 
   // Status, review and retirement rules for every record that carries them.
-  for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.relationships]) {
+  for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.relationships, ...r.assessments]) {
     if (record.status === 'reviewed') {
       if (!record.review) fail(record.id, 'status "reviewed" needs a review with reviewer and date');
       else if (record.review.version !== record.version) fail(record.id, 'the review is for another version; set status to "in-review"');
@@ -85,6 +86,14 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
     if (g.reviewDue < options.today) warnings.push(`${g.id}: guideline review is overdue (${g.reviewDue})`);
   }
 
+  for (const q of r.assessments) {
+    need(q.id, 'objectiveIds', q.objectiveIds, objectives);
+    need(q.id, 'conceptIds', q.conceptIds, concepts);
+    need(q.id, 'referenceIds', q.referenceIds, references);
+    if (q.assetId) need(q.id, 'assetId', [q.assetId], assets);
+    if (isVisible(q.status) && q.referenceIds.length === 0) fail(q.id, 'a published question needs at least one reference');
+  }
+
   for (const s of r.subjects) need(s.id, 'relatedSubjectIds', s.relatedSubjectIds, subjects);
 
   for (const t of r.topics) {
@@ -95,7 +104,7 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
     need(t.id, 'assetIds', t.assetIds, assets);
     const prefix = `objective.${t.id.slice('topic.'.length)}-`;
     for (const o of t.objectives) if (!o.id.startsWith(prefix)) fail(t.id, `objective "${o.id}" must start with "${prefix}"`);
-    if (t.status !== 'draft' && t.status !== 'retired') {
+    if (isVisible(t.status)) {
       if (t.referenceIds.length === 0) fail(t.id, 'a published topic needs at least one reference');
       for (const assetId of t.assetIds) {
         const asset = r.assets.find((a) => a.id === assetId);
@@ -166,6 +175,8 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
 
   for (const p of prose) {
     if (!p.topicId) fail(p.file, 'prose without a valid topic.yaml beside it');
+    // Pages find prose by folder name, so it must match the topic ID.
+    else if (p.file.split(/[\\/]/).at(-2) !== p.topicId.slice('topic.'.length)) fail(p.file, `folder must be named after ${p.topicId}`);
     for (const [, cited] of p.text.matchAll(/<Cite\s[^>]*?ref="([^"]*)"/g)) {
       const topic = r.topics.find((t) => t.id === p.topicId);
       if (!references.has(cited!)) fail(p.file, `cites unknown reference "${cited}"`);

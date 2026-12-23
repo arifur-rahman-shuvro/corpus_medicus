@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Question from '../../components/assessment/Question';
+import { withBase } from '../../core/urls';
+import { questions } from '../../demo/data';
+const image = { src: withBase('images/demo-shapes.svg'), alt: 'Three outlined shapes numbered 1 to 3, from left to right.' };
+const pictured = ['image-identification', 'anatomy-labelling'];
+---
+<Base noindex title="Demo questions">
+  <h1>Demo questions</h1>
+  <p class="muted">Test data only, nothing medical. Answers are not saved.</p>
+  {questions.map((question, i) => (
+    <Question question={question} seed={i + 3} image={pictured.includes(question.format) ? image : undefined} client:load />
+  ))}
+</Base>

@@ -1,0 +1,25 @@
+---
+import { neighbours, type Edge } from '../../engines/graph';
+interface Props {
+  nodeId: string;
+  edges: Edge[];
+  names: Record<string, string>;
+}
+const { nodeId, edges, names } = Astro.props;
+const links = neighbours(edges, nodeId);
+---
+{links.length > 0 && (
+  <>
+    <h2>Connections</h2>
+    <ul class="links">
+      {links.map((e) => (
+        <li>
+          <details>
+            <summary>{names[e.sourceId] ?? e.sourceId} → {names[e.targetId] ?? e.targetId} <span class="muted">({e.type})</span></summary>
+            <p>{e.explanation}</p>
+          </details>
+        </li>
+      ))}
+    </ul>
+  </>
+)}

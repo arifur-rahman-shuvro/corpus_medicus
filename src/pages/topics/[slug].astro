@@ -1,0 +1,52 @@
+---
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import Cite from '../../components/topic/Cite.astro';
+import ConceptLinks from '../../components/topic/ConceptLinks.astro';
+import TopicView from '../../components/topic/TopicView.astro';
+import { loadContent } from '../../core/content/load';
+import { publishedTopics } from '../../core/content/schema';
+import { withBase } from '../../core/urls';
+
+export function getStaticPaths() {
+  const { records } = loadContent(join(process.cwd(), 'src/content'));
+  const prose = import.meta.glob<{ Content: any }>('/src/content/topics/*/index.mdx', { eager: true });
+  const topics = publishedTopics(records.topics);
+  const names = Object.fromEntries([
+    ...records.topics.map((t) => [t.id, t.title]),
+    ...records.concepts.map((c) => [c.id, c.name]),
+  ]);
+  return topics.map((topic) => {
+    const slug = topic.id.slice('topic.'.length);
+    return {
+      params: { slug },
+      props: {
+        topic,
+        names,
+        Content: prose[`/src/content/topics/${slug}/index.mdx`]?.Content,
+        references: topic.referenceIds.map((id) => records.references.find((r) => r.id === id)!),
+        prerequisites: topics
+          .filter((t) => topic.prerequisiteIds.includes(t.id))
+          .map((t) => ({ title: t.title, href: withBase(`topics/${t.id.slice('topic.'.length)}`) })),
+        edges: records.relationships.filter((r) => r.status !== 'draft' && r.status !== 'retired'),
+      },
+    };
+  });
+}
+const { topic, names, Content, references, prerequisites, edges } = Astro.props;
+---
+<Base title={topic.title} current="subjects">
+  <TopicView
+    title={topic.title}
+    status={topic.status as 'in-review' | 'reviewed' | 'needs-update'}
+    difficulty={topic.difficulty}
+    updated={topic.updated}
+    reviewer={topic.review?.reviewer}
+    objectives={topic.objectives}
+    prerequisites={prerequisites}
+    references={references}
+  >
+    {Content && <Content components={{ Cite }} />}
+    <ConceptLinks nodeId={topic.id} edges={edges} names={names} />
+  </TopicView>
+</Base>

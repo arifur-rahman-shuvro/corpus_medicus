@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../core/urls';
+const parts = [
+  ['demo/topic', 'Topic page', 'Objectives, citations, diagram, steps, timeline, comparison and connections.'],
+  ['demo/questions', 'Questions and flashcards', 'All 14 question formats.'],
+  ['demo/simulation', 'Simulation', 'Sliders, prediction, graph and table.'],
+] as const;
+---
+<Base noindex title="Tool demo">
+  <h1>Tool demo</h1>
+  <p class="notice"><strong>Test data only.</strong> Bicycles, shapes and tea: nothing here is medical content. Nothing you enter is saved.</p>
+  <ul class="cards">
+    {parts.map(([path, title, text]) => (
+      <li><a href={withBase(path)}><h3>{title}</h3><p>{text}</p></a></li>
+    ))}
+  </ul>
+</Base>
