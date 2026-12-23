@@ -20,11 +20,14 @@ Corpus Medica is designed to help medical students understand, visualize, connec
 2. [Agent instructions](AGENTS.md) — mandatory rules for AI agents and developers.
 3. [Claude instructions](CLAUDE.md) — Claude-specific workflow.
 4. [Project status](project/PROJECT_STATUS.md) — verified current state.
-5. [Master roadmap](project/MASTER_ROADMAP.md) — approved development sequence.
+5. [Master roadmap](project/MASTER_ROADMAP.md) — development sequence (awaiting approval).
 6. [Next task](project/NEXT_TASK.md) — the single next actionable task.
 7. [Architecture overview](docs/architecture/SYSTEM_OVERVIEW.md) — system boundaries and design.
 8. [International education architecture](docs/international/GLOBAL_EDUCATION_ARCHITECTURE.md).
 9. [Topic authoring workflow](docs/content/TOPIC_AUTHORING_WORKFLOW.md).
+10. [Phase 0 audit](docs/audit/PHASE_0_AUDIT.md) and [requirements traceability](docs/audit/REQUIREMENTS_TRACEABILITY.md).
+11. [Technical architecture](docs/architecture/TECHNICAL_ARCHITECTURE.md), [technology decisions](docs/architecture/TECHNOLOGY_DECISIONS.md) and [repository structure](docs/architecture/REPOSITORY_STRUCTURE.md).
+12. [Open decisions](project/OPEN_DECISIONS.md), [risks](project/KNOWN_ISSUES.md) and [improvement backlog](project/IMPROVEMENT_BACKLOG.md).
 
 ## Current status
 
@@ -46,8 +49,7 @@ AI agents must not infer approval from a request to inspect, research, or propos
 
 - `project/` — current state, roadmap, task handoff, approvals.
 - `docs/` — product, architecture, internationalization, content, and development specifications.
-- `src/` — application source, to be introduced during approved implementation.
-- `data/` — registries and structured data, to be introduced when schemas are approved.
+- `src/` — application source, content and registries, to be introduced during approved implementation.
 - `public/` — static assets, to be introduced when needed.
 - `tests/` — automated tests, to be introduced with implementation.
 - `.github/` — repository collaboration and CI workflows.

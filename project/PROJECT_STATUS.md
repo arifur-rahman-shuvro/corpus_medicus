@@ -1,52 +1,40 @@
 # Project Status
 
-**Last updated:** 2026-12-23  
-**Status source:** Repository inspection and initial governance setup.
+**Last updated:** 2026-12-23
+**Status source:** Phase 0 audit of commit `097eca8`.
 
 ## Current repository state
 
-- Repository: `arifur-rahman-shuvro/corpus_medicus`
-- Default branch: `main`
-- Visibility: Public
-- Initial repository size at inspection: empty (0 KB, no application source detected).
-- This initial setup adds governance and planning documents only.
+- Repository: `arifur-rahman-shuvro/corpus_medicus` (public, default branch `main`)
+- Documentation only; no application source, dependencies, tests or deployment.
+- Phase 0 documents are on branch `docs/phase-0-audit`, not merged.
 
 ## Overall status
 
-<status>Pre-development / roadmap approval pending</status>
-
-The repository is not yet an implemented application. No production medical topic content has been added.
+**Pre-development. Phase 0 deliverables prepared; roadmap approval pending.**
 
 ## Work completed
 
-- Repository identity and product direction documented.
-- Universal AI/developer instructions established.
-- Claude-specific operating instructions established.
-- Project overview and initial governance structure created.
+- Governance documents established.
+- Repository and requirements audit ([report](../docs/audit/PHASE_0_AUDIT.md)).
+- Technology comparison and a disposable compatibility trial outside the repository.
+- Proposed architecture, repository structure, roadmap, risks and open decisions.
 
 ## Not yet implemented or verified
 
-- Complete repository and technology audit beyond the initially empty state.
-- Owner-approved master development roadmap.
-- Detailed technical stack decision.
-- Astro/TypeScript application foundation.
-- Design system and responsive application shell.
-- Subject/topic registries and schemas.
-- Curriculum registry and mapping engine.
-- Learning engines.
-- Local data layer.
-- PWA and offline functionality.
-- Search.
-- Automated test infrastructure.
-- CI/CD and GitHub Pages deployment.
-- Any production medical topic.
+- Owner approval of the roadmap, architecture and technology choices.
+- Every application feature, CI and deployment.
+- Behaviour on real phones, Safari and Firefox.
+- Any curriculum mapping.
+- Any medical topic content.
 
 ## Current approval gates
 
-1. Review and approve the complete development roadmap.
-2. Approve technical architecture and technology choices.
-3. Approve foundation implementation plan.
-4. Review foundation before topic-by-topic content production begins.
+1. G0: approve the roadmap (current).
+2. G1: approve Phase 1 specifications.
+3. G2 and G3: review the foundation.
+4. G4: approve release.
+5. G5: approve each topic plan.
 
 ## Rules for updating this file
 

@@ -117,3 +117,5 @@ Every data contract must be validated. Every simulation must document equations,
 - Static hosting and deployment details.
 
 These decisions belong in numbered ADRs after technical evaluation and owner approval.
+
+Proposals for each are in [TECHNOLOGY_DECISIONS.md](TECHNOLOGY_DECISIONS.md) and [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md), awaiting approval.
