@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import { withBase } from '../core/urls';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Slug of the current section; '' is Home. */
+  current?: string;
+}
+const { title, description = 'A visual, offline-first medical learning platform.', current } = Astro.props;
+// The dev server injects inline styles and scripts, so the policy applies to builds only.
+const csp = "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'";
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0B6170" />
+    <meta name="description" content={description} />
+    <title>{current === '' ? title : `${title} · Corpus Medica`}</title>
+    <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
+    <script is:inline src={withBase('theme.js')}></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Navigation current={current} />
+    <div class="page">
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <footer>
+        <p>For education only. Not medical advice. Check current official guidance before any clinical decision.</p>
+        <a href={withBase('about')}>About and privacy</a>
+        <a href={withBase('settings')}>Settings</a>
+      </footer>
+    </div>
+  </body>
+</html>

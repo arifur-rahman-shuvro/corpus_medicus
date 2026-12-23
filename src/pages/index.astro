@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { sections } from '../config/sections';
+import { withBase } from '../core/urls';
+---
+<Base title="Corpus Medica" current="">
+  <h1>Corpus Medica</h1>
+  <p class="lead">Visualise, understand and connect medicine.</p>
+  <div class="notice">
+    <p><strong>Early preview.</strong> The app's frame is ready. It contains no medical lessons yet.</p>
+  </div>
+  <h2>Sections</h2>
+  <ul class="cards">
+    {sections.map((s) => (
+      <li>
+        <a href={withBase(s.slug)}>
+          <h3>{s.title}</h3>
+          <p>{s.summary}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

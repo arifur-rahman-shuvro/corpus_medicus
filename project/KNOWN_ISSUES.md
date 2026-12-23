@@ -15,9 +15,10 @@ Likelihood and impact: H, M, L.
 | R-009 | Copyrighted material committed to the public repository | M | H | Sources never committed; review each diff | Open | No |
 | R-010 | 3D and imaging exceed phone or hosting limits | M | M | Budgets, on-demand loading, fallbacks | Open | No |
 | R-011 | Offline plugin and search order incompatibility | H | M | Post-build Workbox step (confirmed in trial) | Mitigated | No |
-| R-012 | Dependency advisories (6 in trial, build tooling) | M | L | Audit in CI; recheck in Phase 2 | Open | No |
+| R-012 | Dependency advisories in build tooling (5 in Phase 2: 3 moderate, 2 high); CI fails only on critical | M | L | Audit in CI; recheck in Phase 2 | Open | No |
 | R-013 | Very new major versions (Astro 7, Vite 8, Vitest 5) | M | M | Pin versions, update by pull request | Open | No |
 | R-014 | Shared `github.io` origin; data lost on domain change | M | H | Name prefixes, export, choose domain early | Open | Yes (D-06) |
+| R-015 | `astro preview` detaches in agent environments, breaking test runners | M | L | `scripts/serve-dist.mjs` | Mitigated | No |
 
 ## Issue template
 
