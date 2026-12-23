@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  columns: [string, string];
+  rows: { feature: string; values: [string, string] }[];
+}
+const { title, columns, rows } = Astro.props;
+---
+<table class="compare">
+  <caption>{title}</caption>
+  <thead><tr><th scope="col">Feature</th>{columns.map((c) => <th scope="col">{c}</th>)}</tr></thead>
+  <tbody>
+    {rows.map((r) => (
+      <tr><th scope="row">{r.feature}</th>{r.values.map((v) => <td>{v}</td>)}</tr>
+    ))}
+  </tbody>
+</table>

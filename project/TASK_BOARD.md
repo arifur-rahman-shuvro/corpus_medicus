@@ -10,9 +10,9 @@ High-level index. Task IDs are defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
 | CM-004 | Owner approval of roadmap | 0 | Completed | Critical |
 | CM-101–109 | Specifications and decisions | 1 | Completed | High |
 | CM-201–205, 207 | Application foundation | 2 | Completed | High |
-| CM-206 | Preview deployment | 2 | Completed (phone check pending) | High |
+| CM-206 | Preview deployment | 2 | Completed | High |
 | CM-301–306 | Content engine | 3 | Completed | High |
-| CM-401–407 | Learning engines | 4 | Ready | High |
+| CM-401–407 | Learning engines | 4 | Completed (owner preview review pending) | High |
 | CM-501–506 | Personal learning | 5 | Backlog | High |
 | CM-601–605 | Search and offline | 6 | Backlog | High |
 | CM-701–707 | Learning environments | 7 | Backlog | Medium |

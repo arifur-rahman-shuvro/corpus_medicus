@@ -1,4 +1,5 @@
 // Checks the built site: internal links, self-contained assets, CSP compatibility and size budgets.
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -22,9 +23,16 @@ const toFile = (url) => {
 for (const file of files.filter((f) => f.endsWith('.html'))) {
   const html = readFileSync(file, 'utf8');
   const name = relative(dist, file);
-  if (/<script(?![^>]*\ssrc=)[^>]*>/i.test(html)) errors.push(`${name}: inline script`);
-  if (/<style[\s>]|\sstyle="/i.test(html)) errors.push(`${name}: inline style`);
-  if (!html.includes('Content-Security-Policy')) errors.push(`${name}: no Content Security Policy`);
+  // Inline code is allowed only when its hash is listed in the page's policy.
+  const policy = html.match(/http-equiv="content-security-policy" content="([^"]*)"/i)?.[1];
+  if (!policy) errors.push(`${name}: no Content Security Policy`);
+  if (/unsafe-(inline|eval)/.test(policy ?? '')) errors.push(`${name}: policy allows unsafe code`);
+  for (const [, tag, attributes, body] of html.matchAll(/<(script|style)(\s[^>]*)?>([\s\S]*?)<\/\1>/gi)) {
+    if (/\ssrc=/.test(attributes ?? '')) continue;
+    const hash = createHash('sha256').update(body).digest('base64');
+    if (!policy?.includes(`sha256-${hash}`)) errors.push(`${name}: inline ${tag} without a policy hash`);
+  }
+  if (/<[^>]+\sstyle="/i.test(html)) errors.push(`${name}: style attribute`);
   for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     if (url.startsWith('#')) continue;
     if (!url.startsWith(base)) errors.push(`${name}: link outside base path: ${url}`);

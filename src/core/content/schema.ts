@@ -15,7 +15,7 @@ const list = <T extends z.ZodType>(item: T) => z.array(item).default([]);
 export const contentStatus = z.enum(['draft', 'in-review', 'reviewed', 'needs-update', 'retired']);
 export const mappingStatus = z.enum(['draft', 'in-review', 'verified', 'needs-update', 'superseded']);
 
-const review = z.strictObject({ reviewer: text, role: text, date, version: z.int().positive() });
+export const review = z.strictObject({ reviewer: text, role: text, date, version: z.int().positive() });
 const base = { schemaVersion: z.literal(SCHEMA_VERSION) };
 const tracked = {
   ...base,
@@ -31,7 +31,7 @@ export const sectionNames = [
   'visuals', 'clinical', 'applied', 'assessment', 'high-yield', 'misconceptions', 'references', 'related',
 ] as const;
 
-const difficulty = z.enum(['beginner', 'intermediate', 'advanced']);
+export const difficulty = z.enum(['beginner', 'intermediate', 'advanced']);
 
 export const schemas = {
   subjects: z.strictObject({
@@ -112,3 +112,7 @@ export type Records = { [K in Kind]: z.infer<(typeof schemas)[K]>[] };
 /** Drafts and retired records never reach learners. */
 export const isVisible = (status: z.infer<typeof contentStatus>): boolean =>
   status !== 'draft' && status !== 'retired';
+
+/** Topics that get a page: drafts and retired records are left out. */
+export const publishedTopics = <T extends { status: z.infer<typeof contentStatus> }>(topics: T[]): T[] =>
+  topics.filter((t) => isVisible(t.status));

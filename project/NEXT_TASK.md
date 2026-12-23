@@ -1,18 +1,20 @@
 # Next Task
 
-**Task:** Phase 4a — topic renderer, diagrams, graphs and timelines (CM-401 to CM-403).
-**Status:** Ready.
+**Task:** Phase 5 — personal learning (CM-501 to CM-506).
+**Status:** Ready. Covered by the standing approval (DEC-2026-12-23-002).
+**Prerequisites:** Phase 4 merged; read `docs/architecture/LOCAL_DATA.md` and `ASSESSMENT_ENGINE.md` sections 5 and 6.
 
 ## Scope
 
-Render a topic from validated content with citations and status notices; accessible SVG diagrams with hotspots, layers, zoom and a text alternative; graphs, timelines, step-through and comparison. Synthetic fixtures only; nothing medical is published.
+Versioned IndexedDB schema and migrations; notes, bookmarks, highlights, history, journal and preferences; progress and answer history from the Phase 4 engines; mastery states with visible reasons; spaced repetition with ts-fsrs; export, validated import, safe deletion and storage usage. No accounts, sync or server.
 
 ## Acceptance criteria
 
-- Keyboard, touch and screen-reader alternatives for every interaction.
-- Draft and retired topics are not built.
-- Budgets still pass.
+- Export then import on a clean browser restores all records.
+- Migration, corrupt-import and round-trip tests pass.
+- No personal data leaves the device (network log).
+- Budgets still pass. JavaScript is at 76 KB of 100 KB for the whole site, so measure per page before adding libraries.
 
-## Still open from Phase 2
+## Still open
 
-Owner confirms the preview opens correctly on an Android phone.
+Owner tries `/demo/` on an Android phone. Medical reviewer (D-05).

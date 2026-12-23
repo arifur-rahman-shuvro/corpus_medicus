@@ -8,7 +8,7 @@ Mid-range phones need little JavaScript; some screens need rich interaction.
 
 ## Decision
 
-Astro static output with React only for interactive parts (not installed until the first such part, Phase 4). TypeScript strict mode on 6.x until the Astro checker accepts 7. Node 24.
+Astro static output with React only for interactive parts (added in Phase 4; Astro generates the Content Security Policy, hashing the inline scripts islands need). TypeScript strict mode on 6.x until the Astro checker accepts 7. Node 24.
 
 ## Consequences
 

@@ -33,11 +33,13 @@ Corpus Medica is designed to help medical students understand, visualize, connec
 
 ## Run it
 
+Try the learning tools with non-medical test data at `/demo/`.
+
 Node 24. `npm ci`, then `npm run dev`. `npm run verify` runs every check (set `CHROME_PATH` to use an installed Chrome, or run `npx playwright install chromium` once).
 
 ## Current status
 
-Phases 0 and 1 are approved. Phases 2 (application frame) and 3 (content engine) are built. There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
+Phases 0 and 1 are approved. Phases 2 (application frame), 3 (content engine) and 4 (learning engines) are built. There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
 
 ## Non-negotiable architecture direction
 

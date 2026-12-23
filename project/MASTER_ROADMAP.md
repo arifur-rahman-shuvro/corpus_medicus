@@ -1,7 +1,7 @@
 # Corpus Medica — Master Development Roadmap
 
 **Version:** 1.0 · **Date:** 2026-12-23
-**Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 and 3 built; preview deployed.**
+**Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 to 4 built; preview deployed.**
 
 Related: [Audit](../docs/audit/PHASE_0_AUDIT.md) · [Architecture](../docs/architecture/TECHNICAL_ARCHITECTURE.md) · [Technology decisions](../docs/architecture/TECHNOLOGY_DECISIONS.md) · [Repository structure](../docs/architecture/REPOSITORY_STRUCTURE.md) · [Risks](KNOWN_ISSUES.md) · [Open decisions](OPEN_DECISIONS.md) · [Requirements traceability](../docs/audit/REQUIREMENTS_TRACEABILITY.md)
 
@@ -135,6 +135,8 @@ Deliver in three reviewable parts: 4a (401–403), 4b (404–405), 4c (406–407
 **Risks:** abstractions that real topics do not fit. **Mitigation:** fixtures shaped like anatomy, physiology and biochemistry; revisit in Phase 10.
 **Verification:** unit tests for scoring and maths; keyboard, touch and screen-reader checks.
 **Done when (G2):** each engine works on fixtures and the owner has reviewed the preview.
+
+**Added during build:** a `/demo/` page with clearly non-medical data, because test fixtures are never published and the owner needs something to review. It is not indexed and uses the same engines as real topics. Maps, concept-graph drawing and other chart types wait for a topic that needs them.
 
 ## Phase 5 — Personal learning · L · P1
 

@@ -1,0 +1,51 @@
+---
+/** Renders whatever sections a topic has; prose arrives through the slot. */
+export interface Reference {
+  id: string;
+  title: string;
+  authors?: string[] | undefined;
+  organisation?: string | undefined;
+  year?: number | undefined;
+  url?: string | undefined;
+  accessDate?: string | undefined;
+}
+interface Props {
+  title: string;
+  status: 'in-review' | 'reviewed' | 'needs-update';
+  difficulty: string;
+  updated: string;
+  reviewer?: string | undefined;
+  objectives: { id: string; text: string }[];
+  prerequisites?: { title: string; href: string }[];
+  references: Reference[];
+}
+const { title, status, difficulty, updated, reviewer, objectives, prerequisites = [], references } = Astro.props;
+// Read by <Cite> while the slot renders.
+Astro.locals.references = references.map((r) => r.id);
+---
+<article class="topic">
+  <h1>{title}</h1>
+  <p class="muted">{difficulty} · updated {updated}</p>
+  {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
+  {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this page may be out of date or wrong.</p>}
+  {status === 'reviewed' && <p class="notice"><strong>Reviewed</strong>{reviewer ? ` by ${reviewer}` : ''}.</p>}
+  <h2>Learning objectives</h2>
+  <ul>{objectives.map((o) => <li>{o.text}</li>)}</ul>
+  {prerequisites.length > 0 && (
+    <>
+      <h2>Before you start</h2>
+      <ul>{prerequisites.map((p) => <li><a href={p.href}>{p.title}</a></li>)}</ul>
+    </>
+  )}
+  <slot />
+  <h2>References</h2>
+  <ol class="references">
+    {references.map((r) => (
+      <li id={r.id}>
+        {[r.authors?.join(', ') || r.organisation, r.year].filter(Boolean).join(', ')}
+        {r.url ? <a href={r.url} rel="noopener noreferrer">{r.title}</a> : <span> {r.title}</span>}
+        {r.accessDate && <span class="muted"> (accessed {r.accessDate})</span>}
+      </li>
+    ))}
+  </ol>
+</article>

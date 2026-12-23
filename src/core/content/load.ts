@@ -2,7 +2,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
-import { schemas, type Kind, type Records } from './schema.ts';
+import { questionSchema, type Question } from './questions.ts';
+import { schemas, type Kind, type Records as BaseRecords } from './schema.ts';
+
+export type Records = BaseRecords & { assessments: Question[] };
+const all = { ...schemas, assessments: questionSchema };
 
 export interface Loaded {
   records: Records;
@@ -18,7 +22,7 @@ const walk = (dir: string): string[] =>
   });
 
 export function loadContent(root: string): Loaded {
-  const records = Object.fromEntries(Object.keys(schemas).map((k) => [k, []])) as unknown as Records;
+  const records = Object.fromEntries(Object.keys(all).map((k) => [k, []])) as unknown as Records;
   const prose: Loaded['prose'] = [];
   const errors: string[] = [];
   if (!existsSync(root)) return { records, prose, errors };
@@ -36,12 +40,12 @@ export function loadContent(root: string): Loaded {
       errors.push(`${file}: unexpected file type`);
       continue;
     }
-    // Questions, simulations and cases are validated from Phase 4.
-    if (!Object.hasOwn(schemas, folder)) {
+    // Clinical cases are added in Phase 7.
+    if (!Object.hasOwn(all, folder)) {
       errors.push(`${file}: unknown content folder "${folder}"`);
       continue;
     }
-    const kind = folder as Kind;
+    const kind = folder as Kind | 'assessments';
     let data: unknown;
     try {
       data = parse(readFileSync(path, 'utf8'));
@@ -50,7 +54,7 @@ export function loadContent(root: string): Loaded {
       continue;
     }
     for (const item of Array.isArray(data) ? data : [data]) {
-      const result = schemas[kind].safeParse(item);
+      const result = all[kind].safeParse(item);
       if (!result.success) {
         for (const issue of result.error.issues) errors.push(`${file}: ${issue.path.join('.') || 'record'}: ${issue.message}`);
         continue;

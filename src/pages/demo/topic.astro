@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cite from '../../components/topic/Cite.astro';
+import ConceptLinks from '../../components/topic/ConceptLinks.astro';
+import TopicView from '../../components/topic/TopicView.astro';
+import Compare from '../../components/visual/Compare.astro';
+import Diagram from '../../components/visual/Diagram';
+import Steps from '../../components/visual/Steps';
+import Timeline from '../../components/visual/Timeline.astro';
+import { bicycle, dayPlan, linkNames, links, shapes, teaSteps } from '../../demo/data';
+import { Content } from '../../demo/topic.mdx';
+---
+<Base noindex title="Demo topic">
+  <TopicView
+    title="Demo topic: how a bicycle moves"
+    status="in-review"
+    difficulty="beginner"
+    updated="2026-12-23"
+    objectives={[{ id: 'objective.demo-01', text: 'Name the parts that move a bicycle.' }]}
+    references={[{ id: 'ref.demo', title: 'Placeholder reference for this demo, not a real source' }]}
+  >
+    <Content components={{ Cite }} />
+    <Diagram model={bicycle} client:load />
+    <Steps title="Demo steps: making tea" steps={teaSteps} client:load />
+    <Timeline title="Demo timeline: a study day" events={dayPlan} />
+    <Compare {...shapes} />
+    <ConceptLinks nodeId="chain" edges={links} names={linkNames} />
+  </TopicView>
+</Base>

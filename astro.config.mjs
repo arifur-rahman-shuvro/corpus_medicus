@@ -1,3 +1,5 @@
+import mdx from '@astrojs/mdx';
+import react from '@astrojs/react';
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
@@ -5,7 +7,11 @@ export default defineConfig({
   base: '/corpus_medicus',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
-  // External files only, so the Content Security Policy needs no inline exceptions.
+  integrations: [react(), mdx()],
+  // Astro emits the policy as a meta tag and adds hashes for the scripts it inlines.
+  security: {
+    csp: { directives: ["default-src 'self'", "base-uri 'self'", "object-src 'none'", "form-action 'self'"] },
+  },
   build: { inlineStylesheets: 'never' },
   vite: { build: { assetsInlineLimit: 0 } },
 });

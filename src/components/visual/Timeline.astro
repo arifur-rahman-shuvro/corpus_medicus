@@ -1,0 +1,13 @@
+---
+interface Props {
+  title: string;
+  events: { when: string; title: string; text: string }[];
+}
+const { title, events } = Astro.props;
+---
+<h3>{title}</h3>
+<ol class="timeline">
+  {events.map((e) => (
+    <li><span class="when">{e.when}</span> <strong>{e.title}.</strong> {e.text}</li>
+  ))}
+</ol>

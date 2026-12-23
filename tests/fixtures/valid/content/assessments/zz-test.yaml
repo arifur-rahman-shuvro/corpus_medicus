@@ -1,0 +1,16 @@
+id: q.zz-test-one
+schemaVersion: 1
+version: 1
+status: in-review
+updated: 2026-12-01
+format: single-best-answer
+stem: Synthetic fixture question
+explanation: Synthetic fixture explanation
+difficulty: beginner
+objectiveIds: [objective.zz-test-alpha-01]
+conceptIds: [concept.zz-test-one]
+referenceIds: [ref.zz-test-source]
+options:
+  - { id: a, text: First }
+  - { id: b, text: Second }
+answer: a

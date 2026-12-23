@@ -1,0 +1,10 @@
+---
+interface Props {
+  ref: string;
+  at?: string;
+}
+const { ref, at } = Astro.props;
+const number = (Astro.locals.references ?? []).indexOf(ref) + 1;
+if (number === 0) throw new Error(`Cite: "${ref}" is not in this page's references`);
+---
+<sup><a class="cite" href={`#${ref}`}>[{number}{at ? `, ${at}` : ''}]</a></sup>
