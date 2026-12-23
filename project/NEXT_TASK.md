@@ -1,25 +1,16 @@
 # Next Task
 
-**Task:** CM-004 — Owner review and approval of the Phase 0 proposal.
-**Status:** Awaiting approval. Implementation is not authorized.
-**Priority:** Critical.
+**Task:** G1 — owner approval of the Phase 1 specifications.
+**Status:** Awaiting approval. No application code is authorized yet.
 
-## Read
+## Review these choices
 
-1. [Master roadmap](MASTER_ROADMAP.md)
-2. [Open decisions](OPEN_DECISIONS.md)
-3. [Audit report](../docs/audit/PHASE_0_AUDIT.md)
-
-## Acceptance criteria
-
-- The owner states approval, or lists changes.
-- The approval and decisions are recorded in `APPROVAL_LOG.md`.
+1. Content not yet medically reviewed is visible with an "In review" notice ([content model](../docs/content/CONTENT_MODEL.md#5-status)).
+2. Mastery, scoring and scheduling rules ([assessment](../docs/architecture/ASSESSMENT_ENGINE.md)).
+3. Disclaimer wording ([product requirements](../docs/product/PRODUCT_REQUIREMENTS.md#6-medical-disclaimer-shown-in-the-app)).
+4. British English spelling ([terminology](../docs/international/TERMINOLOGY_STANDARDS.md)).
+5. Colours, budgets and size limits ([design](../docs/design/DESIGN_SYSTEM.md), [assets](../docs/assets/ASSET_WORKFLOW.md)).
 
 ## After approval
 
-Start Phase 1 with CM-101 and CM-102, then CM-103 to CM-109. Phase 1 is documentation only; no application code.
-
-## Restrictions until then
-
-- No application code, medical content, deployment or new services.
-- Do not treat proposed technology choices as approved.
+Record it in `APPROVAL_LOG.md`, merge, then start Phase 2 (CM-201 to CM-207). Phase 2 includes enabling GitHub Pages for the preview (D-02).

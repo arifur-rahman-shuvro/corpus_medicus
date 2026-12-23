@@ -29,6 +29,8 @@ Corpus Medica is designed to help medical students understand, visualize, connec
 11. [Technical architecture](docs/architecture/TECHNICAL_ARCHITECTURE.md), [technology decisions](docs/architecture/TECHNOLOGY_DECISIONS.md) and [repository structure](docs/architecture/REPOSITORY_STRUCTURE.md).
 12. [Open decisions](project/OPEN_DECISIONS.md), [risks](project/KNOWN_ISSUES.md) and [improvement backlog](project/IMPROVEMENT_BACKLOG.md).
 
+13. Specifications: [product](docs/product/PRODUCT_REQUIREMENTS.md), [decisions](docs/decisions/README.md), [content model](docs/content/CONTENT_MODEL.md), [assets](docs/assets/ASSET_WORKFLOW.md), [assessment](docs/architecture/ASSESSMENT_ENGINE.md), [simulation](docs/architecture/SIMULATION_ENGINE.md), [graph](docs/architecture/KNOWLEDGE_GRAPH.md), [local data](docs/architecture/LOCAL_DATA.md), [offline](docs/architecture/OFFLINE_AND_SEARCH.md), [privacy](docs/privacy/PRIVACY.md), [design](docs/design/DESIGN_SYSTEM.md), [testing](docs/testing/TESTING_AND_RELEASE.md), [scientific review](docs/content/SCIENTIFIC_REVIEW_POLICY.md).
+
 ## Current status
 
 The repository has been initialized with project governance and planning documentation. The application foundation has **not** yet been implemented. See [PROJECT_STATUS.md](project/PROJECT_STATUS.md).
