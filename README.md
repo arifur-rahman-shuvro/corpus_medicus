@@ -20,7 +20,7 @@ Corpus Medica is designed to help medical students understand, visualize, connec
 2. [Agent instructions](AGENTS.md) — mandatory rules for AI agents and developers.
 3. [Claude instructions](CLAUDE.md) — Claude-specific workflow.
 4. [Project status](project/PROJECT_STATUS.md) — verified current state.
-5. [Master roadmap](project/MASTER_ROADMAP.md) — development sequence (awaiting approval).
+5. [Master roadmap](project/MASTER_ROADMAP.md) — approved development sequence.
 6. [Next task](project/NEXT_TASK.md) — the single next actionable task.
 7. [Architecture overview](docs/architecture/SYSTEM_OVERVIEW.md) — system boundaries and design.
 8. [International education architecture](docs/international/GLOBAL_EDUCATION_ARCHITECTURE.md).
