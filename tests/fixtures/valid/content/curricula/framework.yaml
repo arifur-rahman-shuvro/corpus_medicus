@@ -1,0 +1,13 @@
+id: curriculum.zz-test-framework
+schemaVersion: 1
+name: ZZ Synthetic Framework
+type: institutional
+authority: ZZ Test
+geography: none
+version: "1"
+language: en
+sourceUrl: https://example.org/zz
+accessDate: 2026-12-23
+reviewDue: 2099-01-01
+status: draft
+reuseTerms: synthetic

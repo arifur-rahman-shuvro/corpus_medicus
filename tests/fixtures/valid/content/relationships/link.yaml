@@ -1,0 +1,9 @@
+id: rel.zz-test-link
+sourceId: concept.zz-test-one
+targetId: concept.zz-test-two
+type: prerequisite
+explanation: Synthetic link.
+schemaVersion: 1
+version: 1
+status: in-review
+updated: 2026-12-23

@@ -1,0 +1,14 @@
+id: topic.zz-test-beta
+title: ZZ Beta
+difficulty: beginner
+subjectIds: [subject.zz-test-subject]
+conceptIds: [concept.zz-test-two]
+prerequisiteIds: [topic.zz-test-alpha]
+objectives:
+  - { id: objective.zz-test-beta-01, text: Synthetic objective. }
+sections: [overview]
+referenceIds: [ref.zz-test-source]
+schemaVersion: 1
+version: 1
+status: in-review
+updated: 2026-12-23

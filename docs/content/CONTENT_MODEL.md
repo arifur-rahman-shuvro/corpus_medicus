@@ -1,6 +1,6 @@
 # Content Model
 
-**Task:** CM-103 · **Status:** Proposed (G1). Zod schemas in Phase 3 implement this document.
+**Task:** CM-103 · **Status:** Approved. Implemented in `src/core/content/` and checked by `scripts/check-content.ts`, which runs before every build. Questions, simulations and cases are added in Phase 4.
 
 ## 1. Files
 
@@ -13,6 +13,7 @@ src/content/
   assessments/<slug>/*.yaml       questions
   references/<id>.yaml
   assets/<id>.yaml                records; files live in public/
+  relationships/  curricula/  outcomes/  mappings/  guidelines/
 ```
 
 ## 2. IDs
@@ -24,6 +25,8 @@ Pattern `^[a-z]+\.[a-z0-9]+(-[a-z0-9]+)*$`. Prefixes: `subject`, `topic`, `conce
 - Objectives extend their topic: `objective.heart-01`.
 
 ## 3. Common fields
+
+Subjects, concepts, topics and relationships carry all of these. References, assets, outcomes, curricula, mappings and guidelines carry `id` and `schemaVersion`, plus the fields their tables list.
 
 | Field | Type | Rule |
 |---|---|---|

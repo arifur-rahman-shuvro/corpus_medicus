@@ -1,0 +1,13 @@
+id: guideline.zz-test-first
+schemaVersion: 1
+jurisdiction: none
+organisation: ZZ Test
+title: ZZ Synthetic Guideline
+version: "1"
+publicationDate: 2026-01-01
+accessDate: 2026-12-23
+url: https://example.org/zz
+population: none
+targetIds: [topic.zz-test-alpha]
+status: draft
+reviewDue: 2099-01-01

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 — 2026-12-23
+
+- Content schemas for subjects, concepts, topics, references, assets, relationships, curricula, outcomes, mappings and guidelines.
+- Integrity checks that stop the build on broken content; overdue reviews warn.
+
 ## 0.1.0 — 2026-12-23
 
 - Application shell: Astro, strict TypeScript, Node 24.

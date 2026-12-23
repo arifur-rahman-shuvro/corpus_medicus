@@ -1,0 +1,13 @@
+id: mapping.zz-test-first
+schemaVersion: 1
+curriculumId: curriculum.zz-test-framework
+curriculumVersion: "1"
+outcomeId: outcome.zz-test-first
+targetId: topic.zz-test-alpha
+coverage: partial
+depth: unknown
+priority: unknown
+assessmentRelevance: not-stated
+evidence: synthetic
+rationale: Synthetic.
+status: draft

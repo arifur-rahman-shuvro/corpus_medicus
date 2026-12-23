@@ -37,7 +37,7 @@ Node 24. `npm ci`, then `npm run dev`. `npm run verify` runs every check (set `C
 
 ## Current status
 
-Phases 0 and 1 are approved. Phase 2 (application frame) is built. There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
+Phases 0 and 1 are approved. Phases 2 (application frame) and 3 (content engine) are built. There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
 
 ## Non-negotiable architecture direction
 

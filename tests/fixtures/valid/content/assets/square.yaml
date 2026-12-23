@@ -1,0 +1,13 @@
+id: asset.zz-test-square
+schemaVersion: 1
+path: images/zz-test-square.svg
+format: svg
+kind: diagram
+objectiveIds: [objective.zz-test-alpha-01]
+priority: optional
+source: made for tests
+licence: own-work
+attribution: none needed
+alt: A plain square.
+bytes: 93
+lifecycle: approved

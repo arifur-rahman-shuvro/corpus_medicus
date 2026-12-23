@@ -11,8 +11,8 @@ High-level index. Task IDs are defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
 | CM-101–109 | Specifications and decisions | 1 | Completed | High |
 | CM-201–205, 207 | Application foundation | 2 | Completed | High |
 | CM-206 | Preview deployment | 2 | Blocked: owner enables Pages | High |
-| CM-301–306 | Content engine | 3 | Ready | High |
-| CM-401–407 | Learning engines | 4 | Backlog | High |
+| CM-301–306 | Content engine | 3 | Completed | High |
+| CM-401–407 | Learning engines | 4 | Ready | High |
 | CM-501–506 | Personal learning | 5 | Backlog | High |
 | CM-601–605 | Search and offline | 6 | Backlog | High |
 | CM-701–707 | Learning environments | 7 | Backlog | Medium |

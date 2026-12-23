@@ -1,0 +1,96 @@
+import { execFileSync } from 'node:child_process';
+import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { loadContent } from '../../src/core/content/load';
+import { isVisible } from '../../src/core/content/schema';
+import { findCycle, validate } from '../../src/core/content/validate';
+
+const fixtures = 'tests/fixtures/valid';
+const temporary: string[] = [];
+afterEach(() => temporary.splice(0).forEach((dir) => rmSync(dir, { recursive: true, force: true })));
+
+function check(root = fixtures, allowFixtures = true, today = '2026-12-23') {
+  return validate(loadContent(join(root, 'content')), { publicDir: join(root, 'public'), today, allowFixtures });
+}
+
+/** Copy the valid fixtures and break one file. */
+function broken(file: string, from: string | null, to: string): string {
+  const root = mkdtempSync(join(tmpdir(), 'cm-content-'));
+  temporary.push(root);
+  cpSync(fixtures, root, { recursive: true });
+  const path = join(root, 'content', file);
+  if (from === null) appendFileSync(path, to);
+  else {
+    const text = readFileSync(path, 'utf8');
+    if (!text.includes(from)) throw new Error(`fixture no longer contains "${from}"`);
+    writeFileSync(path, text.replace(from, to));
+  }
+  return root;
+}
+
+const alpha = 'topics/zz-test-alpha/topic.yaml';
+
+describe('content rules', () => {
+  it('accepts the valid fixtures', () => expect(check()).toEqual({ errors: [], warnings: [] }));
+
+  it('refuses fixtures as real content', () => {
+    expect(check(fixtures, false).errors.join('\n')).toContain('synthetic test fixture');
+  });
+
+  it.each([
+    ['a malformed ID', 'concepts/one.yaml', 'concept.zz-test-one', 'concept.ZZ', 'must look like'],
+    ['a duplicate ID', 'concepts/two.yaml', 'concept.zz-test-two', 'concept.zz-test-one', 'duplicate ID'],
+    ['an unknown field', 'concepts/one.yaml', null, 'colour: red\n', 'Unrecognized key'],
+    ['an unknown ID', alpha, '[concept.zz-test-one]', '[concept.zz-test-none]', 'unknown ID'],
+    ['a prerequisite cycle', alpha, 'sections:', 'prerequisiteIds: [topic.zz-test-beta]\nsections:', 'cycle'],
+    ['"reviewed" without a reviewer', alpha, 'status: in-review', 'status: reviewed', 'needs a review'],
+    ['a review of an old version', alpha, 'status: in-review', 'status: reviewed\nreview: { reviewer: Z, role: Z, date: 2026-12-01, version: 2 }', 'another version'],
+    ['a published topic without references', alpha, 'referenceIds: [ref.zz-test-source]', 'referenceIds: []', 'at least one reference'],
+    ['an unapproved asset in a published topic', 'assets/square.yaml', 'lifecycle: approved', 'lifecycle: generated', 'is not approved'],
+    ['a missing asset file', 'assets/square.yaml', 'path: images/zz-test-square.svg', 'path: images/none.svg', 'file not found'],
+    ['an asset path outside public', 'assets/square.yaml', 'path: images/zz-test-square.svg', 'path: ../content/x', 'leaves the public folder'],
+    ['empty alt text', 'assets/square.yaml', 'alt: A plain square.', 'alt: ""', 'alt'],
+    ['a share-alike licence', 'assets/square.yaml', 'licence: own-work', 'licence: CC-BY-SA-4.0', 'licence'],
+    ['an online source without access date', 'references/source.yaml', 'accessDate: 2026-12-23\n', '', 'needs accessDate'],
+    ['"verified" without a reviewer', 'mappings/first.yaml', 'status: draft', 'status: verified', 'needs reviewer'],
+    ['a mapping to another version', 'mappings/first.yaml', 'curriculumVersion: "1"', 'curriculumVersion: "2"', 'does not match'],
+    ['mapping an accreditation standard', 'curricula/framework.yaml', 'type: institutional', 'type: accreditation-standard', 'never mapped'],
+    ['citing an unknown reference', 'topics/zz-test-alpha/index.mdx', null, '<Cite ref="ref.zz-test-none" />\n', 'unknown reference'],
+    ['invalid YAML', 'concepts/one.yaml', null, ': : [\n', 'invalid YAML'],
+  ] as const)('rejects %s', (_name, file, from, to, message) => {
+    expect(check(broken(file, from, to)).errors.join('\n')).toContain(message);
+  });
+
+  it('accepts a current, complete review', () => {
+    const root = broken(alpha, 'status: in-review', 'status: reviewed\nreview: { reviewer: Z, role: Z, date: 2026-12-01, version: 1 }');
+    expect(check(root).errors).toEqual([]);
+  });
+
+  it('warns about overdue reviews without failing', () => {
+    const report = check(fixtures, true, '2100-01-01');
+    expect(report.errors).toEqual([]);
+    expect(report.warnings).toHaveLength(2);
+  });
+
+  it('finds cycles and passes a diamond', () => {
+    expect(findCycle(new Map([['a', ['b']], ['b', ['a']]]))).toEqual(['a', 'b', 'a']);
+    expect(findCycle(new Map([['a', ['b', 'c']], ['b', ['d']], ['c', ['d']]]))).toBeUndefined();
+  });
+
+  it('hides drafts and retired records', () => {
+    expect(['draft', 'in-review', 'reviewed', 'needs-update', 'retired'].filter((s) => isVisible(s as never)))
+      .toEqual(['in-review', 'reviewed', 'needs-update']);
+  });
+
+  it('stops the build command on broken content', () => {
+    const root = broken(alpha, '[concept.zz-test-one]', '[concept.zz-test-none]');
+    const run = () =>
+      execFileSync(process.execPath, ['scripts/check-content.ts'], {
+        env: { ...process.env, CONTENT_DIR: join(root, 'content'), PUBLIC_DIR: join(root, 'public') },
+        stdio: 'pipe',
+      });
+    expect(run).toThrow(/unknown ID/);
+  });
+});
