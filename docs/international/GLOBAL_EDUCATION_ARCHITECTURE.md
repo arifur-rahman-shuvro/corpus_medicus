@@ -1,5 +1,7 @@
 # Global Medical Education Architecture
 
+Related: [registry](CURRICULUM_REGISTRY.md), [mapping](CURRICULUM_MAPPING_SYSTEM.md), [examinations](EXAMINATION_FRAMEWORKS.md), [clinical regions](CLINICAL_REGIONALIZATION.md), [terminology](TERMINOLOGY_STANDARDS.md), [updates](CURRICULUM_UPDATE_POLICY.md).
+
 ## Purpose
 
 Support learners from different countries, institutions, and examination pathways without turning the platform into a collection of duplicated national textbooks.
