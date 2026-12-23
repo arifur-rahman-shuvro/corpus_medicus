@@ -24,3 +24,12 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Constraints:** Follow phase order. Specifications (Phase 1) need their own approval (G1) before application code. D-05 (medical reviewer) has no default and stays open.
 - **Affected:** Master roadmap, open decisions, Phase 1 onwards.
 - **Follow-up actions:** Merge pull request #1; start Phase 1.
+
+### DEC-2026-12-23-002 — Phase 1 specifications and standing approval
+
+- **Date:** 2026-12-23
+- **Decision:** Approved. Owner's words, in chat: "Everything approved, no permission or approval needed".
+- **Scope:** G1 (Phase 1 specifications). Later roadmap gates G2 to G4, including merging and the preview deployment, proceed without a separate approval, with a report after each phase.
+- **Constraints:** Phase order, tests and honest reporting still apply. This record is not read as covering changes to the fixed static-only architecture, paid services, destructive operations, marking medical content reviewed without a named reviewer, or topic plans not yet written (G5).
+- **Follow-up actions:** Merge pull request #2; start Phase 2.
+
