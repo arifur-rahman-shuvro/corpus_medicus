@@ -11,7 +11,7 @@
 
 ## Deployment
 
-Preview workflow exists. The preview is **not confirmed live**: GitHub Pages must be switched on by the owner (Settings, Pages, Source: GitHub Actions).
+The preview workflow succeeded on `main` on 2026-12-23: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The address has not been opened from the development workspace (its network blocks it); the owner has not yet confirmed it on a phone.
 
 ## Not yet implemented or verified
 
