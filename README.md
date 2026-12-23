@@ -1,0 +1,60 @@
+# Corpus Medica
+
+**A global, curriculum-adaptive medical learning ecosystem.**
+
+Corpus Medica is designed to help medical students understand, visualize, connect, apply, and revise medical knowledge through an integrated learning environment. It is intended for learners across countries and medical education systems—not one national syllabus.
+
+## Product principles
+
+- **Understand before memorizing.**
+- **Visualize complex concepts.**
+- **Connect basic science with clinical medicine.**
+- **Learn through interaction and experimentation.**
+- **Maintain scientific accuracy and traceable sources.**
+- **Adapt learning pathways without duplicating core medical knowledge.**
+- **Work offline where content and browser capabilities permit.**
+
+## Read this repository in order
+
+1. [Project overview](project/PROJECT_OVERVIEW.md) — what this product is and is not.
+2. [Agent instructions](AGENTS.md) — mandatory rules for AI agents and developers.
+3. [Claude instructions](CLAUDE.md) — Claude-specific workflow.
+4. [Project status](project/PROJECT_STATUS.md) — verified current state.
+5. [Master roadmap](project/MASTER_ROADMAP.md) — approved development sequence.
+6. [Next task](project/NEXT_TASK.md) — the single next actionable task.
+7. [Architecture overview](docs/architecture/SYSTEM_OVERVIEW.md) — system boundaries and design.
+8. [International education architecture](docs/international/GLOBAL_EDUCATION_ARCHITECTURE.md).
+9. [Topic authoring workflow](docs/content/TOPIC_AUTHORING_WORKFLOW.md).
+
+## Current status
+
+The repository has been initialized with project governance and planning documentation. The application foundation has **not** yet been implemented. See [PROJECT_STATUS.md](project/PROJECT_STATUS.md).
+
+## Non-negotiable architecture direction
+
+The approved product direction is a static-first, offline-first application, intended for static hosting such as GitHub Pages. User learning data is local to the browser/device. No backend, hosted database, mandatory account system, cloud profile, or cloud synchronization may be introduced without explicit owner approval.
+
+The exact implementation stack and detailed architecture must be confirmed through repository audit, technical evaluation, and an owner-approved roadmap before implementation.
+
+## Development rule
+
+**Plan first. Obtain approval. Implement one phase at a time. Verify before marking complete.**
+
+AI agents must not infer approval from a request to inspect, research, or propose. Read [AGENTS.md](AGENTS.md) before making changes.
+
+## Repository map
+
+- `project/` — current state, roadmap, task handoff, approvals.
+- `docs/` — product, architecture, internationalization, content, and development specifications.
+- `src/` — application source, to be introduced during approved implementation.
+- `data/` — registries and structured data, to be introduced when schemas are approved.
+- `public/` — static assets, to be introduced when needed.
+- `tests/` — automated tests, to be introduced with implementation.
+- `.github/` — repository collaboration and CI workflows.
+- `.claude/` — Claude-specific rules and reusable workflows.
+
+Do not create large collections of empty directories. Add structure when a real, approved deliverable needs it.
+
+## Ownership and governance
+
+The project owner makes product, scope, architecture, destructive-change, and release decisions. Contributors and AI agents may independently make low-risk implementation decisions within approved scope, but must document material decisions.
