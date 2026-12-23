@@ -7,6 +7,8 @@ export default defineConfig({
   base: '/corpus_medicus',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
+  // Shiki writes style attributes, which the security policy forbids.
+  markdown: { syntaxHighlight: false },
   integrations: [react(), mdx()],
   // Astro emits the policy as a meta tag and adds hashes for the scripts it inlines.
   security: {

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../core/urls';
 ---
 <Base title="About and privacy">
   <h1>About and privacy</h1>
@@ -7,7 +8,10 @@ import Base from '../layouts/Base.astro';
   <h2>Privacy</h2>
   <ul>
     <li>No accounts, advertising, analytics or cookies.</li>
-    <li>The only thing saved on your device so far is your theme choice.</li>
+    <li>Your notes, bookmarks, highlights, progress, answers and theme choice are saved only in this browser. They are never sent anywhere.</li>
+    <li>Anyone with access to your unlocked device can read them. Backup files are not encrypted.</li>
+    <li>The browser can delete saved data, so keep a backup from <a href={withBase('my-learning')}>your learning space</a>.</li>
     <li>The site is hosted on GitHub Pages, which receives ordinary web requests, such as your IP address, and may log them.</li>
   </ul>
+  <p><a href={withBase('third-party-notices.txt')}>Third-party software notices</a></p>
 </Base>

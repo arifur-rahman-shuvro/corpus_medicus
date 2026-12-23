@@ -105,3 +105,11 @@ code { overflow-wrap: anywhere; }
 .links { list-style: none; padding: 0; }
 .references li { overflow-wrap: anywhere; }
 .notice.warning { border-left-color: var(--warning); }
+
+/* Personal study */
+::highlight(cm-yellow) { background-color: #f9dca4; color: #172026; }
+::highlight(cm-green) { background-color: #caecc8; color: #172026; }
+::highlight(cm-blue) { background-color: #cce3fd; color: #172026; }
+.study { border-top: 1px solid var(--border-strong); margin-top: var(--s5); }
+.mine li { margin-bottom: var(--s2); overflow-wrap: anywhere; }
+.mine input[type="file"] { min-height: 2.75rem; max-width: 100%; font: inherit; }

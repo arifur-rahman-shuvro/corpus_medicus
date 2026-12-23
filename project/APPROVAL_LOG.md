@@ -33,3 +33,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Constraints:** Phase order, tests and honest reporting still apply. This record is not read as covering changes to the fixed static-only architecture, paid services, destructive operations, marking medical content reviewed without a named reviewer, or topic plans not yet written (G5).
 - **Follow-up actions:** Merge pull request #2; start Phase 2.
 
+
+### DEC-2026-12-24-001 — Phase 4 preview passed; Phase 5 authorised
+
+- **Date:** 2026-12-24
+- **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
+- **Scope:** G2 (Phase 4 learning engines, reviewed on the preview); start Phase 5.
+- **Constraints:** As DEC-2026-12-23-002.

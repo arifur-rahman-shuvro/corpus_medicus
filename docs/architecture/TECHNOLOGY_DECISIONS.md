@@ -10,7 +10,7 @@
 | Language | TypeScript 6.0 | TypeScript 7.1 | `@astrojs/check` 0.9.12 accepts only 5 and 6 |
 | Content | MDX + data files, Zod | Headless CMS | No server; reviewable in Git. Editing needs a developer or agent |
 | Styling | CSS custom properties | Tailwind | Fewer dependencies; less ready-made utility |
-| Database | Dexie 4.4.7 | idb, localForage | Migrations and queries built in |
+| Database | Own small IndexedDB wrapper (ADR-004 amendment) | Dexie, idb, localForage | Dexie broke the script budget |
 | Scheduling | ts-fsrs 6.0.1 | SM-2 custom | Maintained, published method; needs tuning evidence |
 | Search | Pagefind 1.6.0 | Orama, FlexSearch | Indexes built HTML and loads in pieces; offline needed a service worker setting (see audit) |
 | Offline | `workbox-build` as a post-build step | `@vite-pwa/astro` 2.0.5, hand-written worker | Trial: the plugin ran before the search index existed. The direct step is small and predictable; we write the registration and update prompt ourselves |

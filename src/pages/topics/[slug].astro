@@ -37,6 +37,7 @@ const { topic, names, Content, references, prerequisites, edges } = Astro.props;
 ---
 <Base title={topic.title} current="subjects">
   <TopicView
+    id={topic.id}
     title={topic.title}
     status={topic.status as 'in-review' | 'reviewed' | 'needs-update'}
     difficulty={topic.difficulty}

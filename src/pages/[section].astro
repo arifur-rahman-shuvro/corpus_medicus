@@ -4,7 +4,8 @@ import { sections, type Section } from '../config/sections';
 import { withBase } from '../core/urls';
 
 export function getStaticPaths() {
-  return sections.map((section) => ({ params: { section: section.slug }, props: { section } }));
+  // Built sections have their own pages.
+  return sections.filter((s) => s.slug !== 'my-learning').map((section) => ({ params: { section: section.slug }, props: { section } }));
 }
 interface Props {
   section: Section;
