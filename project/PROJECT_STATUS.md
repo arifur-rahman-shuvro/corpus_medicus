@@ -6,6 +6,7 @@
 
 - Phase 2 application frame: navigation, themes, section pages that say they are not built, disclaimer and privacy page.
 - Checks: unit, build output, licences, browser and accessibility tests; CI passed on pull request #3.
+- Phase 3 content engine: schemas, integrity checks before every build, synthetic fixtures (33 unit and integration tests).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 
 ## Deployment
@@ -14,7 +15,7 @@ Preview workflow exists. The preview is **not confirmed live**: GitHub Pages mus
 
 ## Not yet implemented or verified
 
-- Content engine, learning engines, local study records, search, offline and install, learning environments.
+- Learning engines, local study records, search, offline and install, learning environments.
 - Real phones, Safari, Firefox, TalkBack and screen readers.
 - Curriculum mappings and medical content. No medical reviewer is named (D-05).
 

@@ -1,18 +1,18 @@
 # Next Task
 
-**Task:** Phase 3 — registries and content engine (CM-301 to CM-306).
+**Task:** Phase 4a — topic renderer, diagrams, graphs and timelines (CM-401 to CM-403).
 **Status:** Ready.
 
 ## Scope
 
-Implement [the content model](../docs/content/CONTENT_MODEL.md) as Zod schemas with build-time integrity checks, the curriculum registry and mapping schemas, typed relationships and the regional guideline layer. Synthetic fixtures only, in `tests/fixtures/`.
+Render a topic from validated content with citations and status notices; accessible SVG diagrams with hotspots, layers, zoom and a text alternative; graphs, timelines, step-through and comparison. Synthetic fixtures only; nothing medical is published.
 
 ## Acceptance criteria
 
-- Valid fixtures pass; each broken fixture fails the build with a clear message.
-- `reviewed` is refused without a reviewer and date.
-- No fixture appears in the built site.
+- Keyboard, touch and screen-reader alternatives for every interaction.
+- Draft and retired topics are not built.
+- Budgets still pass.
 
 ## Still open from Phase 2
 
-Confirm the preview opens on the owner's Android phone.
+Owner switches on GitHub Pages and confirms the preview on an Android phone.
