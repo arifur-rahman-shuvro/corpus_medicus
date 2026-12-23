@@ -15,4 +15,4 @@ Render a topic from validated content with citations and status notices; accessi
 
 ## Still open from Phase 2
 
-Owner switches on GitHub Pages and confirms the preview on an Android phone.
+Owner confirms the preview opens correctly on an Android phone.
