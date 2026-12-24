@@ -12,3 +12,4 @@ Ideas outside approved scope. None is scheduled until the owner accepts it.
 | I-06 | Low-data mode with text and 2D only | Slow networks, older phones | 6 | Optional |
 | I-07 | Build Arena and Revision before the Atlas | Useful to students sooner; changes Phase 7 order | 7 | Optional |
 | I-08 | Question import and export in a standard format such as QTI | Reuse by institutions | after 9 | Optional |
+| I-09 | Keep a baseline curve to compare two settings in an experiment | Shows the effect of a change | 7 | Recommended |

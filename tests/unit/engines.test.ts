@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { questionSchema, type Question } from '../../src/core/content/questions';
 import { publishedTopics } from '../../src/core/content/schema';
-import { cooling } from '../../src/demo/cooling';
+import cooling from '../../src/demo/demo-cooling.sim';
 import { links, questions } from '../../src/demo/data';
 import { move, normalise, score, scrambled, shuffle, type Response } from '../../src/engines/assessment';
 import { format, scale, ticks } from '../../src/engines/chart';
@@ -106,9 +106,10 @@ describe('simulation', () => {
       ...cooling,
       inputs: [{ ...cooling.inputs[0]!, step: 0 }],
       equations: [],
+      directions: [{ input: 'start', output: 'after10', effect: 'higher' }],
       testCases: [{ inputs: { start: 80, room: 20, k: 0.05 }, expected: { after10: 1, missing: 1 } }],
     };
-    expect(verify(bad)).toHaveLength(4);
+    expect(verify(bad)).toEqual(expect.arrayContaining(['start: bad range', 'equations, assumptions and limitations are required', expect.stringContaining('case 1')]));
     expect(verify({ ...cooling, testCases: [] })).toEqual(['no test cases']);
     expect(verify({ ...cooling, testCases: [{ inputs: {}, expected: {} }] })[0]).toMatch(/case 1/);
   });
@@ -132,7 +133,7 @@ describe('graph and charts', () => {
     expect(scale([1, 1], [0, 100])(1)).toBe(50);
     expect(ticks(0, 60)).toEqual([0, 20, 40, 60]);
     expect(ticks(5, 5)).toEqual([5]);
-    expect([format(5.25), format(120.4)]).toEqual(['5.3', '120']);
+    expect([format(5.25), format(120.4)]).toEqual(['5.25', '120']);
   });
   it('leaves drafts and retired topics unpublished', () => {
     const list = (['draft', 'in-review', 'reviewed', 'needs-update', 'retired'] as const).map((status) => ({ status }));

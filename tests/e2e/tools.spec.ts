@@ -19,7 +19,7 @@ async function sound(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 }
 
-for (const path of ['demo/', 'demo/topic/', 'demo/questions/', 'demo/simulation/']) {
+for (const path of ['demo/', 'demo/topic/', 'demo/questions/', 'demo/simulation/', 'demo/pendulum/', 'science-lab/']) {
   for (const theme of ['light', 'dark'] as const) {
     test(`${path} is accessible and fits (${theme})`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });

@@ -1,13 +1,9 @@
 ---
+import LabPage from '../../components/lab/LabPage.astro';
 import Base from '../../layouts/Base.astro';
-import CoolingDemo from '../../demo/CoolingDemo';
 ---
-<Base noindex title="Demo simulation">
-  <div data-pagefind-body>
-  <span data-pagefind-filter="type:simulation"></span>
-  <span data-pagefind-filter="subject:Demo"></span>
-  <h1>Demo simulation</h1>
-  <p class="muted">Test data only, nothing medical.</p>
-  <CoolingDemo client:load />
-  </div>
+<Base noindex title="Demo simulation" current="science-lab">
+  <LabPage name="demo-cooling" id="sim.demo-cooling" title="Demo simulation" subjects={['Demo']}>
+    <p class="notice"><strong>Test data only.</strong> Everyday physics, nothing medical.</p>
+  </LabPage>
 </Base>

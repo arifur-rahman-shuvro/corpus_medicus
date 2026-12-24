@@ -1,0 +1,21 @@
+---
+import Lab from './Lab';
+import DownloadButton from '../offline/DownloadButton';
+
+/** One experiment: search filters, offline download and the controls. */
+interface Props {
+  name: string;
+  id: string;
+  title: string;
+  subjects?: string[];
+}
+const { name, id, title, subjects = [] } = Astro.props;
+---
+<article data-pagefind-body data-download={id} data-title={title} data-subject={subjects[0] ?? ''}>
+  <h1>{title}</h1>
+  <span data-pagefind-filter="type:simulation"></span>
+  {subjects.map((s) => <span data-pagefind-filter={`subject:${s}`}></span>)}
+  <div data-pagefind-ignore><DownloadButton scopeId={id} client:idle /></div>
+  <slot />
+  <Lab name={name} client:load />
+</article>

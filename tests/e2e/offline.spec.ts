@@ -74,7 +74,7 @@ test('search filters, suggests spellings, finds notes and remembers queries', as
   await page.getByLabel('Type').selectOption('simulation');
   await page.getByLabel('Search for').fill('demo');
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  await expect(page.locator('#results li')).toHaveCount(1);
+  await expect(page.locator('#results li')).toHaveCount(2);
   await expect(page.getByRole('link', { name: 'Demo simulation' })).toBeVisible();
 
   await page.getByLabel('Type').selectOption('');
@@ -191,4 +191,15 @@ test('a downloaded plate opens offline in 3D, which is not installed with the ap
   await ready(page, 'demo/atlas/');
   await page.getByRole('button', { name: 'Show 3D view' }).click();
   await expect(page.locator('.model canvas')).toBeVisible();
+});
+
+test('a downloaded experiment runs offline', async ({ page }) => {
+  await ready(page, 'settings/');
+  await installed(page);
+  await page.getByRole('button', { name: 'Download Demo pendulum' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo pendulum' })).toBeVisible();
+  await offline();
+  await ready(page, 'demo/pendulum/');
+  await page.getByRole('button', { name: 'Raise string length' }).click();
+  await expect(page.locator('dd').first()).toHaveText('2.11 s');
 });

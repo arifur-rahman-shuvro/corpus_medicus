@@ -6,7 +6,7 @@ import { clampRetention, ratingFor } from '../../engines/rating';
 import type { Schedule } from '../../engines/schedule';
 import { Database, type Write } from './db';
 
-export const APP_VERSION = '0.6.0';
+export const APP_VERSION = '0.7.0';
 export const HISTORY_DAYS = 180;
 
 export interface Note extends Row { id: string; targetId: string; text: string }

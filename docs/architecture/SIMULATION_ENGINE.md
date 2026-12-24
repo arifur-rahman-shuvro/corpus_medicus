@@ -21,4 +21,6 @@ Change a variable, see the response, inspect graph and table, read the mechanism
 3. Boundary tests at min, max and default.
 4. A named reviewer checks behaviour before `reviewed`.
 
+As built: see [SCIENCE_LAB_PLAN.md](../product/SCIENCE_LAB_PLAN.md). Definitions also carry `mechanism` and `directions`.
+
 Every simulation says: "Simplified educational model. Not for clinical calculation."

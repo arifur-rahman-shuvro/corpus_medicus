@@ -1,0 +1,21 @@
+---
+import LabPage from '../../components/lab/LabPage.astro';
+import Base from '../../layouts/Base.astro';
+import { published } from '../../simulations/published';
+
+export async function getStaticPaths() {
+  return (await published()).map(({ name, sim, references }) => ({
+    params: { slug: name },
+    props: { name, id: sim.id, title: sim.title, status: sim.status, references },
+  }));
+}
+const { name, id, title, status, references } = Astro.props;
+---
+<Base title={title} current="science-lab">
+  <LabPage name={name} id={id} title={title}>
+    {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
+    {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
+  </LabPage>
+  <h2>References</h2>
+  <ul>{references.map((r) => <li>{r.url ? <a href={r.url} rel="noopener noreferrer">{r.title}</a> : r.title}</li>)}</ul>
+</Base>
