@@ -9,17 +9,18 @@
 - Phase 3 content engine: schemas, integrity checks before every build, synthetic fixtures (33 unit and integration tests).
 - Phase 4 learning engines: topic page with citations and status notices, diagrams, line graphs, timeline, step-through, comparison; all 14 question formats with scoring and flashcards; simulation contract and panel; concept links and prerequisite queries. 57 unit and integration tests (engines 100% line coverage); 127 browser tests passed, 2 skipped by design.
 - Phase 5 personal learning: bookmarks, notes, highlights, progress, history, journal, answer history, mastery with reasons, FSRS revision, backup export and import, delete-all. 76 unit and integration tests; 134 browser tests passed, 4 skipped by design.
+- Phase 6 search and offline: Pagefind search with filters and spelling suggestions, web app manifest and icons, service worker, per-topic and per-subject downloads, update prompt, offline page and repair. 85 unit and integration tests; 146 browser tests passed, 16 skipped by design (offline tests run at phone width only).
 - A non-medical tool demo at `/demo/` (not indexed, not listed as a subject).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 
 ## Deployment
 
-The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The owner confirmed the Phase 2 preview on 2026-12-23. The owner passed the Phase 4 preview on 2026-12-24. Phase 5 awaits the owner's check.
+The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The owner confirmed the Phase 2 preview on 2026-12-23. The owner passed the Phase 4 preview on 2026-12-24. The owner passed Phase 5 on 2026-12-24. Phase 6 awaits the owner's check on a phone, which gate G3 requires.
 
 ## Not yet implemented or verified
 
-- Search, offline and install, learning environments.
-- Phase 5 features on a real phone; Safari, Firefox, TalkBack and screen readers.
+-  offline and install, learning environments.
+- Install and offline use on a real phone; Safari and iPhone, Firefox, TalkBack and screen readers.
 - Curriculum mappings and medical content. No medical reviewer is named (D-05).
 
 ## Gates

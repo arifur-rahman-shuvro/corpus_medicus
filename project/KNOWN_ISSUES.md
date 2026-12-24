@@ -30,3 +30,10 @@ Likelihood and impact: H, M, L.
 - **Mitigation:**
 - **Status:** Open / Investigating / Mitigated / Accepted / Closed
 - **Owner decision required:** Yes / No
+
+## Limits after Phase 6 (2026-12-24)
+
+- Install and offline use are tested in desktop Chrome with automated tests only; not on a physical Android phone or any iPhone.
+- Storage-full is tested with a stand-in cache, not a full device.
+- The curriculum search filter has been built with test data only; no real mappings exist.
+- npm audit reports 10 advisories in dependencies (8 moderate, 2 high), in build tooling; CI fails only on critical.

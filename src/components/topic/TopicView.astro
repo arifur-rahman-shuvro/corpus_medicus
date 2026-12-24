@@ -1,5 +1,6 @@
 ---
 import StudyTools from '../study/StudyTools';
+import DownloadButton from '../offline/DownloadButton';
 /** Renders whatever sections a topic has; prose arrives through the slot. */
 export interface Reference {
   id: string;
@@ -12,6 +13,10 @@ export interface Reference {
 }
 interface Props {
   id: string;
+  subjects?: string[];
+  curricula?: string[];
+  /** Other names, shown so that search finds them. */
+  aliases?: string[];
   title: string;
   status: 'in-review' | 'reviewed' | 'needs-update';
   difficulty: string;
@@ -21,13 +26,19 @@ interface Props {
   prerequisites?: { title: string; href: string }[];
   references: Reference[];
 }
-const { id, title, status, difficulty, updated, reviewer, objectives, prerequisites = [], references } = Astro.props;
+const { id, subjects = [], curricula = [], aliases = [], title, status, difficulty, updated, reviewer, objectives, prerequisites = [], references } = Astro.props;
 // Read by <Cite> while the slot renders.
 Astro.locals.references = references.map((r) => r.id);
 ---
-<article class="topic">
+<article class="topic" data-pagefind-body data-download={id} data-title={title} data-subject={subjects[0] ?? ''}>
   <h1>{title}</h1>
+  <span data-pagefind-filter="type:topic"></span>
+  <span data-pagefind-filter={`difficulty:${difficulty}`}></span>
+  {subjects.map((s) => <span data-pagefind-filter={`subject:${s}`}></span>)}
+  {curricula.map((c) => <span data-pagefind-filter={`curriculum:${c}`}></span>)}
+  <div data-pagefind-ignore><DownloadButton scopeId={id} client:idle /></div>
   <p class="muted">{difficulty} · updated {updated}</p>
+  {aliases.length > 0 && <p class="muted">Also called: {aliases.join(', ')}</p>}
   {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
   {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this page may be out of date or wrong.</p>}
   {status === 'reviewed' && <p class="notice"><strong>Reviewed</strong>{reviewer ? ` by ${reviewer}` : ''}.</p>}
@@ -45,10 +56,10 @@ Astro.locals.references = references.map((r) => r.id);
     {references.map((r) => (
       <li id={r.id}>
         {[r.authors?.join(', ') || r.organisation, r.year].filter(Boolean).join(', ')}
-        {r.url ? <a href={r.url} rel="noopener noreferrer">{r.title}</a> : <span> {r.title}</span>}
+        {r.url ? <><a href={r.url} rel="noopener noreferrer">{r.title}</a><span class="muted"> (online)</span></> : <span> {r.title}</span>}
         {r.accessDate && <span class="muted"> (accessed {r.accessDate})</span>}
       </li>
     ))}
   </ol>
-  <StudyTools targetId={id} title={title} client:idle />
+  <div data-pagefind-ignore><StudyTools targetId={id} title={title} client:idle /></div>
 </article>

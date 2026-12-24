@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import OfflineList from '../components/offline/OfflineList';
+---
+<Base noindex title="Offline">
+  <h1>You are offline</h1>
+  <p>That page has not been saved on this device. Pages you have opened before, and your downloads, still work.</p>
+  <OfflineList client:load />
+</Base>

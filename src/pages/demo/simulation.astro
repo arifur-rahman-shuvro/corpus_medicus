@@ -3,7 +3,11 @@ import Base from '../../layouts/Base.astro';
 import CoolingDemo from '../../demo/CoolingDemo';
 ---
 <Base noindex title="Demo simulation">
+  <div data-pagefind-body>
+  <span data-pagefind-filter="type:simulation"></span>
+  <span data-pagefind-filter="subject:Demo"></span>
   <h1>Demo simulation</h1>
   <p class="muted">Test data only, nothing medical.</p>
   <CoolingDemo client:load />
+  </div>
 </Base>

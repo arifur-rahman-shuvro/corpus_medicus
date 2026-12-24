@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" current="search" description="Search topics, online or offline.">
+  <h1>Search</h1>
+  <p class="muted">Works offline after your first visit. There are no medical lessons yet, so only the demo pages appear.</p>
+  <form id="search" role="search" hidden>
+    <label class="stack"><span>Search for</span><input type="text" name="q" autocomplete="off" enterkeyhint="search" /></label>
+    <details>
+      <summary>Filters</summary>
+      <div id="filters"></div>
+    </details>
+    <button type="submit" class="primary">Search</button>
+  </form>
+  <noscript><p>Search needs JavaScript.</p></noscript>
+  <p id="status" role="status"></p>
+  <ul id="results" class="links"></ul>
+  <section id="mine" hidden><h2>In your notes</h2><ul></ul></section>
+  <section id="recent" hidden><h2>Recent searches</h2><ul class="chips"></ul><button type="button">Clear recent searches</button></section>
+</Base>
+<script>
+  import '../core/search-page';
+</script>

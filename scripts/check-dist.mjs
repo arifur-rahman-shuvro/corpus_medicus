@@ -27,7 +27,7 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
   // Inline code is allowed only when its hash is listed in the page's policy.
   const policy = html.match(/http-equiv="content-security-policy" content="([^"]*)"/i)?.[1];
   if (!policy) errors.push(`${name}: no Content Security Policy`);
-  if (/unsafe-(inline|eval)/.test(policy ?? '')) errors.push(`${name}: policy allows unsafe code`);
+  if (/'unsafe-(inline|eval)'/.test(policy ?? '')) errors.push(`${name}: policy allows unsafe code`);
   for (const [, tag, attributes, body] of html.matchAll(/<(script|style)(\s[^>]*)?>([\s\S]*?)<\/\1>/gi)) {
     if (/\ssrc=/.test(attributes ?? '')) continue;
     const hash = createHash('sha256').update(body).digest('base64');

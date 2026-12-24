@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { sections } from '../../src/config/sections';
 
-const paths = ['', ...sections.map((s) => `${s.slug}/`), 'settings/', 'about/'];
+const paths = ['', ...sections.map((s) => `${s.slug}/`), 'settings/', 'about/', 'offline/'];
 
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];

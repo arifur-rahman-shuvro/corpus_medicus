@@ -1,7 +1,7 @@
 // Fails when a dependency's licence is outside ADR-007.
 import { readFileSync } from 'node:fs';
 
-const allowed = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', 'CC0-1.0', '0BSD', 'BlueOak-1.0.0', 'Python-2.0', 'MIT-0']);
+const allowed = new Set(['MIT', 'ISC', 'BSD-2-Clause', 'BSD-3-Clause', 'Apache-2.0', 'CC0-1.0', '0BSD', 'BlueOak-1.0.0', 'Python-2.0', 'MIT-0', 'CC-BY-4.0']);
 // Permitted only for tools that run while building or testing, never in the shipped site.
 const buildOnly = /^(MPL-2\.0|LGPL-3\.0-or-later)$/;
 

@@ -40,3 +40,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
 - **Scope:** G2 (Phase 4 learning engines, reviewed on the preview); start Phase 5.
 - **Constraints:** As DEC-2026-12-23-002.
+
+### DEC-2026-12-24-002 — Phase 5 preview passed; Phase 6 authorised
+
+- **Date:** 2026-12-24
+- **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
+- **Scope:** Phase 5 personal learning, reviewed on the preview; start Phase 6.
+- **Constraints:** As DEC-2026-12-23-002.

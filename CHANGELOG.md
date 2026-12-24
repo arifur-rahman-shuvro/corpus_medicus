@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — 2026-12-24
+
+- Search with filters and spelling suggestions, working offline; your notes are searched on the device.
+- Installable app: manifest, icons and service worker.
+- Verified per-topic and per-subject downloads, update prompt, offline page and repair.
+
 ## 0.4.0 — 2026-12-24
 
 - Bookmarks, notes, highlights, progress, history and journal, saved on the device.

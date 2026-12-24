@@ -1,6 +1,6 @@
 # Offline and Search
 
-**Task:** CM-107 · **Status:** Proposed (G1)
+**Task:** CM-107 · **Status:** Implemented in Phase 6 (`scripts/postbuild.mjs`, `src/engines/downloads.ts`, `src/core/pwa.ts`)
 
 ## Build
 
@@ -40,3 +40,11 @@ Indexed: titles, aliases, headings, prose, references. Filters: subject, type, d
 ## Test matrix
 
 First visit then offline; uncached page; download, offline use, removal; update from previous build; interrupted download; storage full; search online and offline.
+
+## As built (Phase 6)
+
+- Precached pages (home, search, settings, section pages) are served from cache and change when the learner accepts an update. Lesson pages are network first.
+- A download scope is a topic page, or all topics of its first subject. Each holds the page and the local files it needs, verified by SHA-256.
+- Pagefind has no spelling tolerance: it can match a mistyped word to a shorter one. "Did you mean" compares titles and aliases when no result holds the words typed. Concept aliases are shown on topic pages, so they are searchable. Orama was not needed.
+- The Content Security Policy allows `'wasm-unsafe-eval'`, needed to run the search engine; script evaluation stays blocked.
+- Delete-all keeps downloads (they are not personal data); remove or repair clears them.

@@ -7,9 +7,13 @@ const image = { src: withBase('images/demo-shapes.svg'), alt: 'Three outlined sh
 const pictured = ['image-identification', 'anatomy-labelling'];
 ---
 <Base noindex title="Demo questions">
+  <div data-pagefind-body>
+  <span data-pagefind-filter="type:questions"></span>
+  <span data-pagefind-filter="subject:Demo"></span>
   <h1>Demo questions</h1>
   <p class="muted">Test data only, nothing medical. Your answers are saved on this device only, and appear in <a href={withBase('my-learning')}>your learning space</a>.</p>
   {questions.map((question, i) => (
     <Question question={question} seed={i + 3} image={pictured.includes(question.format) ? image : undefined} client:load />
   ))}
+  </div>
 </Base>
