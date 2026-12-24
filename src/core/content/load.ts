@@ -2,11 +2,12 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { parse } from 'yaml';
+import { caseSchema, type CaseRecord } from './cases.ts';
 import { questionSchema, type Question } from './questions.ts';
 import { schemas, type Kind, type Records as BaseRecords } from './schema.ts';
 
-export type Records = BaseRecords & { assessments: Question[] };
-const all = { ...schemas, assessments: questionSchema };
+export type Records = BaseRecords & { assessments: Question[]; cases: CaseRecord[] };
+const all = { ...schemas, assessments: questionSchema, cases: caseSchema };
 
 export interface Loaded {
   records: Records;
@@ -40,12 +41,11 @@ export function loadContent(root: string): Loaded {
       errors.push(`${file}: unexpected file type`);
       continue;
     }
-    // Clinical cases are added in Phase 7.
     if (!Object.hasOwn(all, folder)) {
       errors.push(`${file}: unknown content folder "${folder}"`);
       continue;
     }
-    const kind = folder as Kind | 'assessments';
+    const kind = folder as Kind | 'assessments' | 'cases';
     let data: unknown;
     try {
       data = parse(readFileSync(path, 'utf8'));

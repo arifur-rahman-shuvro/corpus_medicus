@@ -3,6 +3,7 @@ import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, w
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { stiffBicycle } from '../../src/demo/case';
 import { loadContent } from '../../src/core/content/load';
 import { isVisible } from '../../src/core/content/schema';
 import { findCycle, validate } from '../../src/core/content/validate';
@@ -133,4 +134,25 @@ layers:
     ['a picture used as a model', 'referenceIds', 'modelAssetId: asset.zz-test-square\nreferenceIds', 'wrong format for a 3D model'],
     ['a published plate without a reference', `[${reference}]`, '[]', 'needs at least one reference'],
   ])('refuses %s', (_, from, to, message) => expect(withPlate(from, to)).toContain(message));
+});
+
+describe('clinical cases', () => {
+  const demo = stiffBicycle;
+  const withCase = (change: Partial<typeof demo> = {}) => {
+    const root = broken('subjects/zz-test.yaml', null, '');
+    const { records } = loadContent(join(fixtures, 'content'));
+    const record = {
+      ...demo, id: 'case.zz-test-one', status: 'in-review' as const,
+      subjectIds: ['subject.zz-test-subject'], conceptIds: ['concept.zz-test-one'],
+      objectiveIds: [records.topics[0]!.objectives[0]!.id], referenceIds: [records.references[0]!.id], ...change,
+    };
+    mkdirSync(join(root, 'content/cases'));
+    // JSON is valid YAML.
+    writeFileSync(join(root, 'content/cases/one.yaml'), JSON.stringify(record));
+    return check(root).errors.join('\n');
+  };
+
+  it('accepts a complete case', () => expect(withCase()).toBe(''));
+  it('refuses unknown links', () => expect(withCase({ conceptIds: ['concept.zz-test-none'] })).toContain('unknown ID'));
+  it('needs a reference before publishing', () => expect(withCase({ referenceIds: [] })).toContain('needs at least one reference'));
 });

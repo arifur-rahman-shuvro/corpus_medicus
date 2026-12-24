@@ -203,3 +203,27 @@ test('a downloaded experiment runs offline', async ({ page }) => {
   await page.getByRole('button', { name: 'Raise string length' }).click();
   await expect(page.locator('dd').first()).toHaveText('2.11 s');
 });
+
+test('a downloaded case runs offline and search does not give away its ending', async ({ page }) => {
+  await ready(page, 'settings/');
+  await installed(page);
+  await page.getByRole('button', { name: 'Download Demo case: a bicycle that is hard to pedal' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo case: a bicycle that is hard to pedal' })).toBeVisible();
+
+  const search = async (words: string) => {
+    await ready(page, 'search/');
+    await page.getByText('Filters').click();
+    await page.getByLabel('Type').selectOption('case');
+    await page.getByLabel('Search for').fill(words);
+    await page.getByRole('button', { name: 'Search', exact: true }).click();
+  };
+  await search('tiring');
+  await expect(page.getByRole('link', { name: /Demo case/ })).toBeVisible();
+  await search('puncture');
+  await expect(page.getByRole('link', { name: /Demo case/ })).toHaveCount(0);
+  await offline();
+
+  await ready(page, 'demo/case/');
+  await page.getByRole('button', { name: 'Show next step' }).click();
+  await expect(page.getByRole('heading', { name: 'Step 2 of 5: History' })).toBeVisible();
+});

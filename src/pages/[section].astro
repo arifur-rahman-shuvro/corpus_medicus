@@ -5,7 +5,7 @@ import { withBase } from '../core/urls';
 
 export function getStaticPaths() {
   // Built sections have their own pages.
-  return sections.filter((s) => !['my-learning', 'search', 'atlas', 'science-lab'].includes(s.slug)).map((section) => ({ params: { section: section.slug }, props: { section } }));
+  return sections.filter((s) => !['my-learning', 'search', 'atlas', 'science-lab', 'clinical-lab'].includes(s.slug)).map((section) => ({ params: { section: section.slug }, props: { section } }));
 }
 interface Props {
   section: Section;

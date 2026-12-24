@@ -1,6 +1,6 @@
 # Content Model
 
-**Task:** CM-103 · **Status:** Approved. Implemented in `src/core/content/` and checked by `scripts/check-content.ts`, which runs before every build. Questions (`src/core/content/questions.ts`) were added in Phase 4; simulation definitions are TypeScript modules following `src/engines/simulation.ts`, stored as `src/simulations/<name>.sim.ts`; cases are added in Phase 7. Prose folders are named after their topic ID. MDX pages cite with `<Cite ref="ref.id" />`.
+**Task:** CM-103 · **Status:** Approved. Implemented in `src/core/content/` and checked by `scripts/check-content.ts`, which runs before every build. Questions (`src/core/content/questions.ts`) were added in Phase 4; simulation definitions are TypeScript modules following `src/engines/simulation.ts`, stored as `src/simulations/<name>.sim.ts`; clinical cases (`src/core/content/cases.ts`) are YAML records in `cases/`. Prose folders are named after their topic ID. MDX pages cite with `<Cite ref="ref.id" />`.
 
 ## 1. Files
 
