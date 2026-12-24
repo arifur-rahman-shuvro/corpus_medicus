@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 — 2026-12-24
+
+- Clinical Lab: case records with checks, step-by-step cases with feedback on every choice, skip and restart, and an invented non-medical demo case.
+
 ## 0.7.0 — 2026-12-24
 
 - Science Lab: experiment files checked before publishing, lab pages, − and + buttons, usual ranges, mechanism text and a second non-medical demo.

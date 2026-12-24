@@ -1,0 +1,23 @@
+---
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import { sections } from '../../config/sections';
+import { loadContent } from '../../core/content/load';
+import { isVisible } from '../../core/content/schema';
+import { withBase } from '../../core/urls';
+
+const section = sections.find((s) => s.slug === 'clinical-lab')!;
+const cases = loadContent(join(process.cwd(), 'src/content')).records.cases.filter((c) => isVisible(c.status));
+---
+<Base title={section.title} description={section.summary} current="clinical-lab">
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  {cases.length === 0 ? (
+    <p class="notice"><strong>No cases yet.</strong> The lab is built. Medical cases are added only after review.</p>
+  ) : (
+    <ul class="cards">
+      {cases.map((c) => <li><a href={withBase(`clinical-lab/${c.id.slice('case.'.length)}`)}><h2>{c.title}</h2><p>{c.summary}</p></a></li>)}
+    </ul>
+  )}
+  <p><a href={withBase('demo/case')}>Try the lab with a demo case</a> (test data, not medical).</p>
+</Base>

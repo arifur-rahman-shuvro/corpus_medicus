@@ -71,7 +71,7 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
   };
 
   // Status, review and retirement rules for every record that carries them.
-  for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.plates, ...r.relationships, ...r.assessments]) {
+  for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.plates, ...r.relationships, ...r.assessments, ...r.cases]) {
     if (record.status === 'reviewed') {
       if (!record.review) fail(record.id, 'status "reviewed" needs a review with reviewer and date');
       else if (record.review.version !== record.version) fail(record.id, 'the review is for another version; set status to "in-review"');
@@ -138,6 +138,14 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
       if (isVisible(plate.status) && asset.lifecycle !== 'approved' && asset.lifecycle !== 'integrated') fail(plate.id, `asset "${assetId}" is not approved`);
     }
     if (isVisible(plate.status) && plate.referenceIds.length === 0) fail(plate.id, 'a published plate needs at least one reference');
+  }
+
+  for (const c of r.cases) {
+    need(c.id, 'subjectIds', c.subjectIds, subjects);
+    need(c.id, 'conceptIds', c.conceptIds, concepts);
+    need(c.id, 'objectiveIds', c.objectiveIds, objectives);
+    need(c.id, 'referenceIds', c.referenceIds, references);
+    if (isVisible(c.status) && c.referenceIds.length === 0) fail(c.id, 'a published case needs at least one reference');
   }
 
   for (const ref of r.references) {

@@ -1,0 +1,29 @@
+---
+import { join } from 'node:path';
+import CasePage from '../../components/cases/CasePage.astro';
+import Base from '../../layouts/Base.astro';
+import { loadContent } from '../../core/content/load';
+import { isVisible } from '../../core/content/schema';
+
+export function getStaticPaths() {
+  const { records } = loadContent(join(process.cwd(), 'src/content'));
+  return records.cases.filter((c) => isVisible(c.status)).map((record) => ({
+    params: { slug: record.id.slice('case.'.length) },
+    props: {
+      record,
+      subjects: records.subjects.filter((s) => record.subjectIds.includes(s.id)).map((s) => s.name),
+      references: records.references.filter((r) => record.referenceIds.includes(r.id)),
+    },
+  }));
+}
+const { record, subjects, references } = Astro.props;
+---
+<Base title={record.title} current="clinical-lab">
+  <CasePage record={record} subjects={subjects}>
+    {record.status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
+    {record.status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
+    {record.status === 'reviewed' && <p class="notice"><strong>Reviewed</strong> by {record.review?.reviewer}.</p>}
+  </CasePage>
+  <h2>References</h2>
+  <ul>{references.map((r) => <li>{r.url ? <a href={r.url} rel="noopener noreferrer">{r.title}</a> : r.title}</li>)}</ul>
+</Base>

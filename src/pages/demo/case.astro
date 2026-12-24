@@ -1,0 +1,10 @@
+---
+import CasePage from '../../components/cases/CasePage.astro';
+import Base from '../../layouts/Base.astro';
+import { stiffBicycle } from '../../demo/case';
+---
+<Base noindex title="Demo case" current="clinical-lab">
+  <CasePage record={stiffBicycle} subjects={['Demo']}>
+    <p class="notice"><strong>Test data only.</strong> A bicycle repair, nothing medical.</p>
+  </CasePage>
+</Base>

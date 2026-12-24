@@ -53,3 +53,9 @@ Likelihood and impact: H, M, L.
 - No animation, saved runs or curve comparison.
 - Each experiment download includes the small code files of all experiments.
 - Slider and button use checked in desktop Chrome at phone size, not on a physical phone.
+
+## Limits after Phase 7c (2026-12-24)
+
+- A case restarts after a reload; scores are not saved and do not feed mastery or revision.
+- No bookmarks, notes or images inside cases.
+- Case data is in the page, so a learner who reads the page source can see the answers.
