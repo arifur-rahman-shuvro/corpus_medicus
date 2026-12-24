@@ -1,0 +1,31 @@
+---
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import Arena from '../../components/arena/Arena';
+import { sections } from '../../config/sections';
+import { poolOf } from '../../core/arena-pool';
+import { loadContent } from '../../core/content/load';
+import { isVisible, publishedTopics } from '../../core/content/schema';
+import { withBase } from '../../core/urls';
+
+const section = sections.find((s) => s.slug === 'arena')!;
+const { records } = loadContent(join(process.cwd(), 'src/content'));
+const questions = records.assessments.filter((q) => isVisible(q.status));
+const pool = poolOf(questions, publishedTopics(records.topics), Object.fromEntries(records.subjects.map((s) => [s.id, s.name])));
+const images = Object.fromEntries(
+  questions.flatMap((q) => {
+    const asset = records.assets.find((a) => a.id === q.assetId);
+    return asset ? [[q.id, { src: withBase(asset.path), alt: asset.alt }]] : [];
+  }),
+);
+---
+<Base title={section.title} description={section.summary} current="arena">
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  {pool.length === 0 ? (
+    <p class="notice"><strong>No questions yet.</strong> The arena is built. Medical questions are added only after review.</p>
+  ) : (
+    <Arena pool={pool} images={images} name="main" client:load />
+  )}
+  <p><a href={withBase('demo/arena')}>Try the arena with demo questions</a> (test data, not medical).</p>
+</Base>

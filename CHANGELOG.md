@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 — 2026-12-25
+
+- Knowledge Arena: custom and timed tests with filters, three challenges, marks after each question or at the end, resume or abandon, and review of every answer.
+
 ## 0.8.0 — 2026-12-24
 
 - Clinical Lab: case records with checks, step-by-step cases with feedback on every choice, skip and restart, and an invented non-medical demo case.

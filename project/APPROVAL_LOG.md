@@ -68,3 +68,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
 - **Scope:** Phase 7b Science Lab, reviewed on the preview; start the Clinical Lab (CM-703).
 - **Constraints:** As DEC-2026-12-23-002.
+
+### DEC-2026-12-24-006 — Clinical Lab passed; Knowledge Arena authorised
+
+- **Date:** 2026-12-24
+- **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
+- **Scope:** Phase 7c Clinical Lab, reviewed on the preview; start the Knowledge Arena (CM-704).
+- **Constraints:** As DEC-2026-12-23-002.

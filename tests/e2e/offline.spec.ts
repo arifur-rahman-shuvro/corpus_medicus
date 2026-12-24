@@ -227,3 +227,14 @@ test('a downloaded case runs offline and search does not give away its ending', 
   await page.getByRole('button', { name: 'Show next step' }).click();
   await expect(page.getByRole('heading', { name: 'Step 2 of 5: History' })).toBeVisible();
 });
+
+test('a downloaded arena gives a test offline', async ({ page }) => {
+  await ready(page, 'settings/');
+  await installed(page);
+  await page.getByRole('button', { name: 'Download Demo arena' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo arena' })).toBeVisible();
+  await offline();
+  await ready(page, 'demo/arena/');
+  await page.getByRole('button', { name: 'Quick five' }).click();
+  await expect(page.getByRole('heading', { name: 'Question 1 of 5' })).toBeVisible();
+});

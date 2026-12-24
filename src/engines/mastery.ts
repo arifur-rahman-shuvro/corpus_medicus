@@ -12,7 +12,7 @@ export interface Attempt {
   selfRated: boolean;
   confidence?: Confidence | undefined;
   seconds: number;
-  mode: 'practice' | 'review';
+  mode: 'practice' | 'review' | 'test';
   /** Milliseconds since 1970, as for every stored time. */
   time: number;
 }
