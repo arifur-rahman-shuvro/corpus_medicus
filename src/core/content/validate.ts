@@ -71,7 +71,7 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
   };
 
   // Status, review and retirement rules for every record that carries them.
-  for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.relationships, ...r.assessments]) {
+  for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.plates, ...r.relationships, ...r.assessments]) {
     if (record.status === 'reviewed') {
       if (!record.review) fail(record.id, 'status "reviewed" needs a review with reviewer and date');
       else if (record.review.version !== record.version) fail(record.id, 'the review is for another version; set status to "in-review"');
@@ -113,6 +113,31 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
         }
       }
     }
+  }
+
+  for (const plate of r.plates) {
+    need(plate.id, 'subjectIds', plate.subjectIds, subjects);
+    need(plate.id, 'referenceIds', plate.referenceIds, references);
+    const used = [plate.imageAssetId, ...(plate.modelAssetId ? [plate.modelAssetId] : [])];
+    need(plate.id, 'assets', used, assets);
+    const parts = plate.layers.flatMap((l) => l.parts);
+    if (new Set(parts.map((p) => p.id)).size !== parts.length) fail(plate.id, 'part IDs must be unique');
+    if (new Set(plate.layers.map((l) => l.id)).size !== plate.layers.length) fail(plate.id, 'layer IDs must be unique');
+    for (const p of parts) {
+      const [x, y] = p.at;
+      if (x < 0 || y < 0 || x > plate.width || y > plate.height) fail(plate.id, `part "${p.id}" is marked outside the picture`);
+    }
+    for (const assetId of used) {
+      const asset = r.assets.find((a) => a.id === assetId);
+      if (!asset) continue;
+      const model = assetId === plate.modelAssetId;
+      if ((asset.format === 'glb') !== model) fail(plate.id, `asset "${assetId}" has the wrong format for a ${model ? '3D model' : 'picture'}`);
+      // Budgets from docs/assets/ASSET_WORKFLOW.md.
+      const budget = model ? 5 * 1024 : asset.format === 'svg' ? 150 : 250;
+      if (asset.bytes > budget * 1024) fail(plate.id, `asset "${assetId}" is over the size budget`);
+      if (isVisible(plate.status) && asset.lifecycle !== 'approved' && asset.lifecycle !== 'integrated') fail(plate.id, `asset "${assetId}" is not approved`);
+    }
+    if (isVisible(plate.status) && plate.referenceIds.length === 0) fail(plate.id, 'a published plate needs at least one reference');
   }
 
   for (const ref of r.references) {

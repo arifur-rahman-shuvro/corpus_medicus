@@ -1,6 +1,6 @@
 {
   "name": "corpus-medica",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -20,9 +20,11 @@
   "dependencies": {
     "@astrojs/mdx": "8.2.1",
     "@astrojs/react": "7.1.11",
+    "@react-three/fiber": "9.8.2",
     "astro": "7.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "three": "0.188.0",
     "ts-fsrs": "6.0.1"
   },
   "devDependencies": {
@@ -32,6 +34,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
     "@vitest/coverage-v8": "5.1.2",
     "fake-indexeddb": "6.2.9",
     "pagefind": "1.6.0",
