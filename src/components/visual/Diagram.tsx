@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { clampView, fit, maxZoom, panBy, viewBox, zoomBy } from '../../engines/viewport';
 
 export type Shape =
   | { type: 'circle'; cx: number; cy: number; r: number }
@@ -10,36 +11,85 @@ export interface DiagramModel {
   description: string;
   width: number;
   height: number;
+  /** A picture under the parts, filling the whole width and height. */
+  image?: string | undefined;
   layers: { id: string; name: string; parts: { id: string; label: string; description: string; at: [number, number]; shape: Shape }[] }[];
 }
 
 const draw = (shape: Shape) =>
   shape.type === 'circle' ? (
-    <circle cx={shape.cx} cy={shape.cy} r={shape.r} />
+    <circle cx={shape.cx} cy={shape.cy} r={shape.r} vectorEffect="non-scaling-stroke" />
   ) : shape.type === 'rect' ? (
-    <rect x={shape.x} y={shape.y} width={shape.width} height={shape.height} />
+    <rect x={shape.x} y={shape.y} width={shape.width} height={shape.height} vectorEffect="non-scaling-stroke" />
   ) : (
-    <path d={shape.d} />
+    <path d={shape.d} vectorEffect="non-scaling-stroke" />
   );
 
-const zooms = [1, 1.5, 2, 3];
+export interface Alternate {
+  shown: string[];
+  hidden: string[];
+  selected: string | undefined;
+  select: (id: string) => void;
+}
 
-export default function Diagram({ model }: { model: DiagramModel }) {
+/** `alternate` replaces the picture, sharing its layers and selected part. */
+export default function Diagram({ model, alternate }: { model: DiagramModel; alternate?: ((state: Alternate) => ReactNode) | undefined }) {
   const id = useId();
   const [hidden, setHidden] = useState<string[]>([]);
   const [selected, setSelected] = useState<string>();
-  const [zoom, setZoom] = useState(0);
+  const [view, setView] = useState(() => fit(model));
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const dragged = useRef(false);
   const [recall, setRecall] = useState(false);
 
   const shown = model.layers.filter((l) => !hidden.includes(l.id));
   const parts = shown.flatMap((l) => l.parts);
   const part = parts.find((p) => p.id === selected);
-  const factor = zooms[zoom]!;
-  const [cx, cy] = part && factor > 1 ? part.at : [model.width / 2, model.height / 2];
-  const w = model.width / factor;
-  const h = model.height / factor;
-  const clamp = (v: number, max: number) => Math.min(Math.max(v, 0), max);
-  const viewBox = `${clamp(cx - w / 2, model.width - w)} ${clamp(cy - h / 2, model.height - h)} ${w} ${h}`;
+  // Zooming with the buttons goes towards the chosen part.
+  const step = (factor: number) =>
+    setView((v) => {
+      const next = zoomBy(v, model, factor);
+      return part && factor > 1 ? clampView({ ...next, cx: part.at[0], cy: part.at[1] }, model) : next;
+    });
+
+  const down = (e: PointerEvent) => {
+    if (!pointers.current.size) dragged.current = false;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  };
+  const move = (e: PointerEvent<SVGSVGElement>) => {
+    const from = pointers.current.get(e.pointerId);
+    if (!from) return;
+    const to = { x: e.clientX, y: e.clientY };
+    const other = [...pointers.current].find(([key]) => key !== e.pointerId)?.[1];
+    // Small wobbles are still a tap.
+    if (!other && !dragged.current && Math.hypot(to.x - from.x, to.y - from.y) < 6) return;
+    if (!dragged.current) e.currentTarget.setPointerCapture(e.pointerId);
+    dragged.current = true;
+    pointers.current.set(e.pointerId, to);
+    const box = e.currentTarget.getBoundingClientRect();
+    if (other) {
+      const before = Math.hypot(from.x - other.x, from.y - other.y);
+      const after = Math.hypot(to.x - other.x, to.y - other.y);
+      const middle: [number, number] = [((to.x + other.x) / 2 - box.left) / box.width, ((to.y + other.y) / 2 - box.top) / box.height];
+      if (before > 0) setView((v) => zoomBy(v, model, after / before, middle));
+    } else {
+      setView((v) => panBy(v, model, (from.x - to.x) / box.width, (from.y - to.y) / box.height));
+    }
+  };
+  const up = (e: PointerEvent) => pointers.current.delete(e.pointerId);
+
+  const keys = (e: KeyboardEvent) => {
+    const pans: Record<string, [number, number]> = { ArrowLeft: [-0.2, 0], ArrowRight: [0.2, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] };
+    const by = pans[e.key];
+    if (by) setView((v) => panBy(v, model, ...by));
+    else if (e.key === '+' || e.key === '=') step(1.5);
+    else if (e.key === '-') step(1 / 1.5);
+    else if (e.key === '0') setView(fit(model));
+    else return;
+    e.preventDefault();
+  };
+  // Markers and outlines keep the same size on screen at any zoom.
+  const scale = 1 / view.zoom;
 
   return (
     <figure className="diagram">
@@ -57,23 +107,48 @@ export default function Diagram({ model }: { model: DiagramModel }) {
         ))}
       </div>
       <div className="row">
-        <button type="button" onClick={() => setZoom((z) => z + 1)} disabled={zoom === zooms.length - 1}>Zoom in</button>
-        <button type="button" onClick={() => setZoom((z) => z - 1)} disabled={zoom === 0}>Zoom out</button>
+        {!alternate && (
+          <>
+            <button type="button" onClick={() => step(1.5)} disabled={view.zoom >= maxZoom}>Zoom in</button>
+            <button type="button" onClick={() => step(1 / 1.5)} disabled={view.zoom <= 1}>Zoom out</button>
+            <button type="button" onClick={() => setView(fit(model))} disabled={view.zoom <= 1}>Reset view</button>
+          </>
+        )}
         <button type="button" aria-pressed={recall} onClick={() => setRecall((r) => !r)}>Recall mode</button>
       </div>
       {/* The buttons below are the accessible way in; shapes add a pointer shortcut. */}
-      <svg viewBox={viewBox} role="img" aria-labelledby={`${id}-t ${id}-d`}>
-        <title id={`${id}-t`}>{model.title}</title>
-        <desc id={`${id}-d`}>{model.description}</desc>
-        {parts.map((p) => (
-          <g key={p.id} className={p.id === selected ? 'part selected' : 'part'} onClick={() => setSelected(p.id)}>
-            {draw(p.shape)}
-          </g>
-        ))}
-        {parts.map((p, i) => (
-          <text key={p.id} x={p.at[0]} y={p.at[1]} aria-hidden="true">{i + 1}</text>
-        ))}
-      </svg>
+      {alternate ? (
+        alternate({ shown: parts.map((p) => p.id), hidden: model.layers.filter((l) => hidden.includes(l.id)).flatMap((l) => l.parts.map((p) => p.id)), selected, select: setSelected })
+      ) : (
+        <>
+          <svg
+            viewBox={viewBox(view, model)}
+            className={view.zoom > 1 ? 'zoomed' : undefined}
+            role="application"
+            tabIndex={0}
+            aria-roledescription="zoomable picture"
+            aria-label={`${model.title}. Plus and minus zoom, arrow keys move, 0 resets.`}
+            aria-describedby={`${id}-d`}
+            onPointerDown={down}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={up}
+            onKeyDown={keys}
+          >
+            <desc id={`${id}-d`}>{model.description}</desc>
+            {model.image && <image href={model.image} width={model.width} height={model.height} />}
+            {parts.map((p) => (
+              <g key={p.id} className={p.id === selected ? 'part selected' : 'part'} onClick={() => !dragged.current && setSelected(p.id)}>
+                {draw(p.shape)}
+              </g>
+            ))}
+            {parts.map((p, i) => (
+              <text key={p.id} transform={`translate(${p.at[0]} ${p.at[1]}) scale(${scale})`} aria-hidden="true">{i + 1}</text>
+            ))}
+          </svg>
+          <p className="muted">Pinch or use the buttons to zoom. Drag to move when zoomed.</p>
+        </>
+      )}
       <ol className="chips">
         {parts.map((p, i) => (
           <li key={p.id}>

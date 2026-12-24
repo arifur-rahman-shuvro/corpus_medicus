@@ -37,3 +37,12 @@ Likelihood and impact: H, M, L.
 - Storage-full is tested with a stand-in cache, not a full device.
 - The curriculum search filter has been built with test data only; no real mappings exist.
 - npm audit reports 10 advisories in dependencies (8 moderate, 2 high), in build tooling; CI fails only on critical.
+
+## Limits after Phase 7a (2026-12-24)
+
+- 3D was tested in desktop Chrome, at phone sizes, not on a physical phone; speed and memory there are unknown.
+- The 3D code is about 250 KB gzip, fetched only on request.
+- 3D models may not use textures or compression (security policy and loader).
+- Part markers in 3D are chosen from the list or by tapping the model; the model shows no numbers.
+- The 3D view has been tried with one small model (under 10 KB), not one near the 1.5 MB budget.
+- Pressed buttons were not visibly marked before this step (a style rule was overridden); fixed for all pages.

@@ -1,18 +1,18 @@
 # Next Task
 
-**Task:** Phase 7, first step — a short plan for the Visual Atlas (image zoom and the first 3D viewer).
-**Status:** Ready to plan once the owner has checked Phase 6 on a phone (gate G3). Covered by the standing approval (DEC-2026-12-23-002); the roadmap asks for a plan and check for each environment.
-**Prerequisites:** read the roadmap, Phase 7, ADR-006, ADR-007 and `docs/assets/ASSET_WORKFLOW.md`.
+**Task:** Phase 7, second step — a short plan for the Science Lab (CM-702), then build it.
+**Status:** Ready once the owner has tried the Visual Atlas on a phone. Covered by the standing approval (DEC-2026-12-23-002).
+**Prerequisites:** read the roadmap, Phase 7, the simulation engine (`src/engines/simulation.ts`) and `docs/product/VISUAL_ATLAS_PLAN.md`.
 
 ## Scope
 
-Plan only: screens, asset formats and size budgets, licences of any 3D model and library, the fallback without 3D, and tests with non-medical test data. Then build it.
+Plan first: screens, simulation record format, stated assumptions, tests with non-medical test data. Then build it.
 
 ## Acceptance criteria
 
-- Plan lists every new dependency and asset with its licence.
+- The journey works end to end on test data, offline, at 360, 768 and 1280 px.
 - No medical content is produced.
 
 ## Still open
 
-Owner installs the app and tries it offline on Android. Medical reviewer (D-05).
+Radiology viewer (rest of CM-701). Medical reviewer (D-05).

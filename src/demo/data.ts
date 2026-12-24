@@ -95,3 +95,21 @@ export const questions: Question[] = [
   { ...common, id: 'q.demo-vignette', format: 'clinical-vignette', stem: 'Story format (non-medical): a rider pedals but the back wheel stays still. What is the most likely fault?', explanation: 'With no chain, pedal force cannot reach the wheel.', options: [{ id: 'chain', text: 'The chain has come off' }, { id: 'bell', text: 'The bell is broken' }, { id: 'light', text: 'The light is off' }], answer: 'chain' },
   { ...common, id: 'q.demo-graph', format: 'graph-interpretation', stem: 'In the cooling-drink graph, what happens to temperature over time?', explanation: 'It falls quickly, then more slowly, towards room temperature.', options: [{ id: 'fall', text: 'It falls and levels off' }, { id: 'rise', text: 'It rises steadily' }, { id: 'flat', text: 'It never changes' }], answer: 'fall' },
 ];
+
+export const house: DiagramModel = {
+  title: 'Demo plate: a toy house',
+  description: 'A front view of a small house: walls under a pointed roof, a chimney on the right, a door in the middle and a window on the left.',
+  width: 400,
+  height: 300,
+  layers: [
+    { id: 'shell', name: 'Shell', parts: [
+      { id: 'walls', label: 'Walls', description: 'Hold up the roof.', at: [262, 215], shape: { type: 'rect', x: 90, y: 130, width: 220, height: 120 } },
+      { id: 'roof', label: 'Roof', description: 'Keeps the rain out.', at: [200, 100], shape: { type: 'path', d: 'M75 132 200 45 325 132Z' } },
+      { id: 'chimney', label: 'Chimney', description: 'Carries smoke away.', at: [275, 72], shape: { type: 'rect', x: 260, y: 55, width: 30, height: 45 } },
+    ] },
+    { id: 'openings', name: 'Openings', parts: [
+      { id: 'door', label: 'Door', description: 'The way in.', at: [202, 205], shape: { type: 'rect', x: 180, y: 175, width: 45, height: 75 } },
+      { id: 'window', label: 'Window', description: 'Lets in light.', at: [137, 180], shape: { type: 'rect', x: 115, y: 160, width: 45, height: 40 } },
+    ] },
+  ],
+};

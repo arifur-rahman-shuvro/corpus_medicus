@@ -1,0 +1,23 @@
+---
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import { sections } from '../../config/sections';
+import { loadContent } from '../../core/content/load';
+import { isVisible } from '../../core/content/schema';
+import { withBase } from '../../core/urls';
+
+const section = sections.find((s) => s.slug === 'atlas')!;
+const plates = loadContent(join(process.cwd(), 'src/content')).records.plates.filter((p) => isVisible(p.status));
+---
+<Base title={section.title} description={section.summary} current="atlas">
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  {plates.length === 0 ? (
+    <p class="notice"><strong>No plates yet.</strong> The viewer is built. Medical plates are added only after review.</p>
+  ) : (
+    <ul class="cards">
+      {plates.map((p) => <li><a href={withBase(`atlas/${p.id.slice('plate.'.length)}`)}><h2>{p.title}</h2><p>{p.description}</p></a></li>)}
+    </ul>
+  )}
+  <p><a href={withBase('demo/atlas')}>Try the viewer with a demo plate</a> (test data, not medical).</p>
+</Base>

@@ -174,3 +174,21 @@ test('the app can be installed', async ({ page }) => {
   // Test browser profiles are private ones, which Chrome never offers to install from.
   expect(installabilityErrors.filter((e) => e.errorId !== 'in-incognito')).toEqual([]);
 });
+
+test('a downloaded plate opens offline in 3D, which is not installed with the app', async ({ page }) => {
+  await ready(page, '');
+  await installed(page);
+  const cached = () => page.evaluate(async () => {
+    const urls = await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).map((r) => r.url)));
+    return urls.flat().filter((u) => /Model3D|\.glb/.test(u)).length;
+  });
+  expect(await cached()).toBe(0);
+  await ready(page, 'settings/');
+  await page.getByRole('button', { name: 'Download Demo plate: a toy house' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo plate: a toy house' })).toBeVisible();
+  await offline();
+
+  await ready(page, 'demo/atlas/');
+  await page.getByRole('button', { name: 'Show 3D view' }).click();
+  await expect(page.locator('.model canvas')).toBeVisible();
+});

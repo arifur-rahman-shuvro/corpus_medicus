@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { appendFileSync, cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -96,4 +96,41 @@ describe('content rules', () => {
       });
     expect(run).toThrow(/unknown ID/);
   });
+});
+
+describe('atlas plates', () => {
+  const plate = `
+id: plate.zz-test-square
+schemaVersion: 1
+version: 1
+status: in-review
+updated: 2026-12-23
+title: ZZ Test Plate
+description: Synthetic record.
+subjectIds: [subject.zz-test-subject]
+width: 100
+height: 100
+imageAssetId: asset.zz-test-square
+referenceIds: [REF]
+layers:
+  - id: only
+    name: Only
+    parts:
+      - { id: square, label: Square, description: A square., at: [50, 50], shape: { type: rect, x: 10, y: 10, width: 80, height: 80 } }
+`;
+  const reference = /^id: (ref\.[\w-]+)$/m.exec(readFileSync(join(fixtures, 'content/references/source.yaml'), 'utf8'))![1]!;
+  const withPlate = (from = '', to = '') => {
+    const root = broken('subjects/zz-test.yaml', null, '');
+    mkdirSync(join(root, 'content/plates'));
+    writeFileSync(join(root, 'content/plates/one.yaml'), plate.replace('REF', reference).replace(from, to));
+    return check(root).errors.join('\n');
+  };
+
+  it('accepts a complete plate', () => expect(withPlate()).toBe(''));
+  it.each([
+    ['a marker outside the picture', 'at: [50, 50]', 'at: [500, 50]', 'outside the picture'],
+    ['a missing picture', 'asset.zz-test-square', 'asset.zz-test-none', 'unknown ID'],
+    ['a picture used as a model', 'referenceIds', 'modelAssetId: asset.zz-test-square\nreferenceIds', 'wrong format for a 3D model'],
+    ['a published plate without a reference', `[${reference}]`, '[]', 'needs at least one reference'],
+  ])('refuses %s', (_, from, to, message) => expect(withPlate(from, to)).toContain(message));
 });

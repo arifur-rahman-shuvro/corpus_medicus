@@ -1,0 +1,38 @@
+---
+import { join } from 'node:path';
+import PlatePage from '../../components/atlas/PlatePage.astro';
+import Base from '../../layouts/Base.astro';
+import { loadContent } from '../../core/content/load';
+import { isVisible } from '../../core/content/schema';
+import { withBase } from '../../core/urls';
+
+export function getStaticPaths() {
+  const { records } = loadContent(join(process.cwd(), 'src/content'));
+  return records.plates.filter((p) => isVisible(p.status)).map((plate) => {
+    const asset = (id: string) => records.assets.find((a) => a.id === id)!;
+    const picture = asset(plate.imageAssetId);
+    const model = plate.modelAssetId ? asset(plate.modelAssetId) : undefined;
+    return {
+      params: { slug: plate.id.slice('plate.'.length) },
+      props: {
+        plate,
+        picture: withBase(picture.path),
+        model: model && withBase(model.path),
+        subjects: records.subjects.filter((s) => plate.subjectIds.includes(s.id)).map((s) => s.name),
+        credits: [picture, model].flatMap((a) => (a ? [`${a.attribution} (${a.licence})`] : [])),
+        references: records.references.filter((r) => plate.referenceIds.includes(r.id)),
+      },
+    };
+  });
+}
+const { plate, picture, model, subjects, credits, references } = Astro.props;
+const { title, description, width, height, layers, status } = plate;
+---
+<Base title={title} current="atlas">
+  <PlatePage id={plate.id} subjects={subjects} credits={credits} model={model} plate={{ title, description, width, height, layers, image: picture }}>
+    {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
+    {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
+  </PlatePage>
+  <h2>References</h2>
+  <ul>{references.map((r) => <li>{r.url ? <a href={r.url} rel="noopener noreferrer">{r.title}</a> : r.title}</li>)}</ul>
+</Base>

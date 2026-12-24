@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — 2026-12-24
+
+- Visual Atlas, first step: plates with layers and parts, picture zoom and pan (buttons, pinch, drag, keyboard), a first 3D viewer loaded on request with a picture fallback, and a non-medical demo plate.
+- Fixed: pressed buttons now look pressed.
+
 ## 0.5.0 — 2026-12-24
 
 - Search with filters and spelling suggestions, working offline; your notes are searched on the device.

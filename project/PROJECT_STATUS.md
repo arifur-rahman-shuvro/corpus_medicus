@@ -10,17 +10,19 @@
 - Phase 4 learning engines: topic page with citations and status notices, diagrams, line graphs, timeline, step-through, comparison; all 14 question formats with scoring and flashcards; simulation contract and panel; concept links and prerequisite queries. 57 unit and integration tests (engines 100% line coverage); 127 browser tests passed, 2 skipped by design.
 - Phase 5 personal learning: bookmarks, notes, highlights, progress, history, journal, answer history, mastery with reasons, FSRS revision, backup export and import, delete-all. 76 unit and integration tests; 134 browser tests passed, 4 skipped by design.
 - Phase 6 search and offline: Pagefind search with filters and spelling suggestions, web app manifest and icons, service worker, per-topic and per-subject downloads, update prompt, offline page and repair. 85 unit and integration tests; 146 browser tests passed, 16 skipped by design (offline tests run at phone width only).
+- Phase 7a Visual Atlas ([plan](../docs/product/VISUAL_ATLAS_PLAN.md)): plate records and checks, picture zoom and pan, first 3D viewer with picture fallback, demo plate (toy house). No medical plates.
 - A non-medical tool demo at `/demo/` (not indexed, not listed as a subject).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 
 ## Deployment
 
-The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The owner confirmed the Phase 2 preview on 2026-12-23. The owner passed the Phase 4 preview on 2026-12-24. The owner passed Phase 5 on 2026-12-24. Phase 6 awaits the owner's check on a phone, which gate G3 requires.
+The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The owner confirmed the Phase 2 preview on 2026-12-23. The owner passed the Phase 4 preview on 2026-12-24. The owner passed Phase 5 on 2026-12-24. The owner passed Phase 6 on 2026-12-24 (gate G3, DEC-2026-12-24-003). The Visual Atlas awaits the owner's look on a phone.
 
 ## Not yet implemented or verified
 
--  offline and install, learning environments.
-- Install and offline use on a real phone; Safari and iPhone, Firefox, TalkBack and screen readers.
+- The other learning environments, the radiology viewer and tiled deep zoom.
+- 3D speed and memory on a real phone.
+- Safari and iPhone, Firefox, TalkBack and screen readers.
 - Curriculum mappings and medical content. No medical reviewer is named (D-05).
 
 ## Gates

@@ -42,7 +42,7 @@ function filesFor(page) {
     const text = readFileSync(toFile(url), 'utf8');
     const found = url.endsWith('.js')
       ? [...text.matchAll(/(?:from|import)\s*\(?\s*["'`]\.\/([\w.-]+\.js)["'`]/g)].map((m) => `${base}_astro/${m[1]}`)
-      : [...text.matchAll(/(?:href|src|component-url|renderer-url|before-hydration-url)="([^"#?]+\.(?:js|css|svg|png|webp|jpg))"/g)].map((m) => m[1]);
+      : [...text.matchAll(/(?:href|src|component-url|renderer-url|before-hydration-url|data-offline-file)="([^"#?]+\.(?:js|css|svg|png|webp|jpg|glb))"/g)].map((m) => m[1]);
     for (const next of found) {
       if (next.startsWith(base) && !seen.has(next)) {
         seen.add(next);
@@ -91,6 +91,8 @@ const sw = await generateSW({
     'icons/*.png',
     '{theme.js,favicon.svg,manifest.webmanifest,downloads.json,search-terms.json}',
   ],
+  // The 3D code is large: cached on first use or with a download, not on install.
+  globIgnores: ['_astro/Model3D*'],
   modifyURLPrefix: { '': base },
   cacheId: 'cm',
   inlineWorkboxRuntime: true,
@@ -118,7 +120,7 @@ const sw = await generateSW({
       },
     },
     {
-      urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/(_astro|images)\//.test(url.pathname),
+      urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/(_astro|images|models)\//.test(url.pathname),
       handler: 'CacheFirst',
       options: {
         cacheName: 'cm-assets',

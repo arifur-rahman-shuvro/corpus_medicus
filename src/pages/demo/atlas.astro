@@ -1,0 +1,11 @@
+---
+import PlatePage from '../../components/atlas/PlatePage.astro';
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../core/urls';
+import { house } from '../../demo/data';
+---
+<Base noindex title="Demo plate" current="atlas">
+  <PlatePage id="plate.demo" subjects={['Demo']} plate={{ ...house, image: withBase('images/demo-house.svg') }} model={withBase('models/demo-house.glb')}>
+    <p class="notice"><strong>Test data only.</strong> A toy house, nothing medical.</p>
+  </PlatePage>
+</Base>

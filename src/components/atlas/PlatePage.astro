@@ -1,0 +1,25 @@
+---
+import PlateViewer from './PlateViewer';
+import DownloadButton from '../offline/DownloadButton';
+import type { DiagramModel } from '../visual/Diagram';
+
+/** One atlas plate: search filters, offline download and the viewer. */
+interface Props {
+  id: string;
+  plate: DiagramModel;
+  model?: string | undefined;
+  subjects: string[];
+  credits?: string[];
+}
+const { id, plate, model, subjects, credits = [] } = Astro.props;
+---
+<article data-pagefind-body data-download={id} data-title={plate.title} data-subject={subjects[0] ?? ''} data-offline-file={model}>
+  <h1>{plate.title}</h1>
+  <span data-pagefind-filter="type:atlas"></span>
+  {subjects.map((s) => <span data-pagefind-filter={`subject:${s}`}></span>)}
+  <div data-pagefind-ignore><DownloadButton scopeId={id} client:idle /></div>
+  <p>{plate.description}</p>
+  <slot />
+  <PlateViewer plate={plate} model={model} client:load />
+  {credits.length > 0 && <p class="muted">Pictures and models: {credits.join('; ')}</p>}
+</article>

@@ -70,6 +70,26 @@ export const schemas = {
     usedBy: list(anyId), tool: text.optional(), prompt: text.optional(), validation: text.optional(),
     lifecycle: z.enum(['planned', 'prompt-ready', 'generated', 'under-review', 'approved', 'integrated']),
   }),
+  plates: z.strictObject({
+    ...tracked, id: id('plate'), title: text, description: text,
+    subjectIds: z.array(id('subject')).min(1),
+    width: z.int().positive(), height: z.int().positive(),
+    imageAssetId: id('asset'),
+    modelAssetId: id('asset').optional(),
+    referenceIds: list(id('ref')),
+    layers: z.array(z.strictObject({
+      id: z.string().regex(new RegExp(`^${slug}$`)), name: text,
+      parts: z.array(z.strictObject({
+        id: z.string().regex(new RegExp(`^${slug}$`)), label: text, description: text,
+        at: z.tuple([z.number(), z.number()]),
+        shape: z.discriminatedUnion('type', [
+          z.strictObject({ type: z.literal('circle'), cx: z.number(), cy: z.number(), r: z.number().positive() }),
+          z.strictObject({ type: z.literal('rect'), x: z.number(), y: z.number(), width: z.number().positive(), height: z.number().positive() }),
+          z.strictObject({ type: z.literal('path'), d: text }),
+        ]),
+      })).min(1),
+    })).min(1),
+  }),
   relationships: z.strictObject({
     ...tracked, id: id('rel'), sourceId: anyId, targetId: anyId, explanation: text,
     type: z.enum(['prerequisite', 'structural', 'functional', 'mechanistic', 'developmental', 'pathological', 'pharmacological', 'clinical', 'comparative']),
