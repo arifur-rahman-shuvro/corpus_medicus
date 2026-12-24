@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import OfflineManager from '../components/offline/OfflineManager';
 ---
 <Base title="Settings" current="settings">
   <h1>Settings</h1>
@@ -10,4 +11,5 @@ import Base from '../layouts/Base.astro';
     <label><input type="radio" name="theme" value="dark" /> Dark</label>
   </fieldset>
   <noscript><p>The theme follows your device setting. Choosing one needs JavaScript.</p></noscript>
+  <OfflineManager client:idle />
 </Base>

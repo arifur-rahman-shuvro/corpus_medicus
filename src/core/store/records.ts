@@ -1,12 +1,12 @@
 /** Every read and write of personal data goes through here. Nothing leaves the device. */
 import type { Rating } from '../../engines/assessment';
-import { backedUp, makeBackup, merge, parseBackup, tableNames, type Backup, type Data, type Row, type Table } from '../../engines/backup';
+import { backedUp, makeBackup, merge, parseBackup, type Backup, type Data, type Row, type Table } from '../../engines/backup';
 import { DAY, mastery, type Attempt, type Mastery } from '../../engines/mastery';
 import { clampRetention, ratingFor } from '../../engines/rating';
 import type { Schedule } from '../../engines/schedule';
 import { Database, type Write } from './db';
 
-export const APP_VERSION = '0.4.0';
+export const APP_VERSION = '0.5.0';
 export const HISTORY_DAYS = 180;
 
 export interface Note extends Row { id: string; targetId: string; text: string }
@@ -51,6 +51,9 @@ export const setProgress = (targetId: string, title: string, state: string, now 
   put('progress', { targetId, title, state, updated: now });
 export const addJournal = (date: string, text: string, now = Date.now()) =>
   put('journal', { id: uuid(), date, text: text.trim(), updated: now });
+
+export const saveDownload = (d: { scopeId: string; version: string; title: string; bytes: number }, now = Date.now()) =>
+  put('downloads', { ...d, state: 'ready', updated: now });
 
 export async function visit(targetId: string, title: string, now = Date.now()): Promise<void> {
   // One history row per page per hour, so reloading does not flood the list.
@@ -134,7 +137,7 @@ export async function importBackup(text: string, mode: 'merge' | 'replace'): Pro
   await db().write(writes);
 }
 
-export const deleteAll = (): Promise<void> => db().write(tableNames.map((table) => ({ table, clear: true })));
+export const deleteAll = (): Promise<void> => db().write(backedUp.map((table) => ({ table, clear: true })));
 
 /** True after 30 days of new data with no export. */
 export async function backupDue(now = Date.now()): Promise<boolean> {

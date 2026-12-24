@@ -7,6 +7,8 @@ export default defineConfig({
   forbidOnly: !!process.env['CI'],
   use: {
     baseURL: 'http://localhost:4321/corpus_medicus/',
+    // The offline tests turn this back on; elsewhere every request should reach the server.
+    serviceWorkers: 'block',
     launchOptions: executablePath ? { executablePath } : {},
   },
   projects: [

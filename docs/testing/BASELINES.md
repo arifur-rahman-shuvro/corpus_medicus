@@ -18,3 +18,15 @@ Automated tools find only part of accessibility problems. TalkBack, screen-reade
 ## Phase 5, 2026-12-24
 
 Script downloaded per page, gzipped, measured by `tests/e2e/budget.spec.ts`: plain pages 0.5 KB, demo topic 76 KB, demo questions 75 KB, simulation 70 KB, learning space 78 KB. Budget 100 KB.
+
+## Phase 6, 2026-12-24
+
+Lighthouse 13.9.1, mobile profile, local server (not the live site):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Home | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+| Demo topic | 100 | 100 | 100 | 60 (not indexed on purpose) | 1.1 s | 0.054 | 0 ms |
+| Search | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
+
+Script per page, gzipped: plain pages 1 KB, demo topic 77.5 KB, search 32 KB. Search index 211 KB. Precache 70 files at most 705 KB.
