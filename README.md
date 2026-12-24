@@ -39,7 +39,7 @@ Node 24. `npm ci`, then `npm run dev`. `npm run verify` runs every check (set `C
 
 ## Current status
 
-Phases 0 and 1 are approved. Phases 2 (application frame), 3 (content engine), 4 (learning engines), 5 (personal learning) and 6 (search and offline) are built; Phase 7 has started with the [Visual Atlas](docs/product/VISUAL_ATLAS_PLAN.md), [Science Lab](docs/product/SCIENCE_LAB_PLAN.md) and [Clinical Lab](docs/product/CLINICAL_LAB_PLAN.md). There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
+Phases 0 and 1 are approved. Phases 2 (application frame), 3 (content engine), 4 (learning engines), 5 (personal learning) and 6 (search and offline) are built; Phase 7 has started with the [Visual Atlas](docs/product/VISUAL_ATLAS_PLAN.md), [Science Lab](docs/product/SCIENCE_LAB_PLAN.md), [Clinical Lab](docs/product/CLINICAL_LAB_PLAN.md) and [Knowledge Arena](docs/product/KNOWLEDGE_ARENA_PLAN.md). There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
 
 ## Non-negotiable architecture direction
 

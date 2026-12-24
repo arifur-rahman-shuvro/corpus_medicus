@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arena from '../../components/arena/Arena';
+import DownloadButton from '../../components/offline/DownloadButton';
+import { withBase } from '../../core/urls';
+import { questions } from '../../demo/data';
+
+const pool = questions.map((question) => ({ question, subjects: ['Demo'], topics: ['Demo topic: how a bicycle moves'] }));
+const picture = { src: withBase('images/demo-shapes.svg'), alt: 'Three outlined shapes numbered 1 to 3, from left to right.' };
+const images = { 'q.demo-image': picture, 'q.demo-label': picture };
+---
+<Base noindex title="Demo arena" current="arena">
+  <div data-download="arena.demo" data-title="Demo arena" data-subject="Demo" data-offline-file={picture.src}>
+    <h1>Demo arena</h1>
+    <p class="notice"><strong>Test data only.</strong> Shapes and everyday things, nothing medical.</p>
+    <DownloadButton scopeId="arena.demo" client:idle />
+    <Arena pool={pool} images={images} name="demo" client:load />
+  </div>
+</Base>

@@ -59,3 +59,11 @@ Likelihood and impact: H, M, L.
 - A case restarts after a reload; scores are not saved and do not feed mastery or revision.
 - No bookmarks, notes or images inside cases.
 - Case data is in the page, so a learner who reads the page source can see the answers.
+
+## Limits after Phase 7d (2026-12-24)
+
+- Past test results are not kept; they are gone after leaving the page.
+- A test's clock stops while the app is closed, so a timed test is not exam-proof.
+- Closing the app within a moment of an action can lose that last step.
+- Only one unfinished test is kept per arena.
+- Topic and subject filters have been tried with demo and test data only.

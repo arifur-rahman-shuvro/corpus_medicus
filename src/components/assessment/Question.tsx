@@ -9,19 +9,29 @@ interface Props {
   image?: { src: string; alt: string } | undefined;
   /** Fixes option order so the server and browser render the same page. */
   seed?: number;
-  mode?: 'practice' | 'review';
+  mode?: 'practice' | 'review' | 'test';
   onSaved?: () => void;
+  /** An answer given earlier: shown as answered, and not recorded again. */
+  initial?: Response | undefined;
+  /** Test conditions: record the answer but show no marks until later. */
+  hideMarks?: boolean;
+  onAnswer?: (response: Response) => void;
 }
 
-export default function Question({ question: q, image, seed = 1, mode = 'practice', onSaved }: Props) {
+export default function Question({ question: q, image, seed = 1, mode = 'practice', onSaved, initial, hideMarks = false, onAnswer }: Props) {
   const name = useId();
-  const [truth, setTruth] = useState<Record<string, boolean>>({});
-  const [picks, setPicks] = useState<string[]>([]);
-  const [values, setValues] = useState<Record<string, string>>({});
-  const [order, setOrder] = useState(() => ('items' in q ? scrambled(q.items, seed) : []));
-  const [revealed, setRevealed] = useState(false);
-  const [result, setResult] = useState<Result>();
+  const [truth, setTruth] = useState<Record<string, boolean>>(initial?.kind === 'truth' ? initial.values : {});
+  const [picks, setPicks] = useState<string[]>(initial?.kind === 'choice' ? [initial.value] : initial?.kind === 'choices' ? initial.values : []);
+  const [values, setValues] = useState<Record<string, string>>(initial?.kind === 'placement' || initial?.kind === 'blanks' ? initial.values : {});
+  const [order, setOrder] = useState(() => {
+    if (!('items' in q)) return [];
+    if (initial?.kind === 'order') return initial.values.map((id) => q.items.find((i) => i.id === id)!);
+    return scrambled(q.items, seed);
+  });
+  const [revealed, setRevealed] = useState(initial !== undefined);
+  const [result, setResult] = useState<Result | undefined>(() => (initial ? score(q, initial) : undefined));
   const done = result !== undefined;
+  const marks = done && !hideMarks;
   const [confidence, setConfidence] = useState<Confidence>();
   const [saved, setSaved] = useState('');
   const started = useRef(0);
@@ -29,6 +39,7 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
   const submit = (response: Response) => {
     const marked = score(q, response);
     setResult(marked);
+    onAnswer?.(response);
     const seconds = started.current ? Math.round((Date.now() - started.current) / 1000) : 0;
     const attempt = { questionId: q.id, questionVersion: q.version, conceptIds: q.conceptIds, difficulty: q.difficulty, score: marked.score, selfRated: marked.selfRated, confidence, seconds, mode };
     recordAttempt(attempt, response.kind === 'card' ? response.value : undefined).then(
@@ -47,7 +58,7 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
     setSaved('');
     started.current = 0;
   };
-  const tick = (id: string) => (done && id in result.parts ? (result.parts[id] ? ' ✓ right' : ' ✗ wrong') : '');
+  const tick = (id: string) => (marks && id in result.parts ? (result.parts[id] ? ' ✓ right' : ' ✗ wrong') : '');
   const check = (response: Response, ready: boolean) =>
     !done && (
       <button type="button" className="primary" disabled={!ready} onClick={() => submit(response)}>Check answer</button>
@@ -67,7 +78,7 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
                   {v ? 'True' : 'False'}
                 </label>
               ))}
-              {done && s.explanation && <p className="muted">{s.explanation}</p>}
+              {marks && s.explanation && <p className="muted">{s.explanation}</p>}
             </fieldset>
           ))}
           {check({ kind: 'truth', values: truth }, Object.keys(truth).length === q.statements.length)}
@@ -96,9 +107,9 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
                       setPicks(!many ? [o.id] : picks.includes(o.id) ? picks.filter((p) => p !== o.id) : [...picks, o.id])
                     }
                   />
-                  <span>{o.text}{done && (right(o.id) ? ' ✓ correct answer' : picks.includes(o.id) ? ' ✗ wrong' : '')}</span>
+                  <span>{o.text}{marks && (right(o.id) ? ' ✓ correct answer' : picks.includes(o.id) ? ' ✗ wrong' : '')}</span>
                 </label>
-                {done && o.explanation && <p className="muted">{o.explanation}</p>}
+                {marks && o.explanation && <p className="muted">{o.explanation}</p>}
               </div>
             ))}
           </fieldset>
@@ -121,7 +132,7 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
                 <option value="">Choose…</option>
                 {choices.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
-              {done && !result.parts[p.id] && <span className="muted">Correct: {p.answer}</span>}
+              {marks && !result.parts[p.id] && <span className="muted">Correct: {p.answer}</span>}
             </label>
           ))}
           {check({ kind: 'placement', values }, q.pairs.every((p) => values[p.id]))}
@@ -136,7 +147,7 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
             <label key={b.id} className="stack">
               <span>{b.label}{tick(b.id)}</span>
               <input type="text" autoComplete="off" readOnly={done} value={values[b.id] ?? ''} onChange={(e) => setValues({ ...values, [b.id]: e.target.value })} />
-              {done && !result.parts[b.id] && <span className="muted">Accepted: {b.accept.join(', ')}</span>}
+              {marks && !result.parts[b.id] && <span className="muted">Accepted: {b.accept.join(', ')}</span>}
             </label>
           ))}
           {check({ kind: 'blanks', values }, q.blanks.every((b) => values[b.id]?.trim()))}
@@ -155,7 +166,7 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
               </li>
             ))}
           </ol>
-          {done && <p className="muted">Correct order: {q.items.map((i) => i.text).join(' → ')}</p>}
+          {marks && <p className="muted">Correct order: {q.items.map((i) => i.text).join(' → ')}</p>}
           {check({ kind: 'order', values: order.map((i) => i.id) }, true)}
         </>
       );
@@ -214,13 +225,14 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
       )}
       {body}
       <div aria-live="polite">
-        {done && (
+        {done && hideMarks && <p className="notice">Answer recorded. Marks come at the end.</p>}
+        {marks && (
           <div className="notice">
             <p><strong>{result.selfRated ? 'Your own rating' : 'Score'}: {Math.round(result.score * 100)}%</strong></p>
             <p>{q.explanation}</p>
             <p className="muted">{saved}</p>
             <div className="row">
-              <button type="button" onClick={reset}>Try again</button>
+              {!initial && mode !== 'test' && <button type="button" onClick={reset}>Try again</button>}
               {q.format !== 'flashcard' && result.score === 1 && (
                 <button type="button" onClick={() => addCard(q.id).then(() => { setSaved('Added to revision.'); onSaved?.(); })}>Add to revision</button>
               )}
