@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — 2026-12-24
+
+- Science Lab: experiment files checked before publishing, lab pages, − and + buttons, usual ranges, mechanism text and a second non-medical demo.
+- Results under 10 now show two decimals.
+
 ## 0.6.0 — 2026-12-24
 
 - Visual Atlas, first step: plates with layers and parts, picture zoom and pan (buttons, pinch, drag, keyboard), a first 3D viewer loaded on request with a picture fallback, and a non-medical demo plate.

@@ -1,12 +1,12 @@
 # Next Task
 
-**Task:** Phase 7, second step — a short plan for the Science Lab (CM-702), then build it.
-**Status:** Ready once the owner has tried the Visual Atlas on a phone. Covered by the standing approval (DEC-2026-12-23-002).
-**Prerequisites:** read the roadmap, Phase 7, the simulation engine (`src/engines/simulation.ts`) and `docs/product/VISUAL_ATLAS_PLAN.md`.
+**Task:** Phase 7, third step — a short plan for the Clinical Lab (CM-703), then build it.
+**Status:** Ready once the owner has tried the Science Lab on a phone. Covered by the standing approval (DEC-2026-12-23-002).
+**Prerequisites:** read the roadmap, Phase 7, `docs/content/CLINICAL_CASE_STANDARDS.md` and the assessment engine.
 
 ## Scope
 
-Plan first: screens, simulation record format, stated assumptions, tests with non-medical test data. Then build it.
+Plan first: case record format, progressive disclosure, feedback, screens and tests with invented non-medical cases. Then build it.
 
 ## Acceptance criteria
 

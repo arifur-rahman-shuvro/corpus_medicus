@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sections } from '../../config/sections';
+import { withBase } from '../../core/urls';
+import { published } from '../../simulations/published';
+
+const section = sections.find((s) => s.slug === 'science-lab')!;
+const experiments = await published();
+---
+<Base title={section.title} description={section.summary} current="science-lab">
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  {experiments.length === 0 ? (
+    <p class="notice"><strong>No experiments yet.</strong> The lab is built. Medical experiments are added only after review.</p>
+  ) : (
+    <ul class="cards">
+      {experiments.map((e) => <li><a href={withBase(`science-lab/${e.name}`)}><h2>{e.sim.title}</h2></a></li>)}
+    </ul>
+  )}
+  <h2>Try the lab with test data</h2>
+  <ul>
+    <li><a href={withBase('demo/simulation')}>A cooling drink</a></li>
+    <li><a href={withBase('demo/pendulum')}>A swinging pendulum</a></li>
+  </ul>
+</Base>

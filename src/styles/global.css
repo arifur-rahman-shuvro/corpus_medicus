@@ -89,6 +89,8 @@ figcaption, caption { font-weight: 700; text-align: left; margin-bottom: var(--s
 .diagram svg.zoomed { touch-action: none; cursor: grab; }
 .model { position: relative; width: 100%; max-width: 32rem; aspect-ratio: 4 / 3; border: 1px solid var(--border-strong); border-radius: .5rem; overflow: hidden; touch-action: pan-y; margin-bottom: var(--s3); }
 .model canvas { display: block; }
+.stepper { display: flex; align-items: center; gap: var(--s2); max-width: 32rem; }
+.stepper input { flex: 1; min-width: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; padding: 0; margin-top: var(--s3); }
 summary { min-height: 2.75rem; display: list-item; align-content: center; cursor: pointer; }
 .chart .grid { stroke: var(--border-strong); stroke-opacity: .35; }

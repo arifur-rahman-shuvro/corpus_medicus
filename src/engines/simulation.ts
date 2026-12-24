@@ -30,12 +30,18 @@ export interface Simulation {
   status: 'draft' | 'in-review' | 'reviewed' | 'needs-update';
   inputs: Input[];
   outputs: Output[];
+  objectiveIds: string[];
+  referenceIds: string[];
+  /** Why the result changes, in words. */
+  mechanism: string[];
   equations: string[];
   assumptions: string[];
   limitations: string[];
-  graph: { xLabel: string; yLabel: string; from: number; to: number; points: number };
+  graph: { xLabel: string; yLabel: string; from: number; to: number; points: number; yRange?: [number, number] };
   run(values: Record<string, number>): Record<string, number>;
   curve(values: Record<string, number>, x: number): number;
+  /** Raising `input` across its range, others at default, moves `output` this way. */
+  directions: { input: string; output: string; effect: Direction }[];
   testCases: { inputs: Record<string, number>; expected: Record<string, number>; tolerance?: number }[];
 }
 
@@ -77,7 +83,27 @@ export function verify(sim: Simulation): string[] {
   if (!sim.equations.length || !sim.assumptions.length || !sim.limitations.length) {
     problems.push('equations, assumptions and limitations are required');
   }
+  if (!sim.mechanism.length) problems.push('a mechanism is required');
   if (!sim.testCases.length) problems.push('no test cases');
+  if (!sim.directions.length) problems.push('no direction checks');
+  // Every limit must give a result.
+  for (const i of sim.inputs) {
+    for (const value of [i.min, i.default, i.max]) {
+      const result = evaluate(sim, { ...defaults(sim), [i.name]: value });
+      if (!result.ok) problems.push(`${i.name} at ${value}: ${result.error}`);
+    }
+  }
+  for (const d of sim.directions) {
+    const input = sim.inputs.find((i) => i.name === d.input);
+    const at = (value: number) => {
+      const result = evaluate(sim, { ...defaults(sim), [d.input]: value });
+      return result.ok ? result.values[d.output] : undefined;
+    };
+    const low = input && at(input.min);
+    const high = input && at(input.max);
+    if (low === undefined || high === undefined) problems.push(`direction ${d.input} → ${d.output}: cannot be checked`);
+    else if (direction(low, high) !== d.effect) problems.push(`direction ${d.input} → ${d.output}: went ${direction(low, high)}, expected ${d.effect}`);
+  }
   sim.testCases.forEach((test, n) => {
     const result = evaluate(sim, test.inputs);
     if (!result.ok) return problems.push(`case ${n + 1}: ${result.error}`);
@@ -97,3 +123,9 @@ export type Direction = 'higher' | 'lower' | 'same';
 
 export const direction = (before: number, after: number): Direction =>
   Math.abs(after - before) < 1e-9 ? 'same' : after > before ? 'higher' : 'lower';
+
+/** One or more steps up or down, kept in range and free of rounding noise. */
+export function stepBy(input: Input, value: number, steps: number): number {
+  const decimals = String(input.step).split('.')[1]?.length ?? 0;
+  return Number(Math.min(Math.max(value + steps * input.step, input.min), input.max).toFixed(decimals));
+}

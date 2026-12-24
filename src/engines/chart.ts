@@ -16,4 +16,8 @@ export function ticks(min: number, max: number, count = 5): number[] {
   return out;
 }
 
-export const format = (value: number): string => String(Number(value.toFixed(Math.abs(value) >= 100 ? 0 : 1)));
+/** Small numbers keep two decimals, so that a small change can be seen. */
+export const format = (value: number): string => {
+  const size = Math.abs(value);
+  return String(Number(value.toFixed(size >= 100 ? 0 : size >= 10 ? 1 : 2)));
+};

@@ -46,3 +46,10 @@ Likelihood and impact: H, M, L.
 - Part markers in 3D are chosen from the list or by tapping the model; the model shows no numbers.
 - The 3D view has been tried with one small model (under 10 KB), not one near the 1.5 MB budget.
 - Pressed buttons were not visibly marked before this step (a style rule was overridden); fixed for all pages.
+
+## Limits after Phase 7b (2026-12-24)
+
+- Experiments cannot be marked `reviewed` yet: they have no review record.
+- No animation, saved runs or curve comparison.
+- Each experiment download includes the small code files of all experiments.
+- Slider and button use checked in desktop Chrome at phone size, not on a physical phone.
