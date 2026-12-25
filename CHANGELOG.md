@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0 — 2026-12-25
+
+- Subject Library: subjects by stage with topics, what comes first, progress and study path labels, and a made-up demo. The placeholder section page is removed.
+
 ## 0.12.0 — 2026-12-25
 
 - Revision Center with due cards, explained suggestions and concept states; study path selection; a "Today" panel on Home; a made-up demo course.

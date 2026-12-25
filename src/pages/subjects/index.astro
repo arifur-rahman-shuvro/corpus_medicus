@@ -1,0 +1,24 @@
+---
+import { join } from 'node:path';
+import Library from '../../components/library/Library';
+import { sections } from '../../config/sections';
+import { loadContent } from '../../core/content/load';
+import { library } from '../../core/library';
+import { studyCatalogue } from '../../core/study-catalogue';
+import { withBase } from '../../core/urls';
+import Base from '../../layouts/Base.astro';
+
+const section = sections.find((s) => s.slug === 'subjects')!;
+const { records } = loadContent(join(process.cwd(), 'src/content'));
+const subjects = library(records);
+---
+<Base title={section.title} description={section.summary} current="subjects">
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  {subjects.length === 0 ? (
+    <p class="notice"><strong>No subjects yet.</strong> The library is built. Medical topics are added one at a time, after review.</p>
+  ) : (
+    <Library subjects={subjects} curricula={studyCatalogue(records).curricula} revision={withBase('revision')} client:load />
+  )}
+  <p><a href={withBase('demo/subjects')}>Try the library with demo data</a> (test data, not medical).</p>
+</Base>

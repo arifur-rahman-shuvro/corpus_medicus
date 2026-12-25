@@ -21,7 +21,8 @@ High-level index. Task IDs are defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
 | CM-704 | Knowledge Arena | 7 | Completed | Medium |
 | CM-705 | Knowledge Graph | 7 | Completed | Medium |
 | CM-706 | Visual Learning Studio | 7 | Completed | Medium |
-| CM-707 | Adaptive paths, Revision Center, Home dashboard | 7 | In Review: built, owner check pending | Medium |
+| CM-707 | Adaptive paths, Revision Center, Home dashboard | 7 | Completed | Medium |
+| CM-708 | Subject Library | 7 | In Review: built, owner check pending | Medium |
 | CM-801–805 | Quality | 8 | Backlog | High |
 | CM-901–903 | Release | 9 | Backlog | High |
 | CM-1001–1003 | Validation topics | 10 | Backlog | Medium |

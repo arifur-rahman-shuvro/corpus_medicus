@@ -26,14 +26,18 @@ const json = <T>(text: string | undefined): T | undefined => {
   }
 };
 
+export const loadPathway = async (scope = ''): Promise<Pathway> => json<Pathway>(await store.setting(`pathway${scope}`)) ?? {};
+export const loadProgress = async (): Promise<Record<string, string>> =>
+  Object.fromEntries((await store.all<store.Progress>('progress')).map((p) => [p.targetId, p.state]));
+
 /** `scope` keeps the demo's choices apart from real ones. */
 export async function loadStudy(catalogue: StudyCatalogue, scope = '') {
-  const pathway = json<Pathway>(await store.setting(`pathway${scope}`)) ?? {};
+  const pathway = await loadPathway(scope);
   const hidden = json<Record<string, string>>(await store.setting(`dismissed${scope}`)) ?? {};
   const today = day(Date.now());
   const due = await store.dueCards();
   const mastery = await store.masteryByConcept();
-  const progress = Object.fromEntries((await store.all<store.Progress>('progress')).map((p) => [p.targetId, p.state]));
+  const progress = await loadProgress();
   const topicIds = new Set(catalogue.topics.map((t) => t.id));
   const last = (await store.all<store.Visit>('history')).filter((v) => topicIds.has(v.targetId)).sort((a, b) => b.updated - a.updated)[0];
   const chosen = catalogue.curricula.find((c) => c.id === pathway.curriculum);

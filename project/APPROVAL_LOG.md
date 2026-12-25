@@ -96,3 +96,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
 - **Scope:** Phase 7f Visual Learning Studio, reviewed on the preview; start adaptive paths, Revision Center, curriculum selection and Home dashboard (CM-707).
 - **Constraints:** As DEC-2026-12-23-002.
+
+### DEC-2026-12-25-004 — CM-707 passed; Subject Library added and authorised
+
+- **Date:** 2026-12-25
+- **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised", replying to a report that asked whether to build the Subject Library and said this reply would mean yes.
+- **Scope:** Phase 7g reviewed on the preview; add the Subject Library to Phase 7 as CM-708 and build it.
+- **Constraints:** As DEC-2026-12-23-002.
