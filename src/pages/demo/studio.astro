@@ -1,0 +1,15 @@
+---
+import DownloadButton from '../../components/offline/DownloadButton';
+import Studio from '../../components/studio/Studio';
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../core/urls';
+import { house, houseSteps } from '../../demo/data';
+---
+<Base noindex title="Demo studio" current="studio">
+  <div data-download="studio.demo" data-title="Demo studio" data-subject="Demo">
+    <h1>Demo studio: building a toy house</h1>
+    <p class="notice"><strong>Test data only.</strong> A toy house, nothing medical.</p>
+    <DownloadButton scopeId="studio.demo" client:idle />
+    <Studio id="plate.demo" plate={{ ...house, image: withBase('images/demo-house.svg') }} steps={houseSteps} client:load />
+  </div>
+</Base>

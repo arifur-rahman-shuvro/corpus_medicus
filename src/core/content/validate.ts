@@ -127,6 +127,14 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
       const [x, y] = p.at;
       if (x < 0 || y < 0 || x > plate.width || y > plate.height) fail(plate.id, `part "${p.id}" is marked outside the picture`);
     }
+    for (const step of plate.steps ?? []) {
+      const layers = step.layerIds ? plate.layers.filter((l) => step.layerIds!.includes(l.id)) : plate.layers;
+      if (step.layerIds && layers.length !== step.layerIds.length) fail(plate.id, `step "${step.title}" names a missing layer`);
+      const visible = new Set(layers.flatMap((l) => l.parts.map((p) => p.id)));
+      for (const partId of step.partIds) {
+        if (!visible.has(partId)) fail(plate.id, `step "${step.title}" highlights "${partId}", which is not on screen`);
+      }
+    }
     for (const assetId of used) {
       const asset = r.assets.find((a) => a.id === assetId);
       if (!asset) continue;

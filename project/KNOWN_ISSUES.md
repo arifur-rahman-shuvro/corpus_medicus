@@ -75,3 +75,10 @@ Likelihood and impact: H, M, L.
 - The map does not zoom with a pinch; use the Zoom buttons.
 - The map code is about 136 KB gzip, fetched only when the map is opened; its size is not checked automatically.
 - Swiping on the map moves the map, not the page; scroll the page from outside it.
+
+## Limits after Phase 7f (2026-12-25)
+
+- The studio cannot compare two pictures or draw on one; before and after means switching layers.
+- Full screen is not offered where the browser cannot do it, as on iPhone.
+- A step's text may name parts even in recall mode.
+- A note is tied to the part's ID; renaming the part in a record would separate the note from it.

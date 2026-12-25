@@ -93,6 +93,12 @@ figcaption, caption { font-weight: 700; text-align: left; margin-bottom: var(--s
 .stepper input { flex: 1; min-width: 0; }
 .graph-map { position: relative; width: 100%; max-width: 40rem; aspect-ratio: 4 / 5; max-height: 70vh; border: 1px solid var(--border-strong); border-radius: .5rem; margin-bottom: var(--s3); }
 button.linkish:not(.bar button, .drawer button) { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; min-height: 44px; }
+.diagram .part.lit { stroke: var(--primary); stroke-width: 6; stroke-dasharray: 8 4; }
+.diagram .part.selected { stroke-dasharray: none; }
+.chips button.lit:not(.bar button, .drawer button) { border: 2px dashed var(--primary); }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.studio:fullscreen { overflow: auto; padding: var(--s4); background: var(--bg); }
+@media (min-width: 62rem) { .studio-work { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s4); align-items: start; } .studio-work > .steps { order: 2; position: sticky; top: var(--s4); } }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; padding: 0; margin-top: var(--s3); }
 summary { min-height: 2.75rem; display: list-item; align-content: center; cursor: pointer; }
 .chart .grid { stroke: var(--border-strong); stroke-opacity: .35; }

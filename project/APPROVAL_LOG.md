@@ -82,3 +82,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
 - **Scope:** Phase 7d Knowledge Arena, reviewed on the preview; start the Knowledge Graph (CM-705).
 - **Constraints:** As DEC-2026-12-23-002.
+
+### DEC-2026-12-25-002 — Knowledge Graph passed; Visual Learning Studio authorised
+
+- **Date:** 2026-12-25
+- **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
+- **Scope:** Phase 7e Knowledge Graph, reviewed on the preview; start the Visual Learning Studio (CM-706).
+- **Constraints:** As DEC-2026-12-23-002.

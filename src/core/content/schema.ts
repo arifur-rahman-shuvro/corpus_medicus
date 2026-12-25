@@ -89,6 +89,12 @@ export const schemas = {
         ]),
       })).min(1),
     })).min(1),
+    /** A guided sequence for the Visual Learning Studio. Without `layerIds`, layers are left as they are. */
+    steps: z.array(z.strictObject({
+      title: text, text,
+      partIds: z.array(z.string()),
+      layerIds: z.array(z.string()).min(1).optional(),
+    })).min(2).optional(),
   }),
   relationships: z.strictObject({
     ...tracked, id: id('rel'), sourceId: anyId, targetId: anyId, explanation: text,
