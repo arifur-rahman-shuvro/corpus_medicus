@@ -65,7 +65,8 @@ async function showFilters(): Promise<void> {
 
 async function searches(): Promise<string[]> {
   try {
-    return JSON.parse((await setting('searches')) ?? '[]') as string[];
+    const saved: unknown = JSON.parse((await setting('searches')) ?? '[]');
+    return Array.isArray(saved) ? saved.filter((v): v is string => typeof v === 'string') : [];
   } catch {
     return [];
   }

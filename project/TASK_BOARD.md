@@ -26,7 +26,8 @@ High-level index. Task IDs are defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
 | CM-801 | Full regression | 8 | In Review: run and passing, owner check pending | High |
 | CM-802 | Accessibility review | 8 | In Review: screen reader and phone checks open | High |
 | CM-803 | Performance and memory against budgets | 8 | In Review: lab budgets met, phone check open | High |
-| CM-804–805 | Audit, review rehearsal | 8 | Backlog | High |
+| CM-804 | Security, privacy, dependency and licence audit | 8 | In Review: done, owner check pending | High |
+| CM-805 | Scientific review rehearsal | 8 | Blocked: no named reviewer | High |
 | CM-901–903 | Release | 9 | Backlog | High |
 | CM-1001–1003 | Validation topics | 10 | Backlog | Medium |
 

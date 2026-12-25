@@ -36,7 +36,7 @@ Likelihood and impact: H, M, L.
 - Install and offline use are tested in desktop Chrome with automated tests only; not on a physical Android phone or any iPhone.
 - Storage-full is tested with a stand-in cache, not a full device.
 - The curriculum search filter has been built with test data only; no real mappings exist.
-- npm audit reports 10 advisories in dependencies (8 moderate, 2 high), in build tooling; CI fails only on critical.
+- Resolved in Phase 8c: the 10 build-tool advisories. They rely on `overrides` in package.json.
 
 ## Limits after Phase 7a (2026-12-24)
 
@@ -108,3 +108,9 @@ Likelihood and impact: H, M, L.
 - Memory use on a real phone has not been measured; the 3D atlas and the concept map are the heaviest parts.
 - Interaction to Next Paint is a field measure and has not been measured.
 - The home and revision pages still move a little (layout shift up to 0.09 on a slow connection, budget 0.1) while saved progress loads.
+
+## Limits after Phase 8c (2026-12-25)
+
+- Other sites under the same github.io address share this app's browser storage.
+- The site cannot forbid being framed by another page on GitHub Pages.
+- No independent security test has been done.

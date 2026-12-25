@@ -15,6 +15,9 @@ interface Props {
   image: { src: string; alt: string };
 }
 
+/** A lookup that ignores names an object is born with, since an imported backup can hold any text. */
+const own = <T,>(map: Record<string, T>, key: string): T | undefined => (Object.hasOwn(map, key) ? map[key] : undefined);
+
 const date = (time: number) => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 function download(name: string, text: string) {
@@ -65,8 +68,8 @@ export default function Dashboard({ questions, pages, titles, concepts, image }:
 
   if (!data) return error ? <p role="alert" className="notice warning">Your browser did not let the app read your data: {error}</p> : <p>Loading…</p>;
 
-  const name = (id: string, title?: string) => title ?? titles[id] ?? questions.find((q) => q.id === id)?.stem ?? id;
-  const link = (id: string, title?: string) => (pages[id] ? <a href={withBase(pages[id])}>{name(id, title)}</a> : <span>{name(id, title)}</span>);
+  const name = (id: string, title?: string) => title ?? own(titles, id) ?? questions.find((q) => q.id === id)?.stem ?? id;
+  const link = (id: string, title?: string) => (own(pages, id) ? <a href={withBase(own(pages, id)!)}>{name(id, title)}</a> : <span>{name(id, title)}</span>);
 
   const pick = async (file: File | undefined) => {
     setChosen(undefined);
@@ -104,7 +107,7 @@ export default function Dashboard({ questions, pages, titles, concepts, image }:
       <Part title="Mastery" count={Object.keys(data.mastery).length}>
         <ul>
           {Object.entries(data.mastery).map(([id, m]) => (
-            <li key={id}><strong>{concepts[id] ?? id}: {m.state}</strong> ({m.reason})</li>
+            <li key={id}><strong>{own(concepts, id) ?? id}: {m.state}</strong> ({m.reason})</li>
           ))}
         </ul>
       </Part>
