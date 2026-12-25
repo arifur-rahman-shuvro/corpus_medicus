@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { clampView, fit, maxZoom, viewBox, zoomBy, type View } from '../../engines/viewport';
 import { windowTable } from '../../engines/window';
+import PanButtons from '../visual/PanButtons';
 import { usePanZoom } from '../visual/usePanZoom';
 
 export interface Study {
@@ -126,6 +127,7 @@ export default function Radiology({ study }: { study: Study }) {
         <button type="button" aria-pressed={grey.invert} onClick={() => setGrey({ ...grey, invert: !grey.invert })}>Invert</button>
         {total > 1 && <button type="button" aria-pressed={other !== undefined} onClick={() => setOther(other === undefined ? Math.min(at + 1, total) : undefined)}>Compare slices</button>}
       </div>
+      {view.zoom > 1 && <PanButtons size={study} setView={setView} />}
       <div className={other === undefined ? 'panes' : 'panes two'}>
         {pane(at, setAt, other === undefined ? 'Picture' : 'First picture')}
         {other !== undefined && pane(other, setOther, 'Second picture')}

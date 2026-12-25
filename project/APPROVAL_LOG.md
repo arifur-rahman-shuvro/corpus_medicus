@@ -110,3 +110,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
 - **Scope:** Phase 7h Subject Library, reviewed on the preview; build the radiology viewer and run the Phase 7 exit check.
 - **Constraints:** As DEC-2026-12-23-002.
+
+### DEC-2026-12-25-006 — Radiology viewer passed; Phase 8 authorised
+
+- **Date:** 2026-12-25
+- **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
+- **Scope:** Phase 7i reviewed on the preview, closing Phase 7; start Phase 8 (CM-801, CM-802 first).
+- **Constraints:** As DEC-2026-12-23-002.

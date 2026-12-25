@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0 — 2026-12-25
+
+- Accessibility: focus is no longer hidden behind the bottom bar; move buttons for zoomed pictures and maps; large text no longer pushes pages sideways; larger links; page-wide accessibility tests; phone overflow tests corrected.
+
 ## 0.14.0 — 2026-12-25
 
 - Radiology viewer: slice series, zoom, window width and level with presets, invert, side-by-side slices, findings and a drawn test object. New `studies` content records.

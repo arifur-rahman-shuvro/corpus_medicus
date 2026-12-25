@@ -64,6 +64,9 @@ export default function GraphMap({ nodes, edges, focus, onSelect }: Props) {
         <button type="button" onClick={() => zoom(1.25)}>Zoom in</button>
         <button type="button" onClick={() => zoom(0.8)}>Zoom out</button>
         <button type="button" onClick={() => graph.current!.fit(undefined, 20)}>Fit</button>
+        {([['left', 60, 0], ['right', -60, 0], ['up', 0, 60], ['down', 0, -60]] as const).map(([name, x, y]) => (
+          <button key={name} type="button" aria-label={`Move ${name}`} onClick={() => graph.current!.panBy({ x, y })}>{name[0]!.toUpperCase() + name.slice(1)}</button>
+        ))}
       </div>
     </>
   );

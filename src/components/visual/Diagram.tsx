@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
 import { clampView, fit, maxZoom, viewBox, zoomBy } from '../../engines/viewport';
+import PanButtons from './PanButtons';
 import { usePanZoom } from './usePanZoom';
 
 export type Shape =
@@ -132,7 +133,8 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
               <text key={p.id} transform={`translate(${p.at[0]} ${p.at[1]}) scale(${scale})`} aria-hidden="true">{i + 1}</text>
             ))}
           </svg>
-          <p className="muted">Pinch or use the buttons to zoom. Drag to move when zoomed.</p>
+          {view.zoom > 1 && <PanButtons size={model} setView={setView} />}
+          <p className="muted">Pinch or use the buttons to zoom. When zoomed, drag or use the move buttons.</p>
         </>
       )}
       <ol className="chips">
