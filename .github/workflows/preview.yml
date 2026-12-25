@@ -32,9 +32,16 @@ jobs:
     permissions:
       pages: write
       id-token: write
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+  smoke:
+    needs: deploy
+    uses: ./.github/workflows/smoke.yml
+    with:
+      url: ${{ needs.deploy.outputs.url }}

@@ -1,15 +1,14 @@
 # Next Task
 
-**Task:** Phase 8d, scientific review process rehearsal (CM-805).
-**Status:** Blocked. It needs a named medical reviewer (D-05), who only the owner can appoint.
-**Prerequisites:** The reviewer's name and role; `docs/testing/PHASE_8_PLAN.md`; the scientific review policy in `docs/`.
+**Task:** Release decision (Phase 9).
+**Status:** Waiting for the owner. Preparation is done; nothing is released.
+**Prerequisites:** `docs/release/RELEASE.md`; the limits in `project/KNOWN_ISSUES.md`.
 
-## Acceptance criteria
+## Acceptance criteria, once the owner decides to release
 
-- One trial item goes through the whole review process, and the reviewer's evidence of review is recorded.
-- Problems found in the process are fixed.
-- No content is marked reviewed without that named reviewer.
+- Version 1.0.0 and changelog; the preview's automatic deployment turned off.
+- The owner runs the Release workflow; its live smoke test passes; the owner accepts the site.
 
 ## Still open
 
-Owner decisions: the reviewer (D-05); whether to use a separate domain; whether to add a licence file. Owner checks: TalkBack and largest font, speed and memory on a phone. Phase 9 needs owner approval (gate G4).
+Medical reviewer (D-05) and CM-805, needed before any topic is marked reviewed. Separate domain and licence file. Owner checks: TalkBack and largest font, speed and memory on a phone.

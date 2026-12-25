@@ -23,6 +23,8 @@
 - Phase 8a: full retest and accessibility review done; see docs/testing/ACCESSIBILITY_REVIEW.md. No screen reader or real-device check yet.
 - Phase 8b: every built page is within the size, speed and layout-shift budgets in a lab measurement (docs/testing/BASELINES.md). Real-phone speed and memory are not measured.
 - Phase 8c: security, privacy, dependency and licence audit done (docs/testing/SECURITY_AUDIT.md); no critical or high issue known to be open.
+- Phase 9 preparation: manual release workflow, live smoke test and release notes (docs/release/RELEASE.md). Not released.
+- CM-805 (review rehearsal) is deferred to Phase 10; nothing is medically reviewed.
 - A non-medical tool demo at `/demo/` (not indexed, not listed as a subject).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 
