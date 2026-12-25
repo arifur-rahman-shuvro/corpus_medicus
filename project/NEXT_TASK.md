@@ -1,13 +1,14 @@
 # Next Task
 
-**Task:** Phase 8, quality and optimisation: a short plan from the roadmap, then start with the full regression and the accessibility review (CM-801, CM-802).
-**Status:** Ready once the owner has tried the radiology viewer on a phone, which closes Phase 7. Covered by the standing approval (DEC-2026-12-23-002).
-**Prerequisites:** read the roadmap (Phase 8), `docs/testing/TESTING_AND_RELEASE.md`, the design system's accessibility section and `project/KNOWN_ISSUES.md`.
+**Task:** Phase 8b, performance and memory (CM-803): measure every page against the budgets and fix what is over.
+**Status:** Ready once the owner has tried the Phase 8a fixes. Covered by the standing approval (DEC-2026-12-23-002).
+**Prerequisites:** `docs/testing/PHASE_8_PLAN.md`, `docs/testing/BASELINES.md`, the performance budgets in the roadmap.
 
 ## Acceptance criteria
 
-As in the roadmap, Phase 8. Checks that need a person or a device (TalkBack, a real phone, a desktop screen reader) are listed for the owner, not claimed.
+- Script, style and transfer budgets and Lighthouse results recorded per page type; nothing over budget.
+- Memory on a mid-range Android phone is the owner's check; it is listed, not claimed.
 
 ## Still open
 
-Memory check on a real phone (Phase 7 verification). Medical reviewer (D-05).
+TalkBack and largest-font check on a real phone. Medical reviewer (D-05), which blocks CM-805.

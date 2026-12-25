@@ -20,12 +20,13 @@
 - Subject Library (Phase 7h): subjects, topics, what comes first and study path labels; tried with made-up subjects. No medical subjects yet.
 - Radiology viewer (Phase 7i): slices, windowing, comparison and findings; tried with a drawn test object. No medical pictures yet.
 - Phase 7 exit check with WebGL off passed (see docs/testing/BASELINES.md); memory on a real phone not measured.
+- Phase 8a: full retest and accessibility review done; see docs/testing/ACCESSIBILITY_REVIEW.md. No screen reader or real-device check yet.
 - A non-medical tool demo at `/demo/` (not indexed, not listed as a subject).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 
 ## Deployment
 
-The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The owner confirmed the Phase 2 preview on 2026-12-23. The owner passed the Phase 4 preview on 2026-12-24. The owner passed Phase 5 on 2026-12-24. The owner passed Phase 6 on 2026-12-24 (gate G3, DEC-2026-12-24-003). The owner passed the Visual Atlas on 2026-12-24 (DEC-2026-12-24-004). The owner passed the Science Lab on 2026-12-24 (DEC-2026-12-24-005). The owner passed the Clinical Lab on 2026-12-24 (DEC-2026-12-24-006). The owner passed the Knowledge Arena on 2026-12-25 (DEC-2026-12-25-001). The owner passed the Knowledge Graph on 2026-12-25 (DEC-2026-12-25-002). The owner passed the Visual Learning Studio on 2026-12-25 (DEC-2026-12-25-003). The owner passed the Revision Center and Home panel on 2026-12-25 (DEC-2026-12-25-004). The owner passed the Subject Library on 2026-12-25 (DEC-2026-12-25-005). The radiology viewer awaits the owner's look on a phone, the last step of Phase 7.
+The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The owner confirmed the Phase 2 preview on 2026-12-23. The owner passed the Phase 4 preview on 2026-12-24. The owner passed Phase 5 on 2026-12-24. The owner passed Phase 6 on 2026-12-24 (gate G3, DEC-2026-12-24-003). The owner passed the Visual Atlas on 2026-12-24 (DEC-2026-12-24-004). The owner passed the Science Lab on 2026-12-24 (DEC-2026-12-24-005). The owner passed the Clinical Lab on 2026-12-24 (DEC-2026-12-24-006). The owner passed the Knowledge Arena on 2026-12-25 (DEC-2026-12-25-001). The owner passed the Knowledge Graph on 2026-12-25 (DEC-2026-12-25-002). The owner passed the Visual Learning Studio on 2026-12-25 (DEC-2026-12-25-003). The owner passed the Revision Center and Home panel on 2026-12-25 (DEC-2026-12-25-004). The owner passed the Subject Library on 2026-12-25 (DEC-2026-12-25-005). The owner passed the radiology viewer on 2026-12-25 (DEC-2026-12-25-006), closing Phase 7. The Phase 8a fixes await the owner's look on a phone.
 
 ## Not yet implemented or verified
 

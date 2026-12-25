@@ -1,7 +1,7 @@
 # Corpus Medica — Master Development Roadmap
 
 **Version:** 1.0 · **Date:** 2026-12-23
-**Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 to 6 built and passed; Phase 7 in progress (Visual Atlas first step passed, Science Lab passed, Clinical Lab passed, Knowledge Arena passed, Knowledge Graph passed, Visual Learning Studio passed, adaptive study and Home dashboard passed, Subject Library passed, radiology viewer built and awaiting check).**
+**Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 to 6 built and passed; Phase 7 in progress (Visual Atlas first step passed, Science Lab passed, Clinical Lab passed, Knowledge Arena passed, Knowledge Graph passed, Visual Learning Studio passed, adaptive study and Home dashboard passed, radiology viewer passed). Phase 8 in progress: regression and accessibility review done, awaiting check.**
 
 Related: [Audit](../docs/audit/PHASE_0_AUDIT.md) · [Architecture](../docs/architecture/TECHNICAL_ARCHITECTURE.md) · [Technology decisions](../docs/architecture/TECHNOLOGY_DECISIONS.md) · [Repository structure](../docs/architecture/REPOSITORY_STRUCTURE.md) · [Risks](KNOWN_ISSUES.md) · [Open decisions](OPEN_DECISIONS.md) · [Requirements traceability](../docs/audit/REQUIREMENTS_TRACEABILITY.md)
 

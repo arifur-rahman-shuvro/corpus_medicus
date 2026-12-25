@@ -96,3 +96,8 @@ Likelihood and impact: H, M, L.
 - Image zoom goes to 8 times; there is no tiled deep zoom for very large pictures.
 - The content check cannot tell whether a picture identifies a patient; a person must.
 - Memory use on a real phone has not been measured.
+
+## Limits after Phase 8a (2026-12-25)
+
+- No screen reader or real-phone accessibility check has been done.
+- Bottom bar labels do not grow to 200% with very large text.

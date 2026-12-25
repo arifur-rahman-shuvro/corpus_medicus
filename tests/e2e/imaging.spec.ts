@@ -52,7 +52,7 @@ test('two slices can be compared, without accessibility faults', async ({ page }
   await page.getByRole('button', { name: 'Compare slices' }).click();
   await expect(page.locator('.radiology canvas')).toHaveCount(2);
   await expect(page.locator('.radiology canvas').nth(1)).toHaveAttribute('data-shown', /phantom-2/);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
@@ -65,4 +65,14 @@ test('a picture that cannot load says so', async ({ page }) => {
 test('the atlas is honest about having no imaging', async ({ page }) => {
   await page.goto('/corpus_medicus/atlas/');
   await expect(page.getByText('No imaging yet.')).toBeVisible();
+});
+
+test('a zoomed picture can be moved without dragging', async ({ page }) => {
+  await open(page);
+  await expect(page.getByRole('group', { name: 'Move picture' })).toBeHidden();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  const view = () => page.locator('.radiology svg').getAttribute('viewBox');
+  const before = await view();
+  await page.getByRole('button', { name: 'Move left' }).click();
+  await expect.poll(view).not.toBe(before);
 });

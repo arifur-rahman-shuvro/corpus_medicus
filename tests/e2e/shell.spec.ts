@@ -23,7 +23,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await expect(page.getByText('Not medical advice')).toBeVisible();
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
         expect(axe.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+        const overflow = (await page.evaluate(() => document.documentElement.scrollWidth)) - page.viewportSize()!.width;
         expect(overflow).toBeLessThanOrEqual(0);
         expect(errors).toEqual([]);
       });
