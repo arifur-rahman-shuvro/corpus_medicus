@@ -1,18 +1,18 @@
 # Next Task
 
-**Task:** Phase 7, seventh step — a short plan for adaptive paths, the Revision Center, curriculum selection and the Home dashboard (CM-707), then build it, in slices if the plan finds it too large for one.
-**Status:** Ready once the owner has tried the Visual Learning Studio on a phone. Covered by the standing approval (DEC-2026-12-23-002).
-**Prerequisites:** read the roadmap (Phase 7), the product requirements, the learning engines and the curriculum mapping records.
+**Task:** Proposed: a short plan for the Subject Library (`subjects/`), then build it.
+**Status:** Needs the owner's yes after trying the Revision Center. The page is still a placeholder and no roadmap task names it, so this is a proposed addition to Phase 7.
+**Prerequisites:** read the product requirements, the content model and `src/core/study-catalogue.ts`.
 
 ## Scope
 
-Plan first: screens, what each suggestion is based on and how it is explained, behaviour with no data, tests with non-medical data. Then build it.
+List subjects and their topics with prerequisites, label what the chosen study path does not map (hide nothing), honest empty state, non-medical demo data.
 
 ## Acceptance criteria
 
-- The journeys work end to end on test data, offline, at 360, 768 and 1280 px.
-- No medical content is produced and no curriculum is presented as verified.
+- The journey works end to end on test data, offline, at 360, 768 and 1280 px.
+- No medical content is produced.
 
 ## Still open
 
-Radiology viewer (rest of CM-701). Medical reviewer (D-05).
+Radiology viewer (rest of CM-701), then the Phase 7 check: every environment completes its journey with WebGL off. Medical reviewer (D-05).

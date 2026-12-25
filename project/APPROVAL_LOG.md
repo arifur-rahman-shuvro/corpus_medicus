@@ -89,3 +89,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
 - **Scope:** Phase 7e Knowledge Graph, reviewed on the preview; start the Visual Learning Studio (CM-706).
 - **Constraints:** As DEC-2026-12-23-002.
+
+### DEC-2026-12-25-003 — Visual Learning Studio passed; CM-707 authorised
+
+- **Date:** 2026-12-25
+- **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
+- **Scope:** Phase 7f Visual Learning Studio, reviewed on the preview; start adaptive paths, Revision Center, curriculum selection and Home dashboard (CM-707).
+- **Constraints:** As DEC-2026-12-23-002.

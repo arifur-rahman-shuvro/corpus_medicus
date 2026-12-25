@@ -82,3 +82,10 @@ Likelihood and impact: H, M, L.
 - Full screen is not offered where the browser cannot do it, as on iPhone.
 - A step's text may name parts even in recall mode.
 - A note is tied to the part's ID; renaming the part in a record would separate the note from it.
+
+## Limits after Phase 7g (2026-12-25)
+
+- The Subject Library page is still "Not built yet"; no roadmap task covers it.
+- Only the curriculum choice in the study path changes suggestions.
+- No curriculum or medical topic exists, so real suggestions stay empty apart from due demo cards.
+- Home now loads about 76 KB of script (budget 100 KB) for the Today panel.
