@@ -1,0 +1,11 @@
+---
+import StudyPage from '../../components/radiology/StudyPage.astro';
+import Base from '../../layouts/Base.astro';
+import { withBase } from '../../core/urls';
+import { demoSeries } from '../../demo/imaging';
+---
+<Base noindex title="Demo series" current="atlas">
+  <StudyPage id="study.demo" subjects={['Demo']} study={{ ...demoSeries, slices: demoSeries.slices.map((s) => withBase(s)) }}>
+    <p class="notice"><strong>Test data only.</strong> A drawn test object, not a scan of anyone.</p>
+  </StudyPage>
+</Base>

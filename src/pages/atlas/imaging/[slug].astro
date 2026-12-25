@@ -1,0 +1,35 @@
+---
+import { join } from 'node:path';
+import StudyPage from '../../../components/radiology/StudyPage.astro';
+import Base from '../../../layouts/Base.astro';
+import { loadContent } from '../../../core/content/load';
+import { isVisible } from '../../../core/content/schema';
+import { withBase } from '../../../core/urls';
+
+export function getStaticPaths() {
+  const { records } = loadContent(join(process.cwd(), 'src/content'));
+  return records.studies.filter((s) => isVisible(s.status)).map((study) => {
+    const pictures = study.sliceAssetIds.map((id) => records.assets.find((a) => a.id === id)!);
+    return {
+      params: { slug: study.id.slice('study.'.length) },
+      props: {
+        study,
+        slices: pictures.map((a) => withBase(a.path)),
+        credits: [...new Set(pictures.map((a) => `${a.attribution} (${a.licence})`))],
+        subjects: records.subjects.filter((s) => study.subjectIds.includes(s.id)).map((s) => s.name),
+        references: records.references.filter((r) => study.referenceIds.includes(r.id)),
+      },
+    };
+  });
+}
+const { study, slices, credits, subjects, references } = Astro.props;
+const { title, description, width, height, presets, findings, status } = study;
+---
+<Base title={title} current="atlas">
+  <StudyPage id={study.id} subjects={subjects} credits={credits} study={{ title, description, width, height, presets, findings, slices }}>
+    {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
+    {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
+  </StudyPage>
+  <h2>References</h2>
+  <ul>{references.map((r) => <li>{r.url ? <a href={r.url} rel="noopener noreferrer">{r.title}</a> : r.title}</li>)}</ul>
+</Base>

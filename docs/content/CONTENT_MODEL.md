@@ -18,7 +18,7 @@ src/content/
 
 ## 2. IDs
 
-Pattern `^[a-z]+\.[a-z0-9]+(-[a-z0-9]+)*$`. Prefixes: `subject`, `topic`, `concept`, `objective`, `ref`, `asset`, `q`, `sim`, `case`, `rel`, `curriculum`, `outcome`, `mapping`, `guideline`.
+Pattern `^[a-z]+\.[a-z0-9]+(-[a-z0-9]+)*$`. Prefixes: `subject`, `topic`, `concept`, `objective`, `ref`, `asset`, `q`, `sim`, `case`, `rel`, `curriculum`, `outcome`, `mapping`, `guideline`, `plate`, `study`.
 
 - IDs are permanent. Titles may change; IDs do not.
 - A retired record stays with `status: retired` and `replacedBy`.
@@ -41,6 +41,7 @@ Subjects, concepts, topics and relationships carry all of these. References, ass
 | Record | Fields |
 |---|---|
 | Subject | name, category (`preclinical`, `paraclinical`, `clinical`), description, relatedSubjectIds? |
+| Study | title, description, subjectIds, modality, width, height, sliceAssetIds (1+), presets?, findings? (id, label, description, slice, cx, cy, r), referenceIds (1+ unless draft) |
 | Topic | title, subjectIds (1+), difficulty (`beginner`, `intermediate`, `advanced`), prerequisiteIds?, conceptIds (1+), objectives (1+: id, text), sections (1+), referenceIds (1+ unless draft), assetIds?, review? |
 | Concept | name, aliases?, definition, difficulty |
 | Reference | type (`textbook`, `article`, `guideline`, `curriculum`, `website`, `dataset`), title, authors or organisation, year, edition?, url or doi or isbn, accessDate (required for online sources), locator? |

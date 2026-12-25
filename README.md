@@ -39,7 +39,7 @@ Node 24. `npm ci`, then `npm run dev`. `npm run verify` runs every check (set `C
 
 ## Current status
 
-Phases 0 and 1 are approved. Phases 2 (application frame), 3 (content engine), 4 (learning engines), 5 (personal learning) and 6 (search and offline) are built; Phase 7 has started with the [Visual Atlas](docs/product/VISUAL_ATLAS_PLAN.md), [Science Lab](docs/product/SCIENCE_LAB_PLAN.md), [Clinical Lab](docs/product/CLINICAL_LAB_PLAN.md), [Knowledge Arena](docs/product/KNOWLEDGE_ARENA_PLAN.md), [Knowledge Graph](docs/product/KNOWLEDGE_GRAPH_PLAN.md), [Visual Learning Studio](docs/product/VISUAL_LEARNING_STUDIO_PLAN.md), [adaptive study](docs/product/ADAPTIVE_STUDY_PLAN.md) and the [Subject Library](docs/product/SUBJECT_LIBRARY_PLAN.md). There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
+Phases 0 and 1 are approved. Phases 2 (application frame), 3 (content engine), 4 (learning engines), 5 (personal learning) and 6 (search and offline) are built; Phase 7 has started with the [Visual Atlas](docs/product/VISUAL_ATLAS_PLAN.md), [Science Lab](docs/product/SCIENCE_LAB_PLAN.md), [Clinical Lab](docs/product/CLINICAL_LAB_PLAN.md), [Knowledge Arena](docs/product/KNOWLEDGE_ARENA_PLAN.md), [Knowledge Graph](docs/product/KNOWLEDGE_GRAPH_PLAN.md), [Visual Learning Studio](docs/product/VISUAL_LEARNING_STUDIO_PLAN.md), [adaptive study](docs/product/ADAPTIVE_STUDY_PLAN.md), the [Subject Library](docs/product/SUBJECT_LIBRARY_PLAN.md) and the [radiology viewer](docs/product/RADIOLOGY_VIEWER_PLAN.md). There are no medical lessons. See [project status](project/PROJECT_STATUS.md).
 
 ## Non-negotiable architecture direction
 

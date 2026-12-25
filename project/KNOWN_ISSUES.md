@@ -89,3 +89,10 @@ Likelihood and impact: H, M, L.
 - Only the curriculum choice in the study path changes suggestions.
 - No curriculum or medical topic exists, so real suggestions stay empty apart from due demo cards.
 - Home now loads about 76 KB of script (budget 100 KB) for the Today panel.
+
+## Limits after Phase 7i (2026-12-25)
+
+- The radiology viewer reads 8-bit PNG, WebP and JPEG only, not DICOM; its numbers are not Hounsfield units.
+- Image zoom goes to 8 times; there is no tiled deep zoom for very large pictures.
+- The content check cannot tell whether a picture identifies a patient; a person must.
+- Memory use on a real phone has not been measured.

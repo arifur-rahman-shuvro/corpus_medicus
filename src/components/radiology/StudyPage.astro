@@ -1,0 +1,24 @@
+---
+import DownloadButton from '../offline/DownloadButton';
+import Radiology, { type Study } from './Radiology';
+
+/** One series: search filters, offline download and the viewer. */
+interface Props {
+  id: string;
+  study: Study;
+  subjects: string[];
+  credits?: string[];
+}
+const { id, study, subjects, credits = [] } = Astro.props;
+---
+<article data-pagefind-body data-download={id} data-title={study.title} data-subject={subjects[0] ?? ''}>
+  <h1>{study.title}</h1>
+  <span data-pagefind-filter="type:atlas"></span>
+  {subjects.map((s) => <span data-pagefind-filter={`subject:${s}`}></span>)}
+  <div data-pagefind-ignore><DownloadButton scopeId={id} client:idle /></div>
+  <p>{study.description}</p>
+  <slot />
+  <div data-pagefind-ignore><Radiology study={study} client:load /></div>
+  {study.slices.map((src) => <span hidden data-offline-file={src}></span>)}
+  {credits.length > 0 && <p class="muted">Pictures: {credits.join('; ')}</p>}
+</article>

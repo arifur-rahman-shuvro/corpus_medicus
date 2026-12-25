@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0 — 2026-12-25
+
+- Radiology viewer: slice series, zoom, window width and level with presets, invert, side-by-side slices, findings and a drawn test object. New `studies` content records.
+
 ## 0.13.0 — 2026-12-25
 
 - Subject Library: subjects by stage with topics, what comes first, progress and study path labels, and a made-up demo. The placeholder section page is removed.

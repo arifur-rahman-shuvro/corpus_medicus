@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
-import { clampView, fit, maxZoom, panBy, viewBox, zoomBy } from '../../engines/viewport';
+import { useEffect, useId, useState, type ReactNode } from 'react';
+import { clampView, fit, maxZoom, viewBox, zoomBy } from '../../engines/viewport';
+import { usePanZoom } from './usePanZoom';
 
 export type Shape =
   | { type: 'circle'; cx: number; cy: number; r: number }
@@ -54,8 +55,6 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
   const [hidden, setHidden] = useState<string[]>(() => hiddenFor(model, focus) ?? []);
   const [selected, setSelected] = useState<string>();
   const [view, setView] = useState(() => fit(model));
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const dragged = useRef(false);
   const [recall, setRecall] = useState(false);
 
   useEffect(() => {
@@ -78,42 +77,7 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
       return part && factor > 1 ? clampView({ ...next, cx: part.at[0], cy: part.at[1] }, model) : next;
     });
 
-  const down = (e: PointerEvent) => {
-    if (!pointers.current.size) dragged.current = false;
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  };
-  const move = (e: PointerEvent<SVGSVGElement>) => {
-    const from = pointers.current.get(e.pointerId);
-    if (!from) return;
-    const to = { x: e.clientX, y: e.clientY };
-    const other = [...pointers.current].find(([key]) => key !== e.pointerId)?.[1];
-    // Small wobbles are still a tap.
-    if (!other && !dragged.current && Math.hypot(to.x - from.x, to.y - from.y) < 6) return;
-    if (!dragged.current) e.currentTarget.setPointerCapture(e.pointerId);
-    dragged.current = true;
-    pointers.current.set(e.pointerId, to);
-    const box = e.currentTarget.getBoundingClientRect();
-    if (other) {
-      const before = Math.hypot(from.x - other.x, from.y - other.y);
-      const after = Math.hypot(to.x - other.x, to.y - other.y);
-      const middle: [number, number] = [((to.x + other.x) / 2 - box.left) / box.width, ((to.y + other.y) / 2 - box.top) / box.height];
-      if (before > 0) setView((v) => zoomBy(v, model, after / before, middle));
-    } else {
-      setView((v) => panBy(v, model, (from.x - to.x) / box.width, (from.y - to.y) / box.height));
-    }
-  };
-  const up = (e: PointerEvent) => pointers.current.delete(e.pointerId);
-
-  const keys = (e: KeyboardEvent) => {
-    const pans: Record<string, [number, number]> = { ArrowLeft: [-0.2, 0], ArrowRight: [0.2, 0], ArrowUp: [0, -0.2], ArrowDown: [0, 0.2] };
-    const by = pans[e.key];
-    if (by) setView((v) => panBy(v, model, ...by));
-    else if (e.key === '+' || e.key === '=') step(1.5);
-    else if (e.key === '-') step(1 / 1.5);
-    else if (e.key === '0') setView(fit(model));
-    else return;
-    e.preventDefault();
-  };
+  const { dragged, handlers } = usePanZoom(model, setView, step);
   // Markers and outlines keep the same size on screen at any zoom.
   const scale = 1 / view.zoom;
 
@@ -155,11 +119,7 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
             aria-roledescription="zoomable picture"
             aria-label={`${model.title}. Plus and minus zoom, arrow keys move, 0 resets.`}
             aria-describedby={`${id}-d`}
-            onPointerDown={down}
-            onPointerMove={move}
-            onPointerUp={up}
-            onPointerCancel={up}
-            onKeyDown={keys}
+            {...handlers}
           >
             <desc id={`${id}-d`}>{model.description}</desc>
             {model.image && <image href={model.image} width={model.width} height={model.height} />}
