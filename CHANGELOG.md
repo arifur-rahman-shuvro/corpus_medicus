@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.0 — 2026-12-25
+
+- Speed: pages no longer jump while loading (footer, download button, theme choice; Downloads moved to the end of Settings). New automated budgets for style size, first-visit size and layout shift.
+
 ## 0.15.0 — 2026-12-25
 
 - Accessibility: focus is no longer hidden behind the bottom bar; move buttons for zoomed pictures and maps; large text no longer pushes pages sideways; larger links; page-wide accessibility tests; phone overflow tests corrected.

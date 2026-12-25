@@ -101,3 +101,10 @@ Likelihood and impact: H, M, L.
 
 - No screen reader or real-phone accessibility check has been done.
 - Bottom bar labels do not grow to 200% with very large text.
+
+## Limits after Phase 8b (2026-12-25)
+
+- Speed figures are simulated on a desktop computer. Nothing has been timed on a real phone or on the live site.
+- Memory use on a real phone has not been measured; the 3D atlas and the concept map are the heaviest parts.
+- Interaction to Next Paint is a field measure and has not been measured.
+- The home and revision pages still move a little (layout shift up to 0.09 on a slow connection, budget 0.1) while saved progress loads.

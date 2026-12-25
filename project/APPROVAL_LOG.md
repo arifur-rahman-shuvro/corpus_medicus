@@ -117,3 +117,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
 - **Scope:** Phase 7i reviewed on the preview, closing Phase 7; start Phase 8 (CM-801, CM-802 first).
 - **Constraints:** As DEC-2026-12-23-002.
+
+### DEC-2026-12-25-007 — Phase 8a passed; CM-803 authorised
+
+- **Date:** 2026-12-25
+- **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
+- **Scope:** Phase 8a reviewed on the preview; start Phase 8b (CM-803).
+- **Constraints:** As DEC-2026-12-23-002. No TalkBack or largest-font findings were reported either way.

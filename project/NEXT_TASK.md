@@ -1,14 +1,16 @@
 # Next Task
 
-**Task:** Phase 8b, performance and memory (CM-803): measure every page against the budgets and fix what is over.
-**Status:** Ready once the owner has tried the Phase 8a fixes. Covered by the standing approval (DEC-2026-12-23-002).
-**Prerequisites:** `docs/testing/PHASE_8_PLAN.md`, `docs/testing/BASELINES.md`, the performance budgets in the roadmap.
+**Task:** Phase 8c, security, privacy, dependency and licence audit (CM-804).
+**Status:** Ready once the owner has tried the Phase 8b build. Covered by the standing approval (DEC-2026-12-23-002).
+**Prerequisites:** `docs/testing/PHASE_8_PLAN.md`, the security and privacy rules in `docs/architecture/`, ADR-007 (licensing), `THIRD_PARTY_NOTICES.md`.
 
 ## Acceptance criteria
 
-- Script, style and transfer budgets and Lighthouse results recorded per page type; nothing over budget.
-- Memory on a mid-range Android phone is the owner's check; it is listed, not claimed.
+- `npm audit` results listed and each advisory fixed or explained.
+- Content security policy, stored data, import/export and outgoing requests reviewed, with findings recorded.
+- Shipped dependency and asset licences checked against the notices.
+- No critical or high issue left open.
 
 ## Still open
 
-TalkBack and largest-font check on a real phone. Medical reviewer (D-05), which blocks CM-805.
+Phone check of speed and memory, TalkBack and largest font (owner). Medical reviewer (D-05), which blocks CM-805.
