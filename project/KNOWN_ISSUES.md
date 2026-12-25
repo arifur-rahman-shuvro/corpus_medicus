@@ -85,7 +85,7 @@ Likelihood and impact: H, M, L.
 
 ## Limits after Phase 7g (2026-12-25)
 
-- The Subject Library page is still "Not built yet"; no roadmap task covers it.
+- (Resolved in Phase 7h) The Subject Library page was a placeholder.
 - Only the curriculum choice in the study path changes suggestions.
 - No curriculum or medical topic exists, so real suggestions stay empty apart from due demo cards.
 - Home now loads about 76 KB of script (budget 100 KB) for the Today panel.

@@ -1,0 +1,21 @@
+---
+import Library from '../../components/library/Library';
+import DownloadButton from '../../components/offline/DownloadButton';
+import { withBase } from '../../core/urls';
+import { demoLibrary, demoStudy } from '../../demo/study';
+import Base from '../../layouts/Base.astro';
+
+const link = (page: string) => withBase(page);
+const subjects = demoLibrary.map((s) => ({
+  ...s,
+  topics: s.topics.map((t) => ({ ...t, href: link(t.href), before: t.before.map((b) => ({ ...b, href: link(b.href) })) })),
+}));
+---
+<Base noindex title="Demo library" current="subjects">
+  <div data-download="subjects.demo" data-title="Demo library" data-subject="Demo">
+    <h1>Demo library</h1>
+    <p class="notice"><strong>Test data only.</strong> Made-up subjects, nothing medical.</p>
+    <DownloadButton scopeId="subjects.demo" client:idle />
+    <Library subjects={subjects} curricula={demoStudy.curricula} revision={withBase('demo/revision')} scope=".demo" client:load />
+  </div>
+</Base>

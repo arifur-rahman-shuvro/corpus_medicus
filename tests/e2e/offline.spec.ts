@@ -271,3 +271,13 @@ test('a downloaded study path works offline', async ({ page }) => {
   await ready(page, 'demo/revision/');
   await expect(page.getByRole('link', { name: 'Levers and turning', exact: true })).toBeVisible();
 });
+
+test('a downloaded library works offline', async ({ page }) => {
+  await ready(page, 'settings/');
+  await installed(page);
+  await page.getByRole('button', { name: 'Download Demo library' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo library' })).toBeVisible();
+  await offline();
+  await ready(page, 'demo/subjects/');
+  await expect(page.getByRole('heading', { name: 'Machines' })).toBeVisible();
+});

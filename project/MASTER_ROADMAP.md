@@ -1,7 +1,7 @@
 # Corpus Medica — Master Development Roadmap
 
 **Version:** 1.0 · **Date:** 2026-12-23
-**Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 to 6 built and passed; Phase 7 in progress (Visual Atlas first step passed, Science Lab passed, Clinical Lab passed, Knowledge Arena passed, Knowledge Graph passed, Visual Learning Studio passed, adaptive study and Home dashboard built).**
+**Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 to 6 built and passed; Phase 7 in progress (Visual Atlas first step passed, Science Lab passed, Clinical Lab passed, Knowledge Arena passed, Knowledge Graph passed, Visual Learning Studio passed, adaptive study and Home dashboard passed, Subject Library built).**
 
 Related: [Audit](../docs/audit/PHASE_0_AUDIT.md) · [Architecture](../docs/architecture/TECHNICAL_ARCHITECTURE.md) · [Technology decisions](../docs/architecture/TECHNOLOGY_DECISIONS.md) · [Repository structure](../docs/architecture/REPOSITORY_STRUCTURE.md) · [Risks](KNOWN_ISSUES.md) · [Open decisions](OPEN_DECISIONS.md) · [Requirements traceability](../docs/audit/REQUIREMENTS_TRACEABILITY.md)
 
@@ -186,6 +186,7 @@ Deliver in three reviewable parts: 4a (401–403), 4b (404–405), 4c (406–407
 | CM-705 | Knowledge Graph exploration |
 | CM-706 | Visual Learning Studio |
 | CM-707 | Adaptive paths, Revision Center, curriculum selection, Home dashboard |
+| CM-708 | Subject Library page (added 2026-12-25, DEC-2026-12-25-004) |
 
 **Risks:** slow 3D on mid-range Android; licence problems with imaging or models. **Mitigation:** load on demand, size budgets, per-asset licence record.
 **Verification:** end-to-end journeys per environment on fixtures; memory check on a real phone.
