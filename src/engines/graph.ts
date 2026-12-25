@@ -28,3 +28,28 @@ export function prerequisitePath(edges: readonly Edge[], nodeId: string): string
   visit(nodeId);
   return order;
 }
+
+/**
+ * The part of the graph around `focus`: items within `depth` connections, nearest first and at most
+ * `limit`, with the connections among them. `left` counts items the limit dropped.
+ */
+export function around<E extends Edge>(edges: readonly E[], focus: string, depth: number, types: readonly string[], limit = 30) {
+  const usable = edges.filter((e) => types.includes(e.type));
+  const distance = new Map([[focus, 0]]);
+  let frontier = [focus];
+  for (let step = 1; step <= depth && frontier.length; step++) {
+    const next: string[] = [];
+    for (const node of frontier) {
+      for (const e of usable) {
+        const other = e.sourceId === node ? e.targetId : e.targetId === node ? e.sourceId : undefined;
+        if (other === undefined || distance.has(other)) continue;
+        distance.set(other, step);
+        next.push(other);
+      }
+    }
+    frontier = next;
+  }
+  const nodes = [...distance].slice(0, limit).map(([id, steps]) => ({ id, steps }));
+  const shown = new Set(nodes.map((n) => n.id));
+  return { nodes, edges: usable.filter((e) => shown.has(e.sourceId) && shown.has(e.targetId)), left: distance.size - nodes.length };
+}

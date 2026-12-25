@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0 — 2026-12-25
+
+- Knowledge Graph: a concept map with a list of connections and their explanations, filters, one or two steps, "learn first" order, and a non-medical demo map. Adds Cytoscape.js (MIT).
+
 ## 0.9.0 — 2026-12-25
 
 - Knowledge Arena: custom and timed tests with filters, three challenges, marks after each question or at the end, resume or abandon, and review of every answer.

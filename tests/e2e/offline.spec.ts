@@ -238,3 +238,14 @@ test('a downloaded arena gives a test offline', async ({ page }) => {
   await page.getByRole('button', { name: 'Quick five' }).click();
   await expect(page.getByRole('heading', { name: 'Question 1 of 5' })).toBeVisible();
 });
+
+test('a downloaded map is drawn offline', async ({ page }) => {
+  await ready(page, 'settings/');
+  await installed(page);
+  await page.getByRole('button', { name: 'Download Demo map' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo map' })).toBeVisible();
+  await offline();
+  await ready(page, 'demo/graph/');
+  await page.getByRole('button', { name: 'Show map' }).click();
+  await expect(page.locator('.graph-map canvas').first()).toBeVisible();
+});
