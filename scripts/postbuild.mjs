@@ -91,8 +91,8 @@ const sw = await generateSW({
     'icons/*.png',
     '{theme.js,favicon.svg,manifest.webmanifest,downloads.json,search-terms.json}',
   ],
-  // The 3D code is large: cached on first use or with a download, not on install.
-  globIgnores: ['_astro/Model3D*'],
+  // The 3D and map code is large: cached on first use or with a download, not on install.
+  globIgnores: ['_astro/Model3D*', '_astro/GraphMap*'],
   modifyURLPrefix: { '': base },
   cacheId: 'cm',
   inlineWorkboxRuntime: true,

@@ -67,3 +67,11 @@ Likelihood and impact: H, M, L.
 - Closing the app within a moment of an action can lose that last step.
 - Only one unfinished test is kept per arena.
 - Topic and subject filters have been tried with demo and test data only.
+
+## Limits after Phase 7e (2026-12-25)
+
+- The map shows at most 30 items at once, at most two steps from the start.
+- Tapping items on the map is for sight and touch; keyboard and screen reader users use the list, which does the same.
+- The map does not zoom with a pinch; use the Zoom buttons.
+- The map code is about 136 KB gzip, fetched only when the map is opened; its size is not checked automatically.
+- Swiping on the map moves the map, not the page; scroll the page from outside it.

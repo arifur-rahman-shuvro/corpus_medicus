@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Explorer from '../../components/graph/Explorer';
+import DownloadButton from '../../components/offline/DownloadButton';
+import { withBase } from '../../core/urls';
+import { demoGraph } from '../../demo/graph';
+
+const nodes = demoGraph.nodes.map((n) => ({ ...n, href: n.href && withBase(n.href) }));
+---
+<Base noindex title="Demo map" current="graph">
+  <div data-download="graph.demo" data-title="Demo map" data-subject="Demo">
+    <h1>Demo map</h1>
+    <p class="notice"><strong>Test data only.</strong> Parts of a bicycle, nothing medical.</p>
+    <DownloadButton scopeId="graph.demo" client:idle />
+    <Explorer nodes={nodes} edges={demoGraph.edges} start="chain" client:load />
+  </div>
+</Base>

@@ -14,12 +14,13 @@
 - Phase 7b Science Lab ([plan](../docs/product/SCIENCE_LAB_PLAN.md)): experiment files with mechanism, test cases and direction checks, lab pages, value buttons, two non-medical demos. No medical experiments.
 - Phase 7c Clinical Lab ([plan](../docs/product/CLINICAL_LAB_PLAN.md)): case records and checks, step-by-step player with per-choice feedback, one invented non-medical demo case. No medical cases.
 - Phase 7d Knowledge Arena ([plan](../docs/product/KNOWLEDGE_ARENA_PLAN.md)): custom and timed tests, three challenges, resume and abandon, review of answers, demo questions. No medical questions.
+- Knowledge Graph (Phase 7e): a concept map with a list of connections, filters and "learn first" order; tried with non-medical data. No medical connections yet.
 - A non-medical tool demo at `/demo/` (not indexed, not listed as a subject).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 
 ## Deployment
 
-The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The owner confirmed the Phase 2 preview on 2026-12-23. The owner passed the Phase 4 preview on 2026-12-24. The owner passed Phase 5 on 2026-12-24. The owner passed Phase 6 on 2026-12-24 (gate G3, DEC-2026-12-24-003). The owner passed the Visual Atlas on 2026-12-24 (DEC-2026-12-24-004). The owner passed the Science Lab on 2026-12-24 (DEC-2026-12-24-005). The owner passed the Clinical Lab on 2026-12-24 (DEC-2026-12-24-006). The Knowledge Arena awaits the owner's look on a phone.
+The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_medicus/. The owner confirmed the Phase 2 preview on 2026-12-23. The owner passed the Phase 4 preview on 2026-12-24. The owner passed Phase 5 on 2026-12-24. The owner passed Phase 6 on 2026-12-24 (gate G3, DEC-2026-12-24-003). The owner passed the Visual Atlas on 2026-12-24 (DEC-2026-12-24-004). The owner passed the Science Lab on 2026-12-24 (DEC-2026-12-24-005). The owner passed the Clinical Lab on 2026-12-24 (DEC-2026-12-24-006). The owner passed the Knowledge Arena on 2026-12-25 (DEC-2026-12-25-001). The Knowledge Graph awaits the owner's look on a phone.
 
 ## Not yet implemented or verified
 

@@ -1,0 +1,23 @@
+---
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import Explorer from '../../components/graph/Explorer';
+import { sections } from '../../config/sections';
+import { loadContent } from '../../core/content/load';
+import { graphData } from '../../core/graph-data';
+import { withBase } from '../../core/urls';
+
+const section = sections.find((s) => s.slug === 'graph')!;
+const data = graphData(loadContent(join(process.cwd(), 'src/content')).records);
+const nodes = data.nodes.map((n) => ({ id: n.id, name: n.name, kind: n.kind, href: 'slug' in n ? withBase(`topics/${n.slug}`) : undefined }));
+---
+<Base title={section.title} description={section.summary} current="graph">
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  {data.edges.length === 0 ? (
+    <p class="notice"><strong>No connections yet.</strong> The map is built. Medical connections are added only after review.</p>
+  ) : (
+    <Explorer nodes={nodes} edges={data.edges} client:load />
+  )}
+  <p><a href={withBase('demo/graph')}>Try the map with demo data</a> (test data, not medical).</p>
+</Base>
