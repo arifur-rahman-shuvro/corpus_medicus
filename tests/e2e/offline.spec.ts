@@ -281,3 +281,14 @@ test('a downloaded library works offline', async ({ page }) => {
   await ready(page, 'demo/subjects/');
   await expect(page.getByRole('heading', { name: 'Machines' })).toBeVisible();
 });
+
+test('a downloaded series works offline, including slices not yet seen', async ({ page }) => {
+  await ready(page, 'settings/');
+  await installed(page);
+  await page.getByRole('button', { name: 'Download Demo series: a test object' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo series: a test object' })).toBeVisible();
+  await offline();
+  await ready(page, 'demo/imaging/');
+  await page.getByRole('slider', { name: /Picture: slice/ }).fill('5');
+  await expect(page.locator('.radiology canvas')).toHaveAttribute('data-shown', /phantom-5/);
+});

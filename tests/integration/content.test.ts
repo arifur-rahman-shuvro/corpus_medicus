@@ -166,3 +166,43 @@ describe('clinical cases', () => {
   it('refuses unknown links', () => expect(withCase({ conceptIds: ['concept.zz-test-none'] })).toContain('unknown ID'));
   it('needs a reference before publishing', () => expect(withCase({ referenceIds: [] })).toContain('needs at least one reference'));
 });
+
+describe('radiology studies', () => {
+  const reference = /^id: (ref\.[\w-]+)$/m.exec(readFileSync(join(fixtures, 'content/references/source.yaml'), 'utf8'))![1]!;
+  const study = `
+id: study.zz-test-one
+schemaVersion: 1
+version: 1
+status: in-review
+updated: 2026-12-25
+title: ZZ Test Study
+description: Synthetic record.
+subjectIds: [subject.zz-test-subject]
+modality: ct
+width: 100
+height: 100
+sliceAssetIds: [asset.zz-test-slice]
+referenceIds: [${reference}]
+findings:
+  - { id: dot, label: Dot, description: A dot., slice: 1, cx: 50, cy: 50, r: 5 }
+`;
+  const asset = readFileSync(join(fixtures, 'content/assets', 'square.yaml'), 'utf8');
+  const withStudy = (from = '', to = '', format = 'png') => {
+    const root = broken('subjects/zz-test.yaml', null, '');
+    mkdirSync(join(root, 'content/studies'));
+    writeFileSync(join(root, 'content/studies/one.yaml'), study.replace(from, to));
+    writeFileSync(join(root, 'public/images/zz-test-slice.png'), 'x');
+    writeFileSync(join(root, 'content/assets/slice.yaml'), asset
+      .replace('asset.zz-test-square', 'asset.zz-test-slice').replace('images/zz-test-square.svg', 'images/zz-test-slice.png')
+      .replace('format: svg', `format: ${format}`).replace('bytes: 93', 'bytes: 1'));
+    return check(root).errors.join('\n');
+  };
+
+  it('accepts a complete study', () => expect(withStudy()).toBe(''));
+  it.each([
+    ['a finding on a missing slice', 'slice: 1', 'slice: 2', 'does not exist'],
+    ['a finding outside the picture', 'cx: 50', 'cx: 500', 'outside the picture'],
+    ['a missing picture', '[asset.zz-test-slice]', '[asset.zz-test-none]', 'unknown ID'],
+  ])('refuses %s', (_, from, to, message) => expect(withStudy(from, to)).toContain(message));
+  it('refuses a drawing where a picture is needed', () => expect(withStudy('', '', 'svg')).toContain('must be a png'));
+});

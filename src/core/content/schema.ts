@@ -96,6 +96,20 @@ export const schemas = {
       layerIds: z.array(z.string()).min(1).optional(),
     })).min(2).optional(),
   }),
+  /** A radiology series: flat pictures in order, with optional findings to reveal. */
+  studies: z.strictObject({
+    ...tracked, id: id('study'), title: text, description: text,
+    subjectIds: z.array(id('subject')).min(1),
+    modality: z.enum(['radiograph', 'ct', 'mri', 'ultrasound']),
+    width: z.int().positive(), height: z.int().positive(),
+    sliceAssetIds: z.array(id('asset')).min(1),
+    presets: list(z.strictObject({ name: text, window: z.int().min(1).max(512), level: z.int().min(0).max(255) })),
+    findings: list(z.strictObject({
+      id: z.string().regex(new RegExp(`^${slug}$`)), label: text, description: text,
+      slice: z.int().min(1), cx: z.number(), cy: z.number(), r: z.number().positive(),
+    })),
+    referenceIds: list(id('ref')),
+  }),
   relationships: z.strictObject({
     ...tracked, id: id('rel'), sourceId: anyId, targetId: anyId, explanation: text,
     type: z.enum(['prerequisite', 'structural', 'functional', 'mechanistic', 'developmental', 'pathological', 'pharmacological', 'clinical', 'comparative']),

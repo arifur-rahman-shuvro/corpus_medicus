@@ -15,14 +15,14 @@ High-level index. Task IDs are defined in [MASTER_ROADMAP.md](MASTER_ROADMAP.md)
 | CM-401–407 | Learning engines | 4 | Completed | High |
 | CM-501–506 | Personal learning | 5 | Completed | High |
 | CM-601–605 | Search and offline | 6 | Completed | High |
-| CM-701 | Visual Atlas | 7 | In Progress: viewer, zoom and 3D passed; radiology viewer to do | Medium |
+| CM-701 | Visual Atlas | 7 | In Review: radiology viewer built, owner check pending | Medium |
 | CM-702 | Science Lab | 7 | Completed | Medium |
 | CM-703 | Clinical Lab | 7 | Completed | Medium |
 | CM-704 | Knowledge Arena | 7 | Completed | Medium |
 | CM-705 | Knowledge Graph | 7 | Completed | Medium |
 | CM-706 | Visual Learning Studio | 7 | Completed | Medium |
 | CM-707 | Adaptive paths, Revision Center, Home dashboard | 7 | Completed | Medium |
-| CM-708 | Subject Library | 7 | In Review: built, owner check pending | Medium |
+| CM-708 | Subject Library | 7 | Completed | Medium |
 | CM-801–805 | Quality | 8 | Backlog | High |
 | CM-901–903 | Release | 9 | Backlog | High |
 | CM-1001–1003 | Validation topics | 10 | Backlog | Medium |

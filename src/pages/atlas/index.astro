@@ -7,7 +7,9 @@ import { isVisible } from '../../core/content/schema';
 import { withBase } from '../../core/urls';
 
 const section = sections.find((s) => s.slug === 'atlas')!;
-const plates = loadContent(join(process.cwd(), 'src/content')).records.plates.filter((p) => isVisible(p.status));
+const { records } = loadContent(join(process.cwd(), 'src/content'));
+const plates = records.plates.filter((p) => isVisible(p.status));
+const studies = records.studies.filter((s) => isVisible(s.status));
 ---
 <Base title={section.title} description={section.summary} current="atlas">
   <h1>{section.title}</h1>
@@ -19,5 +21,14 @@ const plates = loadContent(join(process.cwd(), 'src/content')).records.plates.fi
       {plates.map((p) => <li><a href={withBase(`atlas/${p.id.slice('plate.'.length)}`)}><h2>{p.title}</h2><p>{p.description}</p></a></li>)}
     </ul>
   )}
+  <h2>Imaging</h2>
+  {studies.length === 0 ? (
+    <p class="notice"><strong>No imaging yet.</strong> The radiology viewer is built. Pictures are added only with reuse rights and review.</p>
+  ) : (
+    <ul class="cards">
+      {studies.map((s) => <li><a href={withBase(`atlas/imaging/${s.id.slice('study.'.length)}`)}><h3>{s.title}</h3><p>{s.description}</p></a></li>)}
+    </ul>
+  )}
   <p><a href={withBase('demo/atlas')}>Try the viewer with a demo plate</a> (test data, not medical).</p>
+  <p><a href={withBase('demo/imaging')}>Try the radiology viewer with a test object</a> (test data, not medical).</p>
 </Base>

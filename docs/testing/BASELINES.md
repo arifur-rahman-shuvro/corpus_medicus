@@ -30,3 +30,7 @@ Lighthouse 13.9.1, mobile profile, local server (not the live site):
 | Search | 100 | 100 | 100 | 100 | 0.9 s | 0 | 0 ms |
 
 Script per page, gzipped: plain pages 1 KB, demo topic 77.5 KB, search 32 KB. Search index 211 KB. Precache 70 files at most 705 KB.
+
+## Phase 7 exit check: WebGL off (2026-12-25)
+
+Whole browser suite run once in Chrome with 3D switched off: 332 passed, 34 skipped, 10 failed. All 10 failures are tests that need the 3D picture to draw (four Visual Atlas tests). The test that expects the 2D fallback passed, as did every other environment's journey. Memory use on a real phone has not been measured.

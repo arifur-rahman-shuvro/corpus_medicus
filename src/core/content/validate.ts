@@ -71,7 +71,7 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
   };
 
   // Status, review and retirement rules for every record that carries them.
-  for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.plates, ...r.relationships, ...r.assessments, ...r.cases]) {
+  for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.plates, ...r.studies, ...r.relationships, ...r.assessments, ...r.cases]) {
     if (record.status === 'reviewed') {
       if (!record.review) fail(record.id, 'status "reviewed" needs a review with reviewer and date');
       else if (record.review.version !== record.version) fail(record.id, 'the review is for another version; set status to "in-review"');
@@ -146,6 +146,25 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
       if (isVisible(plate.status) && asset.lifecycle !== 'approved' && asset.lifecycle !== 'integrated') fail(plate.id, `asset "${assetId}" is not approved`);
     }
     if (isVisible(plate.status) && plate.referenceIds.length === 0) fail(plate.id, 'a published plate needs at least one reference');
+  }
+
+  for (const study of r.studies) {
+    need(study.id, 'subjectIds', study.subjectIds, subjects);
+    need(study.id, 'referenceIds', study.referenceIds, references);
+    need(study.id, 'sliceAssetIds', study.sliceAssetIds, assets);
+    if (new Set(study.findings.map((f) => f.id)).size !== study.findings.length) fail(study.id, 'finding IDs must be unique');
+    for (const f of study.findings) {
+      if (f.slice > study.sliceAssetIds.length) fail(study.id, `finding "${f.id}" is on a slice that does not exist`);
+      if (f.cx < 0 || f.cy < 0 || f.cx > study.width || f.cy > study.height) fail(study.id, `finding "${f.id}" is marked outside the picture`);
+    }
+    for (const assetId of study.sliceAssetIds) {
+      const asset = r.assets.find((a) => a.id === assetId);
+      if (!asset) continue;
+      if (!['png', 'webp', 'jpg'].includes(asset.format)) fail(study.id, `asset "${assetId}" must be a png, webp or jpg picture`);
+      if (asset.bytes > 250 * 1024) fail(study.id, `asset "${assetId}" is over the size budget`);
+      if (isVisible(study.status) && asset.lifecycle !== 'approved' && asset.lifecycle !== 'integrated') fail(study.id, `asset "${assetId}" is not approved`);
+    }
+    if (isVisible(study.status) && study.referenceIds.length === 0) fail(study.id, 'a published study needs at least one reference');
   }
 
   for (const c of r.cases) {
