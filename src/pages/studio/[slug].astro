@@ -1,0 +1,40 @@
+---
+import { join } from 'node:path';
+import DownloadButton from '../../components/offline/DownloadButton';
+import Studio from '../../components/studio/Studio';
+import Base from '../../layouts/Base.astro';
+import { loadContent } from '../../core/content/load';
+import { isVisible } from '../../core/content/schema';
+import { withBase } from '../../core/urls';
+
+export function getStaticPaths() {
+  const { records } = loadContent(join(process.cwd(), 'src/content'));
+  return records.plates.filter((p) => isVisible(p.status) && p.steps).map((plate) => {
+    const picture = records.assets.find((a) => a.id === plate.imageAssetId)!;
+    return {
+      params: { slug: plate.id.slice('plate.'.length) },
+      props: {
+        plate,
+        picture: withBase(picture.path),
+        credit: `${picture.attribution} (${picture.licence})`,
+        subject: records.subjects.find((s) => plate.subjectIds.includes(s.id))?.name ?? '',
+        references: records.references.filter((r) => plate.referenceIds.includes(r.id)),
+      },
+    };
+  });
+}
+const { plate, picture, credit, subject, references } = Astro.props;
+const { id, title, description, width, height, layers, steps, status } = plate;
+---
+<Base title={title} current="studio">
+  <div data-download={`${id}.studio`} data-title={`Studio: ${title}`} data-subject={subject}>
+    <h1>{title}</h1>
+    {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
+    {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
+    <DownloadButton scopeId={`${id}.studio`} client:idle />
+    <Studio id={id} plate={{ title, description, width, height, layers, image: picture }} steps={steps!} client:load />
+    <p class="muted">Picture: {credit}</p>
+    <h2>References</h2>
+    <ul>{references.map((r) => <li>{r.url ? <a href={r.url} rel="noopener noreferrer">{r.title}</a> : r.title}</li>)}</ul>
+  </div>
+</Base>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 — 2026-12-25
+
+- Visual Learning Studio: guided steps beside a picture with layers, highlighted parts, play, private notes on parts and full screen, and a non-medical demo. Plate records accept `steps`.
+
 ## 0.10.0 — 2026-12-25
 
 - Knowledge Graph: a concept map with a list of connections and their explanations, filters, one or two steps, "learn first" order, and a non-medical demo map. Adds Cytoscape.js (MIT).

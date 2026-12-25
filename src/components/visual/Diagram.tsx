@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { clampView, fit, maxZoom, panBy, viewBox, zoomBy } from '../../engines/viewport';
 
 export type Shape =
@@ -32,15 +32,41 @@ export interface Alternate {
   select: (id: string) => void;
 }
 
-/** `alternate` replaces the picture, sharing its layers and selected part. */
-export default function Diagram({ model, alternate }: { model: DiagramModel; alternate?: ((state: Alternate) => ReactNode) | undefined }) {
+/** A moment in a guided sequence: parts to light up and, optionally, the only layers to show. */
+export interface Focus {
+  partIds: string[];
+  layerIds?: string[] | undefined;
+}
+
+interface Props {
+  model: DiagramModel;
+  /** Replaces the picture, sharing its layers and selected part. */
+  alternate?: ((state: Alternate) => ReactNode) | undefined;
+  focus?: Focus | undefined;
+  onSelect?: ((partId: string | undefined) => void) | undefined;
+}
+
+const hiddenFor = (model: DiagramModel, focus: Focus | undefined) =>
+  focus?.layerIds ? model.layers.map((l) => l.id).filter((l) => !focus.layerIds!.includes(l)) : undefined;
+
+export default function Diagram({ model, alternate, focus, onSelect }: Props) {
   const id = useId();
-  const [hidden, setHidden] = useState<string[]>([]);
+  const [hidden, setHidden] = useState<string[]>(() => hiddenFor(model, focus) ?? []);
   const [selected, setSelected] = useState<string>();
   const [view, setView] = useState(() => fit(model));
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const dragged = useRef(false);
   const [recall, setRecall] = useState(false);
+
+  useEffect(() => {
+    if (!focus) return;
+    const next = hiddenFor(model, focus);
+    if (next) setHidden(next);
+    setSelected(undefined);
+    setView(fit(model));
+  }, [focus]);
+  useEffect(() => onSelect?.(selected), [selected]);
+  const lit = (partId: string) => focus?.partIds.includes(partId) ?? false;
 
   const shown = model.layers.filter((l) => !hidden.includes(l.id));
   const parts = shown.flatMap((l) => l.parts);
@@ -138,7 +164,7 @@ export default function Diagram({ model, alternate }: { model: DiagramModel; alt
             <desc id={`${id}-d`}>{model.description}</desc>
             {model.image && <image href={model.image} width={model.width} height={model.height} />}
             {parts.map((p) => (
-              <g key={p.id} className={p.id === selected ? 'part selected' : 'part'} onClick={() => !dragged.current && setSelected(p.id)}>
+              <g key={p.id} className={`part${lit(p.id) ? ' lit' : ''}${p.id === selected ? ' selected' : ''}`} onClick={() => !dragged.current && setSelected(p.id)}>
                 {draw(p.shape)}
               </g>
             ))}
@@ -152,8 +178,9 @@ export default function Diagram({ model, alternate }: { model: DiagramModel; alt
       <ol className="chips">
         {parts.map((p, i) => (
           <li key={p.id}>
-            <button type="button" aria-pressed={p.id === selected} onClick={() => setSelected(p.id)}>
+            <button type="button" className={lit(p.id) ? 'lit' : undefined} aria-pressed={p.id === selected} onClick={() => setSelected(p.id)}>
               {recall && p.id !== selected ? `Part ${i + 1}: show name` : p.label}
+              {lit(p.id) && <span className="unseen"> (in this step)</span>}
             </button>
           </li>
         ))}

@@ -113,3 +113,9 @@ export const house: DiagramModel = {
     ] },
   ],
 };
+
+export const houseSteps = [
+  { title: 'Walls first', text: 'The walls go up before anything sits on them.', partIds: ['walls'], layerIds: ['shell'] },
+  { title: 'Add the top', text: 'The roof keeps rain out and the chimney lets smoke out.', partIds: ['roof', 'chimney'], layerIds: ['shell'] },
+  { title: 'Cut the openings', text: 'Now the openings appear: a way in and a way for light.', partIds: ['door', 'window'], layerIds: ['shell', 'openings'] },
+];

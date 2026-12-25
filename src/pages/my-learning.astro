@@ -5,7 +5,7 @@ import Dashboard from '../components/study/Dashboard';
 import { loadContent } from '../core/content/load';
 import { isVisible, publishedTopics } from '../core/content/schema';
 import { withBase } from '../core/urls';
-import { demoConcepts, demoPages, demoTitles, questions as demo } from '../demo/data';
+import { demoConcepts, demoPages, demoTitles, house, questions as demo } from '../demo/data';
 
 const { records } = loadContent(join(process.cwd(), 'src/content'));
 const questions = [...records.assessments.filter((q) => isVisible(q.status)), ...demo];
@@ -14,6 +14,17 @@ const pages = {
   ...demoPages,
 };
 const titles = { ...Object.fromEntries(records.topics.map((t) => [t.id, t.title])), ...demoTitles };
+// Notes made on one part of a studio picture.
+const scenes = [
+  { id: 'plate.demo', page: 'demo/studio', title: house.title, layers: house.layers },
+  ...records.plates.filter((p) => isVisible(p.status) && p.steps).map((p) => ({ ...p, page: `studio/${p.id.slice('plate.'.length)}` })),
+];
+for (const scene of scenes) {
+  for (const part of scene.layers.flatMap((l) => l.parts)) {
+    Object.assign(pages, { [`${scene.id}#${part.id}`]: scene.page });
+    Object.assign(titles, { [`${scene.id}#${part.id}`]: `${scene.title}: ${part.label}` });
+  }
+}
 const concepts = { ...Object.fromEntries(records.concepts.map((c) => [c.id, c.name])), ...demoConcepts };
 const image = { src: withBase('images/demo-shapes.svg'), alt: 'Three outlined shapes numbered 1 to 3, from left to right.' };
 ---

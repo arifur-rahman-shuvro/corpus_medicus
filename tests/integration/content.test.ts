@@ -134,6 +134,16 @@ layers:
     ['a picture used as a model', 'referenceIds', 'modelAssetId: asset.zz-test-square\nreferenceIds', 'wrong format for a 3D model'],
     ['a published plate without a reference', `[${reference}]`, '[]', 'needs at least one reference'],
   ])('refuses %s', (_, from, to, message) => expect(withPlate(from, to)).toContain(message));
+
+  const steps = (second: string) => `layers:`.replace('layers:', `steps:
+  - { title: One, text: First., partIds: [square] }
+  - ${second}
+layers:`);
+  it('accepts a studio sequence', () => expect(withPlate('layers:', steps('{ title: Two, text: Second., partIds: [], layerIds: [only] }'))).toBe(''));
+  it.each([
+    ['a step with a missing layer', '{ title: Two, text: Second., partIds: [], layerIds: [none] }', 'missing layer'],
+    ['a step lighting a missing part', '{ title: Two, text: Second., partIds: [circle] }', 'not on screen'],
+  ])('refuses %s', (_, second, message) => expect(withPlate('layers:', steps(second))).toContain(message));
 });
 
 describe('clinical cases', () => {

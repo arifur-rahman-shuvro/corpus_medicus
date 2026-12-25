@@ -1,0 +1,23 @@
+---
+import { join } from 'node:path';
+import Base from '../../layouts/Base.astro';
+import { sections } from '../../config/sections';
+import { loadContent } from '../../core/content/load';
+import { isVisible } from '../../core/content/schema';
+import { withBase } from '../../core/urls';
+
+const section = sections.find((s) => s.slug === 'studio')!;
+const scenes = loadContent(join(process.cwd(), 'src/content')).records.plates.filter((p) => isVisible(p.status) && p.steps);
+---
+<Base title={section.title} description={section.summary} current="studio">
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  {scenes.length === 0 ? (
+    <p class="notice"><strong>No lessons in the studio yet.</strong> The studio is built. Medical pictures are added only after review.</p>
+  ) : (
+    <ul class="cards">
+      {scenes.map((p) => <li><a href={withBase(`studio/${p.id.slice('plate.'.length)}`)}><h2>{p.title}</h2><p>{p.description}</p></a></li>)}
+    </ul>
+  )}
+  <p><a href={withBase('demo/studio')}>Try the studio with a demo picture</a> (test data, not medical).</p>
+</Base>

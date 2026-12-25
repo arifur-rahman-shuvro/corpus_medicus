@@ -249,3 +249,15 @@ test('a downloaded map is drawn offline', async ({ page }) => {
   await page.getByRole('button', { name: 'Show map' }).click();
   await expect(page.locator('.graph-map canvas').first()).toBeVisible();
 });
+
+test('a downloaded studio lesson works offline with its picture', async ({ page }) => {
+  await ready(page, 'settings/');
+  await installed(page);
+  await page.getByRole('button', { name: 'Download Demo studio' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo studio' })).toBeVisible();
+  await offline();
+  await ready(page, 'demo/studio/');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByText('Step 2 of 3')).toBeVisible();
+  expect(await page.evaluate(async () => (await fetch('/corpus_medicus/images/demo-house.svg')).ok)).toBe(true);
+});
