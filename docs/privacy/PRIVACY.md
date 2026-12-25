@@ -11,3 +11,4 @@
 - No secrets in the repository; a static site cannot hold one.
 - Anyone with access to the unlocked device can read the data; backups are not encrypted, and the app says so at export.
 - A future service or tracker needs owner approval first.
+- Other sites on the same github.io address share this browser storage. See the [security audit](../testing/SECURITY_AUDIT.md).

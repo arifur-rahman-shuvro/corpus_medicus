@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.0 — 2026-12-25
+
+- Security and licences: cleared all dependency advisories; added missing third-party notices; fixed a crash from a crafted backup file; said on the About page that sites at the same address share storage; new test that no page contacts another site.
+
 ## 0.16.0 — 2026-12-25
 
 - Speed: pages no longer jump while loading (footer, download button, theme choice; Downloads moved to the end of Settings). New automated budgets for style size, first-visit size and layout shift.

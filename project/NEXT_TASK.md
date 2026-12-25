@@ -1,16 +1,15 @@
 # Next Task
 
-**Task:** Phase 8c, security, privacy, dependency and licence audit (CM-804).
-**Status:** Ready once the owner has tried the Phase 8b build. Covered by the standing approval (DEC-2026-12-23-002).
-**Prerequisites:** `docs/testing/PHASE_8_PLAN.md`, the security and privacy rules in `docs/architecture/`, ADR-007 (licensing), `THIRD_PARTY_NOTICES.md`.
+**Task:** Phase 8d, scientific review process rehearsal (CM-805).
+**Status:** Blocked. It needs a named medical reviewer (D-05), who only the owner can appoint.
+**Prerequisites:** The reviewer's name and role; `docs/testing/PHASE_8_PLAN.md`; the scientific review policy in `docs/`.
 
 ## Acceptance criteria
 
-- `npm audit` results listed and each advisory fixed or explained.
-- Content security policy, stored data, import/export and outgoing requests reviewed, with findings recorded.
-- Shipped dependency and asset licences checked against the notices.
-- No critical or high issue left open.
+- One trial item goes through the whole review process, and the reviewer's evidence of review is recorded.
+- Problems found in the process are fixed.
+- No content is marked reviewed without that named reviewer.
 
 ## Still open
 
-Phone check of speed and memory, TalkBack and largest font (owner). Medical reviewer (D-05), which blocks CM-805.
+Owner decisions: the reviewer (D-05); whether to use a separate domain; whether to add a licence file. Owner checks: TalkBack and largest font, speed and memory on a phone. Phase 9 needs owner approval (gate G4).
