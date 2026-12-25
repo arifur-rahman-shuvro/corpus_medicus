@@ -131,3 +131,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Approved. Owner's words, in chat: "Checked. Passed, next task authorised".
 - **Scope:** Phase 8b reviewed on the preview; start Phase 8c (CM-804).
 - **Constraints:** As DEC-2026-12-23-002.
+
+### DEC-2026-12-25-009 — Review rehearsal skipped for now
+
+- **Date:** 2026-12-25
+- **Decision:** CM-805 is deferred. Owner's words, in chat, after being asked for a medical reviewer: "Eta skip kor" (skip this), then "Start exactly from where you stopped".
+- **Scope:** CM-805 moves to before the first topic is reviewed (Phase 10). Work continues with Phase 9 preparation.
+- **Constraints:** Nothing is marked medically reviewed (D-05 stays open). This is not read as a decision to release.

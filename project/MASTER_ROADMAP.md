@@ -1,7 +1,7 @@
 # Corpus Medica — Master Development Roadmap
 
 **Version:** 1.0 · **Date:** 2026-12-23
-**Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 to 6 built and passed; Phase 7 in progress (Visual Atlas first step passed, Science Lab passed, Clinical Lab passed, Knowledge Arena passed, Knowledge Graph passed, Visual Learning Studio passed, adaptive study and Home dashboard passed, radiology viewer passed). Phase 8 in progress: regression, accessibility and performance passed; security and licence audit done, awaiting check; review rehearsal blocked on a named reviewer.**
+**Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 to 6 built and passed; Phase 7 in progress (Visual Atlas first step passed, Science Lab passed, Clinical Lab passed, Knowledge Arena passed, Knowledge Graph passed, Visual Learning Studio passed, adaptive study and Home dashboard passed, radiology viewer passed). Phase 8 in progress: regression, accessibility and performance passed; security and licence audit done, awaiting check; review rehearsal deferred to Phase 10. Phase 9 prepared, not released.**
 
 Related: [Audit](../docs/audit/PHASE_0_AUDIT.md) · [Architecture](../docs/architecture/TECHNICAL_ARCHITECTURE.md) · [Technology decisions](../docs/architecture/TECHNOLOGY_DECISIONS.md) · [Repository structure](../docs/architecture/REPOSITORY_STRUCTURE.md) · [Risks](KNOWN_ISSUES.md) · [Open decisions](OPEN_DECISIONS.md) · [Requirements traceability](../docs/audit/REQUIREMENTS_TRACEABILITY.md)
 
@@ -202,7 +202,7 @@ Deliver in three reviewable parts: 4a (401–403), 4b (404–405), 4c (406–407
 | CM-802 | WCAG 2.2 AA review, automated and manual |
 | CM-803 | Performance and memory against budgets on a mid-range Android phone |
 | CM-804 | Security, privacy, dependency and licence audit |
-| CM-805 | Scientific review process rehearsal with the named reviewer |
+| CM-805 | Scientific review process rehearsal with the named reviewer. Deferred to before the first topic review in Phase 10 (DEC-2026-12-25-009) |
 
 **Done when:** no critical or high issue is open; known limitations are published.
 

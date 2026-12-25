@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.0 — 2026-12-25
+
+- Release preparation: manual Release workflow with rollback, live-site smoke test after each deployment, release notes, and current limits on the About page.
+
 ## 0.17.0 — 2026-12-25
 
 - Security and licences: cleared all dependency advisories; added missing third-party notices; fixed a crash from a crafted backup file; said on the About page that sites at the same address share storage; new test that no page contacts another site.

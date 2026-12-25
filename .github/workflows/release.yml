@@ -1,0 +1,77 @@
+# The owner's manual approval: nothing here runs until someone presses "Run workflow".
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Leave as main to release. To roll back, enter an earlier release tag such as v1.0.0.
+        required: true
+        type: string
+        default: main
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref == 'main' && github.sha || inputs.ref }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:dist
+      - run: npm run check:licences
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+  smoke:
+    needs: deploy
+    uses: ./.github/workflows/smoke.yml
+    with:
+      url: ${{ needs.deploy.outputs.url }}
+  tag:
+    # Records what was released, only after the live site has passed.
+    needs: smoke
+    if: inputs.ref == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - run: |
+          version="v$(node -p "require('./package.json').version")"
+          if git ls-remote --exit-code --tags origin "$version" >/dev/null; then
+            echo "$version already exists"
+          else
+            git tag "$version" && git push origin "$version"
+          fi
