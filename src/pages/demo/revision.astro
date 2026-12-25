@@ -1,0 +1,19 @@
+---
+import RevisionCenter from '../../components/study/RevisionCenter';
+import DownloadButton from '../../components/offline/DownloadButton';
+import { withBase } from '../../core/urls';
+import { questions } from '../../demo/data';
+import { demoStudy } from '../../demo/study';
+import Base from '../../layouts/Base.astro';
+
+const catalogue = { ...demoStudy, pages: Object.fromEntries(Object.entries(demoStudy.pages).map(([id, page]) => [id, withBase(page)])) };
+const image = { src: withBase('images/demo-shapes.svg'), alt: 'Three outlined shapes numbered 1 to 3, from left to right.' };
+---
+<Base noindex title="Demo study path" current="revision">
+  <div data-download="revision.demo" data-title="Demo study path" data-subject="Demo">
+    <h1>Demo study path</h1>
+    <p class="notice"><strong>Test data only.</strong> A made-up course, nothing medical.</p>
+    <DownloadButton scopeId="revision.demo" client:idle />
+    <RevisionCenter catalogue={catalogue} questions={questions} image={image} practise={withBase('demo/questions')} scope=".demo" client:load />
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+---
+import { join } from 'node:path';
+import RevisionCenter from '../../components/study/RevisionCenter';
+import { sections } from '../../config/sections';
+import { loadContent } from '../../core/content/load';
+import { isVisible } from '../../core/content/schema';
+import { studyCatalogue } from '../../core/study-catalogue';
+import { withBase } from '../../core/urls';
+import { demoConcepts, questions as demo } from '../../demo/data';
+import Base from '../../layouts/Base.astro';
+
+const section = sections.find((s) => s.slug === 'revision')!;
+const { records } = loadContent(join(process.cwd(), 'src/content'));
+const catalogue = studyCatalogue(records);
+// Demo questions can be added to revision, so they must be reviewable here too.
+const questions = [...records.assessments.filter((q) => isVisible(q.status)), ...demo];
+const image = { src: withBase('images/demo-shapes.svg'), alt: 'Three outlined shapes numbered 1 to 3, from left to right.' };
+---
+<Base title={section.title} description={section.summary} current="revision">
+  <h1>{section.title}</h1>
+  <p class="lead">{section.summary}</p>
+  <noscript><p>Revision needs JavaScript.</p></noscript>
+  <RevisionCenter catalogue={{ ...catalogue, concepts: { ...demoConcepts, ...catalogue.concepts } }} questions={questions} image={image} practise={withBase('arena')} client:load />
+  <p><a href={withBase('demo/revision')}>Try study paths with demo data</a> (test data, not medical).</p>
+</Base>

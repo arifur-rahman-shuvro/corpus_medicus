@@ -1,14 +1,21 @@
 ---
+import { join } from 'node:path';
+import Today from '../components/study/Today';
+import { loadContent } from '../core/content/load';
+import { studyCatalogue } from '../core/study-catalogue';
 import Base from '../layouts/Base.astro';
 import { sections } from '../config/sections';
 import { withBase } from '../core/urls';
+
+const catalogue = studyCatalogue(loadContent(join(process.cwd(), 'src/content')).records);
 ---
 <Base title="Corpus Medica" current="">
   <h1>Corpus Medica</h1>
   <p class="lead">Visualise, understand and connect medicine.</p>
   <div class="notice">
-    <p><strong>Early preview.</strong> The app's frame is ready. It contains no medical lessons yet. <a href={withBase('demo')}>Try the learning tools with test data</a>.</p>
+    <p><strong>Early preview.</strong> The learning tools are ready. There are no medical lessons yet. <a href={withBase('demo')}>Try the learning tools with test data</a>.</p>
   </div>
+  <Today catalogue={catalogue} practise={withBase('arena')} revision={withBase('revision')} client:load />
   <h2>Sections</h2>
   <ul class="cards">
     {sections.map((s) => (

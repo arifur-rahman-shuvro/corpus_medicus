@@ -3,7 +3,7 @@ import type { Question as Model } from '../../core/content/questions';
 import * as store from '../../core/store/records';
 import { parseBackup } from '../../engines/backup';
 import { withBase } from '../../core/urls';
-import Question from '../assessment/Question';
+import Due from './Due';
 import { useStore } from './useStore';
 
 interface Props {
@@ -16,7 +16,6 @@ interface Props {
 }
 
 const date = (time: number) => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-const pictured = ['image-identification', 'anatomy-labelling'];
 
 function download(name: string, text: string) {
   const link = document.createElement('a');
@@ -58,7 +57,8 @@ export default function Dashboard({ questions, pages, titles, concepts, image }:
   }), []);
   const { data, error, change } = useStore(load);
   const [entry, setEntry] = useState('');
-  const [reviewing, setReviewing] = useState<string[]>([]);
+  // Changing this ends a revision session.
+  const [session, setSession] = useState(0);
   const [chosen, setChosen] = useState<{ text: string; summary: string }>();
   const [message, setMessage] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -67,8 +67,6 @@ export default function Dashboard({ questions, pages, titles, concepts, image }:
 
   const name = (id: string, title?: string) => title ?? titles[id] ?? questions.find((q) => q.id === id)?.stem ?? id;
   const link = (id: string, title?: string) => (pages[id] ? <a href={withBase(pages[id])}>{name(id, title)}</a> : <span>{name(id, title)}</span>);
-  // The due list is fixed when a session starts, so answered cards stay on screen with their feedback.
-  const session = reviewing.map((id) => questions.find((q) => q.id === id)).filter((q): q is Model => q !== undefined);
 
   const pick = async (file: File | undefined) => {
     setChosen(undefined);
@@ -98,17 +96,7 @@ export default function Dashboard({ questions, pages, titles, concepts, image }:
 
       <h2>Revision</h2>
       <p>Due now: {data.due.length}. Cards: {data.cards.length}. Answers recorded: {data.attempts}.</p>
-      {data.due.length > 0 && session.length === 0 && (
-        <button type="button" className="primary" onClick={() => setReviewing(data.due.map((c) => c.cardId))}>Start revision</button>
-      )}
-      {session.length > 0 && (
-        <>
-          {session.map((q) => (
-            <Question key={q.id} question={q} mode="review" image={pictured.includes(q.format) ? image : undefined} onSaved={() => change(async () => {})} />
-          ))}
-          <button type="button" onClick={() => setReviewing([])}>Finish revision</button>
-        </>
-      )}
+      <Due key={session} due={data.due} questions={questions} image={image} onSaved={() => change(async () => {})} />
       {data.cards.length > 0 && data.due.length === 0 && (
         <p className="muted">Next card due {date(Math.min(...data.cards.map(store.dueAt)))}.</p>
       )}
@@ -192,7 +180,7 @@ export default function Dashboard({ questions, pages, titles, concepts, image }:
       <button type="button" disabled={confirm !== 'DELETE'} onClick={() => change(async () => {
         await store.deleteAll();
         setConfirm('');
-        setReviewing([]);
+        setSession((n) => n + 1);
         setMessage('All data deleted.');
       })}>Delete everything</button>
     </div>

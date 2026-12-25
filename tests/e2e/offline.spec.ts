@@ -261,3 +261,13 @@ test('a downloaded studio lesson works offline with its picture', async ({ page 
   await expect(page.getByText('Step 2 of 3')).toBeVisible();
   expect(await page.evaluate(async () => (await fetch('/corpus_medicus/images/demo-house.svg')).ok)).toBe(true);
 });
+
+test('a downloaded study path works offline', async ({ page }) => {
+  await ready(page, 'settings/');
+  await installed(page);
+  await page.getByRole('button', { name: 'Download Demo study path' }).click();
+  await expect(page.getByRole('button', { name: 'Remove Demo study path' })).toBeVisible();
+  await offline();
+  await ready(page, 'demo/revision/');
+  await expect(page.getByRole('link', { name: 'Levers and turning', exact: true })).toBeVisible();
+});

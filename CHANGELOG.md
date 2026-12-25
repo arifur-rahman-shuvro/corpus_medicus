@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0 — 2026-12-25
+
+- Revision Center with due cards, explained suggestions and concept states; study path selection; a "Today" panel on Home; a made-up demo course.
+
 ## 0.11.0 — 2026-12-25
 
 - Visual Learning Studio: guided steps beside a picture with layers, highlighted parts, play, private notes on parts and full screen, and a non-medical demo. Plate records accept `steps`.
