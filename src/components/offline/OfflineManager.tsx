@@ -36,6 +36,10 @@ export default function OfflineManager() {
         <p className="muted">On Android Chrome, open the ⋮ menu and choose “Install app” or “Add to Home screen”. On an iPhone, use Share, then “Add to Home Screen”. If it is already installed, there is nothing to do.</p>
       )}
 
+      <h2>Repair</h2>
+      <p className="muted">If pages look stuck or broken, this clears downloaded and cached files and reloads. Your notes and progress are kept.</p>
+      <button type="button" onClick={() => void repair()}>Repair app files</button>
+
       <h2>Downloads</h2>
       {usage !== undefined && <p>This site uses about {readableSize(usage)} on this device.</p>}
       {data && subjects.length === 0 && <p className="muted">Nothing can be downloaded yet.</p>}
@@ -55,10 +59,6 @@ export default function OfflineManager() {
       </ul>
       <p role="status" className="muted">{busy}</p>
       {error && <p role="alert" className="notice warning">Download failed, nothing was changed. {error}</p>}
-
-      <h2>Repair</h2>
-      <p className="muted">If pages look stuck or broken, this clears downloaded and cached files and reloads. Your notes and progress are kept.</p>
-      <button type="button" onClick={() => void repair()}>Repair app files</button>
     </>
   );
 }

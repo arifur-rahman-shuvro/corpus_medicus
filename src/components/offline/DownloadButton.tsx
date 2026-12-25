@@ -4,7 +4,8 @@ import { useDownloads } from './useDownloads';
 export default function DownloadButton({ scopeId }: { scopeId: string }) {
   const { data, error, busy, get, drop } = useDownloads();
   const scope = data?.scopes.find((s) => s.id === scopeId);
-  if (!scope) return null;
+  // Holds its place from the first paint, so the page does not jump when the size arrives.
+  if (!scope) return <div className="download" />;
   const saved = data!.saved.find((s) => s.scopeId === scopeId);
   return (
     <div className="download">

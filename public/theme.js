@@ -15,6 +15,8 @@
     else root.dataset.theme = choice;
   }
   apply(read());
+  // Lets CSS show script-only controls from the first paint, so nothing jumps in later.
+  root.classList.add('js');
   document.addEventListener('DOMContentLoaded', function () {
     var inputs = document.querySelectorAll('input[name="theme"]');
     if (!inputs.length) return;
@@ -30,7 +32,5 @@
         }
       });
     });
-    var group = document.getElementById('theme-choice');
-    if (group) group.hidden = false;
   });
 })();
