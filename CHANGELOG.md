@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.1 — 2026-12-26
+
+- The app is now named Corpus Medicus. Saved data and old backups keep working.
+
 ## 0.22.0 — 2026-12-26
 
 - New visual design: cards, a heading font, Lucide icons, a Home title band with two actions, coloured section tiles, clearer current-page marker.

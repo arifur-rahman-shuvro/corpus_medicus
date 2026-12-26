@@ -3,7 +3,7 @@ import { withBase } from '../core/urls';
 export const GET = () =>
   new Response(
     JSON.stringify({
-      name: 'Corpus Medica',
+      name: 'Corpus Medicus',
       short_name: 'Corpus',
       description: 'A visual, offline-first medical learning platform.',
       start_url: withBase(''),

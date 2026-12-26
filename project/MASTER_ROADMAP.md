@@ -1,4 +1,4 @@
-# Corpus Medica — Master Development Roadmap
+# Corpus Medicus — Master Development Roadmap
 
 **Version:** 1.0 · **Date:** 2026-12-23
 **Status: Approved 2026-12-23 (DEC-2026-12-23-001). Phase 1 approved (DEC-2026-12-23-002); Phases 2 to 6 built and passed; Phase 7 in progress (Visual Atlas first step passed, Science Lab passed, Clinical Lab passed, Knowledge Arena passed, Knowledge Graph passed, Visual Learning Studio passed, adaptive study and Home dashboard passed, radiology viewer passed). Phase 8 in progress: regression, accessibility and performance passed; security and licence audit done, awaiting check; review feature removed by the owner. Phase 9 prepared, not released.**

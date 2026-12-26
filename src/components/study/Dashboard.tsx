@@ -30,7 +30,7 @@ function download(name: string, text: string) {
 
 async function saveBackup() {
   const backup = await store.exportBackup();
-  download(`corpus-medica-backup-${backup.created.slice(0, 10)}.json`, JSON.stringify(backup));
+  download(`corpus-medicus-backup-${backup.created.slice(0, 10)}.json`, JSON.stringify(backup));
 }
 
 function Part({ title, count, children }: { title: string; count: number; children: ReactNode }) {

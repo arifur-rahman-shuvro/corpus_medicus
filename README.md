@@ -1,8 +1,8 @@
-# Corpus Medica
+# Corpus Medicus
 
 **A global, curriculum-adaptive medical learning ecosystem.**
 
-Corpus Medica is designed to help medical students understand, visualize, connect, apply, and revise medical knowledge through an integrated learning environment. It is intended for learners across countries and medical education systems—not one national syllabus.
+Corpus Medicus is designed to help medical students understand, visualize, connect, apply, and revise medical knowledge through an integrated learning environment. It is intended for learners across countries and medical education systems—not one national syllabus.
 
 ## Product principles
 

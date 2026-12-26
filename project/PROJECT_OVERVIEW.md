@@ -1,8 +1,8 @@
-# Corpus Medica — Project Overview
+# Corpus Medicus — Project Overview
 
 ## Product identity
 
-Corpus Medica is a global, curriculum-adaptive medical learning ecosystem for medical students and other appropriate biomedical learners.
+Corpus Medicus is a global, curriculum-adaptive medical learning ecosystem for medical students and other appropriate biomedical learners.
 
 It is not merely:
 - A notes repository.

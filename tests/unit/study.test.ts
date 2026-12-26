@@ -159,8 +159,8 @@ describe('backup', () => {
     for (const [text, message] of [
       [JSON.stringify(file).slice(0, 100), /not valid JSON/],
       ['x'.repeat(MAX_BYTES + 1), /larger than 50 MB/],
-      ['[]', /not a Corpus Medica backup/],
-      [bad({ format: 'other' }), /not a Corpus Medica backup/],
+      ['[]', /not a Corpus Medicus backup/],
+      [bad({ format: 'other' }), /not a Corpus Medicus backup/],
       [bad({ formatVersion: 2 }), /different version/],
       [bad({ data: { secrets: [] } }), /unknown part/],
       [bad({ data: { notes: {} } }), /unknown part/],

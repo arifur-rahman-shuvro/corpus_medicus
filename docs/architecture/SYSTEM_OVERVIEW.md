@@ -4,7 +4,7 @@
 
 ## 1. System context
 
-Corpus Medica is intended to be a static-first medical learning application. Build-time tooling produces the application and content artifacts. The browser delivers the experience and stores personal learning data locally.
+Corpus Medicus is intended to be a static-first medical learning application. Build-time tooling produces the application and content artifacts. The browser delivers the experience and stores personal learning data locally.
 
 ## 2. High-level architecture
 
