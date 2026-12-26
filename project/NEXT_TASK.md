@@ -11,4 +11,4 @@
 
 ## Still open
 
-Medical reviewer (D-05) and CM-805, needed before any topic is marked reviewed. Separate domain and licence file. Owner checks: TalkBack and largest font, speed and memory on a phone.
+The first topic, chosen by the owner. Separate domain and licence file. Owner checks: TalkBack and largest font, speed and memory on a phone.

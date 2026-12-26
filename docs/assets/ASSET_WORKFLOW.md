@@ -35,7 +35,7 @@ Subject and learning purpose; view and orientation; structures and spatial relat
 
 ## Visual review
 
-Orientation, structures, proportions, labels, spatial and physiological relations, licence, alt text. The reviewer and date are recorded.
+Orientation, structures, proportions, labels, spatial and physiological relations, licence, alt text. The owner checks these.
 
 ## Files and budgets
 

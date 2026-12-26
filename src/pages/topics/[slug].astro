@@ -47,10 +47,9 @@ const { topic, aliases, subjects, curricula, names, Content, references, prerequ
     aliases={aliases}
     curricula={curricula}
     title={topic.title}
-    status={topic.status as 'in-review' | 'reviewed' | 'needs-update'}
+    status={topic.status as 'published' | 'needs-update'}
     difficulty={topic.difficulty}
     updated={topic.updated}
-    reviewer={topic.review?.reviewer}
     objectives={topic.objectives}
     prerequisites={prerequisites}
     references={references}

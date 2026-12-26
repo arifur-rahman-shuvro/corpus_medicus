@@ -10,7 +10,7 @@ export const demoStudy = {
   concepts: { 'concept.demo': 'Demo: shapes and everyday things' },
   edges: [],
   curricula: [
-    { id: 'curriculum.demo', name: 'Demo kitchen course', version: '1', status: 'in-review', targets: ['topic.demo-tea'] },
+    { id: 'curriculum.demo', name: 'Demo kitchen course', version: '1', status: 'published', targets: ['topic.demo-tea'] },
   ],
   pages: { 'topic.demo': 'demo/topic', 'topic.demo-levers': 'demo/pendulum', 'topic.demo-tea': 'demo/topic' } as Record<string, string>,
 };

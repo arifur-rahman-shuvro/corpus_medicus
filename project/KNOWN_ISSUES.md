@@ -9,8 +9,8 @@ Likelihood and impact: H, M, L.
 | R-003 | Asset licensing and scientific validation have no workflow | M | H | CM-105, CM-109 | Open | No |
 | R-004 | Browsers can evict data; behaviour untested on phones | M | H | Persistence request, export, Phase 6 tests | Open | No |
 | R-005 | Scope is very large | H | H | Phase gates, milestones, topics in parts | Open | No |
-| R-006 | Wrong medical content or AI-generated visuals | M | H | Sources, editable diagrams, human review, honest status | Open | No |
-| R-007 | No medical reviewer named | H | H | Topics stay `in-review` | Open | Yes (D-05) |
+| R-006 | Wrong medical content or AI-generated visuals | M | H | Sources, editable diagrams, owner check | Open | No |
+| R-007 | No medical reviewer; pages show no review status | H | H | Sources on each lesson, owner check, general disclaimer | Accepted | No (DEC-2026-12-26-001) |
 | R-008 | Specifications exist only outside the repository | M | M | Traceability summary | Mitigated | Yes (D-07) |
 | R-009 | Copyrighted material committed to the public repository | M | H | Sources never committed; review each diff | Open | No |
 | R-010 | 3D and imaging exceed phone or hosting limits | M | M | Budgets, on-demand loading, fallbacks | Open | No |
@@ -49,7 +49,6 @@ Likelihood and impact: H, M, L.
 
 ## Limits after Phase 7b (2026-12-24)
 
-- Experiments cannot be marked `reviewed` yet: they have no review record.
 - No animation, saved runs or curve comparison.
 - Each experiment download includes the small code files of all experiments.
 - Slider and button use checked in desktop Chrome at phone size, not on a physical phone.

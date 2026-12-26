@@ -138,3 +138,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** CM-805 is deferred. Owner's words, in chat, after being asked for a medical reviewer: "Eta skip kor" (skip this), then "Start exactly from where you stopped".
 - **Scope:** CM-805 moves to before the first topic is reviewed (Phase 10). Work continues with Phase 9 preparation.
 - **Constraints:** Nothing is marked medically reviewed (D-05 stays open). This is not read as a decision to release.
+
+### DEC-2026-12-26-001 — Review feature removed
+
+- **Date:** 2026-12-26
+- **Decision:** No review status and no reviewer. Owner's words, in chat: "Lesson \"not reviewed\" etao likhbi nah,, ei feature ta i full badde" (don't even write "not reviewed"; drop this whole feature). Earlier: the owner will check lessons and report.
+- **Scope:** Status labels, the "reviewed" state, review records and the reviewer requirement are removed. CM-805 cancelled; D-05 closed. The "Needs update" warning stays, as it is for known errors.
+- **Constraints:** The site never claims medical review. The general disclaimer on the About page stays. Claude advised that learners will not be able to tell that lessons are not medically reviewed.

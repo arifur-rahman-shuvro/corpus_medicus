@@ -17,5 +17,5 @@ Each block shows place, organisation and date. With no region chosen, blocks are
 ## Rules
 
 - No unlabelled regional recommendation.
-- Drug doses appear only with source, population and date, in reviewed content.
+- Drug doses appear only with source, population and date, in published content.
 - Default review date is 12 months after checking; sooner if the publisher announces an update.

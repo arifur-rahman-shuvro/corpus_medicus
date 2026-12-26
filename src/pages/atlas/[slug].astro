@@ -30,7 +30,6 @@ const { title, description, width, height, layers, status } = plate;
 ---
 <Base title={title} current="atlas">
   <PlatePage id={plate.id} subjects={subjects} credits={credits} model={model} plate={{ title, description, width, height, layers, image: picture }}>
-    {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
     {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
   </PlatePage>
   <h2>References</h2>

@@ -37,7 +37,7 @@ Each mapping should be versioned and include:
 - Expected depth or level, when supported by source evidence.
 - Assessment relevance, only when supported.
 - Mapping rationale.
-- Verification status and reviewer.
+- Verification status.
 - Superseded-by or review-due metadata.
 
 ## Learner experience

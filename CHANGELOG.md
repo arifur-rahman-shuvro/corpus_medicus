@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0 — 2026-12-26
+
+- Removed the review-status feature: no "In review" or "Reviewed" labels, no reviewer records. Content status is now draft, published, needs-update or retired.
+
 ## 0.18.0 — 2026-12-25
 
 - Release preparation: manual Release workflow with rollback, live-site smoke test after each deployment, release notes, and current limits on the About page.

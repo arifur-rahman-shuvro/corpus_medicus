@@ -70,18 +70,12 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
     for (const value of values) if (!known.has(value)) fail(who, `${field}: unknown ID "${value}"`);
   };
 
-  // Status, review and retirement rules for every record that carries them.
+  // Retirement rules for every record that carries them.
   for (const record of [...r.subjects, ...r.concepts, ...r.topics, ...r.plates, ...r.studies, ...r.relationships, ...r.assessments, ...r.cases]) {
-    if (record.status === 'reviewed') {
-      if (!record.review) fail(record.id, 'status "reviewed" needs a review with reviewer and date');
-      else if (record.review.version !== record.version) fail(record.id, 'the review is for another version; set status to "in-review"');
-      else if (record.review.date > options.today) fail(record.id, 'review date is in the future');
-    }
     if (record.status === 'retired' && !record.replacedBy) fail(record.id, 'a retired record needs replacedBy');
     if (record.replacedBy) need(record.id, 'replacedBy', [record.replacedBy], ids);
   }
   for (const g of r.guidelines) {
-    if (g.status === 'reviewed' && !g.review) fail(g.id, 'status "reviewed" needs a review with reviewer and date');
     need(g.id, 'targetIds', g.targetIds, targets);
     if (g.reviewDue < options.today) warnings.push(`${g.id}: guideline review is overdue (${g.reviewDue})`);
   }
@@ -227,8 +221,8 @@ export function validate({ records: r, prose, errors: loadErrors }: Loaded, opti
     const outcome = outcomes.get(m.outcomeId);
     if (outcome && outcome.curriculumId !== m.curriculumId) fail(m.id, 'outcome belongs to another curriculum');
     if (curriculum?.type === 'accreditation-standard') fail(m.id, 'accreditation standards are never mapped to topics');
-    if (m.status === 'verified' && !(m.reviewer && m.verifiedOn && m.reviewDue)) {
-      fail(m.id, 'status "verified" needs reviewer, verifiedOn and reviewDue');
+    if (m.status === 'verified' && !(m.verifiedOn && m.reviewDue)) {
+      fail(m.id, 'status "verified" needs verifiedOn and reviewDue');
     }
     if (m.reviewDue && m.reviewDue < options.today) warnings.push(`${m.id}: mapping review is overdue (${m.reviewDue})`);
   }

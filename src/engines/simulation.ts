@@ -27,7 +27,7 @@ export interface Simulation {
   id: string;
   title: string;
   version: number;
-  status: 'draft' | 'in-review' | 'reviewed' | 'needs-update';
+  status: 'draft' | 'published' | 'needs-update';
   inputs: Input[];
   outputs: Output[];
   objectiveIds: string[];

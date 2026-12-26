@@ -24,7 +24,7 @@ id, curriculumId, sourceCode?, paraphrase, parentId?, level or year?.
 | evidence | source and locator |
 | rationale | one or two sentences |
 | status | draft, in-review, verified, needs-update, superseded |
-| reviewer, verifiedOn, reviewDue | required when verified |
+| verifiedOn, reviewDue | required when verified |
 
 `depth` and `priority` stay `unknown` unless the official source states them. `verified` needs an official source and a named person.
 

@@ -25,10 +25,10 @@ describe('experiments', () => {
   it('needs real objectives and references before publishing', () => {
     const name = 'demo-pendulum';
     expect(publishProblems(pendulum, name, records)).toEqual(['a published experiment needs an objective', 'a published experiment needs a reference']);
-    const good: Simulation = { ...pendulum, status: 'in-review', objectiveIds: [records.topics[0]!.objectives[0]!.id], referenceIds: [records.references[0]!.id] };
+    const good: Simulation = { ...pendulum, status: 'published', objectiveIds: [records.topics[0]!.objectives[0]!.id], referenceIds: [records.references[0]!.id] };
     expect(publishProblems(good, name, records)).toEqual([]);
-    const bad: Simulation = { ...good, status: 'reviewed', objectiveIds: ['objective.none'], referenceIds: ['ref.none'] };
-    expect(publishProblems(bad, 'other', records)).toHaveLength(4);
+    const bad: Simulation = { ...good, status: 'published', objectiveIds: ['objective.none'], referenceIds: ['ref.none'] };
+    expect(publishProblems(bad, 'other', records)).toHaveLength(3);
   });
 
   it('steps without rounding noise and stays in range', () => {

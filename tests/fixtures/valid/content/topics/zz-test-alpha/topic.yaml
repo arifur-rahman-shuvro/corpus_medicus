@@ -10,5 +10,5 @@ referenceIds: [ref.zz-test-source]
 assetIds: [asset.zz-test-square]
 schemaVersion: 1
 version: 1
-status: in-review
+status: published
 updated: 2026-12-23

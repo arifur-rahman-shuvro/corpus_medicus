@@ -24,7 +24,7 @@
 - Phase 8b: every built page is within the size, speed and layout-shift budgets in a lab measurement (docs/testing/BASELINES.md). Real-phone speed and memory are not measured.
 - Phase 8c: security, privacy, dependency and licence audit done (docs/testing/SECURITY_AUDIT.md); no critical or high issue known to be open.
 - Phase 9 preparation: manual release workflow, live smoke test and release notes (docs/release/RELEASE.md). Not released.
-- CM-805 (review rehearsal) is deferred to Phase 10; nothing is medically reviewed.
+- The review-status feature and CM-805 are removed (DEC-2026-12-26-001). Content has not been medically reviewed.
 - A non-medical tool demo at `/demo/` (not indexed, not listed as a subject).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 
@@ -37,7 +37,7 @@ The preview deploys from `main`: https://arifur-rahman-shuvro.github.io/corpus_m
 - The other learning environments, the radiology viewer and tiled deep zoom.
 - 3D speed and memory on a real phone.
 - Safari and iPhone, Firefox, TalkBack and screen readers.
-- Curriculum mappings and medical content. No medical reviewer is named (D-05).
+- Curriculum mappings and medical content.
 
 ## Gates
 

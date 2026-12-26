@@ -86,4 +86,4 @@ Do not publish real medical topic content during the initial platform foundation
 
 ## Expansion model
 
-The platform foundation is built first. Thereafter, the owner requests one topic at a time. Each topic follows a repeatable workflow: resource collection, research, architecture proposal, curriculum mapping, asset audit, content production, scientific review, integration, and validation.
+The platform foundation is built first. Thereafter, the owner requests one topic at a time. Each topic follows a repeatable workflow: resource collection, research, architecture proposal, curriculum mapping, asset audit, content production, owner check, integration, and validation.

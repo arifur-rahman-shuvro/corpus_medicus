@@ -68,8 +68,8 @@ Do not mark a task complete merely because code was written.
 - Record source edition/version, URL or identifier, publication date, access date, and applicability where relevant.
 - Distinguish established facts, accepted models, hypotheses, uncertainty, and educational simplifications.
 - Keep clinical recommendations jurisdiction-specific and date-aware.
-- AI-generated medical diagrams and models require scientific review.
-- Never label content "Reviewed" without the project's required verification and human-review evidence.
+- The owner checks AI-generated lessons, diagrams and models before they are published.
+- Pages carry no review status; never claim on the site that content has been medically reviewed (DEC-2026-12-26-001).
 - Do not reproduce copyrighted textbook chapters or proprietary exam questions.
 
 ## 6. International curriculum integrity
