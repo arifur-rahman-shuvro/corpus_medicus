@@ -16,7 +16,7 @@ const subjects = library(records);
   <h1>{section.title}</h1>
   <p class="lead">{section.summary}</p>
   {subjects.length === 0 ? (
-    <p class="notice"><strong>No subjects yet.</strong> The library is built. Medical topics are added one at a time, after review.</p>
+    <p class="notice"><strong>No subjects yet.</strong> The library is built. Medical topics are added one at a time.</p>
   ) : (
     <Library subjects={subjects} curricula={studyCatalogue(records).curricula} revision={withBase('revision')} client:load />
   )}

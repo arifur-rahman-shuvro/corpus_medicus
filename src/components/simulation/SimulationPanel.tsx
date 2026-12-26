@@ -26,7 +26,7 @@ export default function SimulationPanel({ sim }: { sim: Simulation }) {
   return (
     <section className="simulation" aria-label={sim.title}>
       <h2>Experiment</h2>
-      <p className="muted">Simplified educational model. Not for clinical calculation. Status: {sim.status}.</p>
+      <p className="muted">Simplified educational model. Not for clinical calculation.{sim.status === 'needs-update' && ' Needs update.'}</p>
 
       {sim.outputs.length > 1 && (
         <label className="stack">

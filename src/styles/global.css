@@ -75,7 +75,8 @@ fieldset input { width: 1.25rem; height: 1.25rem; accent-color: var(--primary); 
 
 /* Learning tools */
 .muted { color: var(--text-muted); }
-.download { min-height: 6rem; }
+.download { min-height: 3.5rem; margin-bottom: var(--s3); }
+.download > [role="status"]:empty { margin: 0; }
 :root:not(.js) #theme-choice { display: none; }
 .row { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s3); }
 button:not(.bar button, .drawer button) { font: inherit; min-height: 2.75rem; min-width: 2.75rem; padding: 0 var(--s4); border: 1px solid var(--border-strong); border-radius: .5rem; background: var(--surface); color: var(--text); cursor: pointer; }

@@ -13,7 +13,7 @@ const scenes = loadContent(join(process.cwd(), 'src/content')).records.plates.fi
   <h1>{section.title}</h1>
   <p class="lead">{section.summary}</p>
   {scenes.length === 0 ? (
-    <p class="notice"><strong>No lessons in the studio yet.</strong> The studio is built. Medical pictures are added only after review.</p>
+    <p class="notice"><strong>No lessons in the studio yet.</strong> The studio is built. Medical pictures will appear here as they are added.</p>
   ) : (
     <ul class="cards">
       {scenes.map((p) => <li><a href={withBase(`studio/${p.id.slice('plate.'.length)}`)}><h2>{p.title}</h2><p>{p.description}</p></a></li>)}

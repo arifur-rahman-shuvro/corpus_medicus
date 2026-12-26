@@ -85,28 +85,6 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
   return (
     <figure className="diagram">
       <figcaption>{model.title}</figcaption>
-      <div className="row" role="group" aria-label="Layers">
-        {model.layers.map((l) => (
-          <label key={l.id} className="check">
-            <input
-              type="checkbox"
-              checked={!hidden.includes(l.id)}
-              onChange={() => setHidden((v) => (v.includes(l.id) ? v.filter((x) => x !== l.id) : [...v, l.id]))}
-            />
-            {l.name}
-          </label>
-        ))}
-      </div>
-      <div className="row">
-        {!alternate && (
-          <>
-            <button type="button" onClick={() => step(1.5)} disabled={view.zoom >= maxZoom}>Zoom in</button>
-            <button type="button" onClick={() => step(1 / 1.5)} disabled={view.zoom <= 1}>Zoom out</button>
-            <button type="button" onClick={() => setView(fit(model))} disabled={view.zoom <= 1}>Reset view</button>
-          </>
-        )}
-        <button type="button" aria-pressed={recall} onClick={() => setRecall((r) => !r)}>Recall mode</button>
-      </div>
       {/* The buttons below are the accessible way in; shapes add a pointer shortcut. */}
       {alternate ? (
         alternate({ shown: parts.map((p) => p.id), hidden: model.layers.filter((l) => hidden.includes(l.id)).flatMap((l) => l.parts.map((p) => p.id)), selected, select: setSelected })
@@ -137,6 +115,28 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
           <p className="muted">Pinch or use the buttons to zoom. When zoomed, drag or use the move buttons.</p>
         </>
       )}
+      <div className="row" role="group" aria-label="Layers">
+        {model.layers.map((l) => (
+          <label key={l.id} className="check">
+            <input
+              type="checkbox"
+              checked={!hidden.includes(l.id)}
+              onChange={() => setHidden((v) => (v.includes(l.id) ? v.filter((x) => x !== l.id) : [...v, l.id]))}
+            />
+            {l.name}
+          </label>
+        ))}
+      </div>
+      <div className="row">
+        {!alternate && (
+          <>
+            <button type="button" onClick={() => step(1.5)} disabled={view.zoom >= maxZoom}>Zoom in</button>
+            <button type="button" onClick={() => step(1 / 1.5)} disabled={view.zoom <= 1}>Zoom out</button>
+            <button type="button" onClick={() => setView(fit(model))} disabled={view.zoom <= 1}>Reset view</button>
+          </>
+        )}
+        <button type="button" aria-pressed={recall} onClick={() => setRecall((r) => !r)}>Recall mode</button>
+      </div>
       <ol className="chips">
         {parts.map((p, i) => (
           <li key={p.id}>

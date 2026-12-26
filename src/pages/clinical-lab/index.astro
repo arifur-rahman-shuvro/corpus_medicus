@@ -13,7 +13,7 @@ const cases = loadContent(join(process.cwd(), 'src/content')).records.cases.filt
   <h1>{section.title}</h1>
   <p class="lead">{section.summary}</p>
   {cases.length === 0 ? (
-    <p class="notice"><strong>No cases yet.</strong> The lab is built. Medical cases are added only after review.</p>
+    <p class="notice"><strong>No cases yet.</strong> The lab is built. Medical cases will appear here as they are added.</p>
   ) : (
     <ul class="cards">
       {cases.map((c) => <li><a href={withBase(`clinical-lab/${c.id.slice('case.'.length)}`)}><h2>{c.title}</h2><p>{c.summary}</p></a></li>)}
