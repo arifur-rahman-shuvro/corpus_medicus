@@ -7,4 +7,4 @@
 
 ## Also waiting on the owner
 
-The first medical topic: approve [the plan](topics/CARDIAC_CYCLE_PLAN.md) and give sources or permission to research open ones. Release decision (Phase 9, `docs/release/RELEASE.md`).
+The first medical topic is the action potential (requested 2026-12-27): approve [the plan](topics/ACTION_POTENTIAL_PLAN.md) and allow open-source research or supply material. Once approved it comes before phase 4. The cardiac cycle plan is parked. Release decision (Phase 9, `docs/release/RELEASE.md`).
