@@ -38,6 +38,7 @@ Body text uses the system font stack; headings use self-hosted Plus Jakarta Sans
 - `--secondary` marks clinical pearls, `--info` key points and notes, `--warning` common mistakes, `--danger` safety warnings. Each box also says what it is in words.
 - Each box has its own tint (`--tint-*`). Type steps: `--t-sm`, 1rem, `--t-md`, `--t-lg`, `--t-xl`. Lesson text is at most `--measure` (68 characters) wide.
 - Icons are Lucide (`src/components/ui/Icon.astro`), decorative, always beside a text label.
+- Shell: grouped menu (collapsible from 75rem), top bar with Quick find and theme switch. Shared parts are shown at `/design/`.
 - Home has a title band, then Today, then section tiles (two across on a phone). Answer choices are full-width rows.
 - Lesson page: breadcrumb, title, key points, contents, text. From 62rem, contents and connections sit in a column beside the text.
 

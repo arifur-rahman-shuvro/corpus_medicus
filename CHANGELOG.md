@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.0 — 2026-12-26
+
+- New app shell: menu grouped by Learn, Practise, Retain, Explore and My space, collapsible on wide screens; top bar with Quick find (Ctrl or Command + K), theme switch and offline mark.
+- Home greets and shows recent topics and weak concepts. The library can be searched and filtered by stage.
+- Design system page at `/design/`. Audit, roadmap and idea backlog in `project/TRANSFORMATION.md`.
+
 ## 0.22.1 — 2026-12-26
 
 - The app is now named Corpus Medicus. Saved data and old backups keep working.

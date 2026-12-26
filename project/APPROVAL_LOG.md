@@ -164,3 +164,9 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Date:** 2026-12-26
 - **Decision:** Use the name "Corpus Medicus" everywhere (owner, in chat). Earlier entries were updated to match.
 - **Kept unchanged:** the internal database name `corpus-medica.v1` and backup format id `corpus-medica-backup`, so saved data and old backups still load.
+
+### DEC-2026-12-26-005 — Full product transformation
+
+- **Date:** 2026-12-26
+- **Decision:** The owner supplied a master build directive and a "think beyond the plan" addendum: audit, then continue through phases without approval for each step, keeping static-only, offline-first architecture and existing user data.
+- **Unchanged:** A medical topic still needs its plan approved before production.

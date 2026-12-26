@@ -1,6 +1,6 @@
 ---
 import Icon from './ui/Icon.astro';
-import { sections } from '../config/sections';
+import { groups, sections } from '../config/sections';
 import { withBase } from '../core/urls';
 
 interface Props {
@@ -8,26 +8,34 @@ interface Props {
 }
 const { current } = Astro.props;
 const here = (slug: string) => (current === slug ? ('page' as const) : undefined);
-const all = [
-  { slug: '', title: 'Home', short: 'Home' },
-  ...sections,
-  { slug: 'settings', title: 'Settings', short: 'Settings' },
+const home = { slug: '', title: 'Home', short: 'Home' };
+const settings = { slug: 'settings', title: 'Settings', short: 'Settings' };
+const grouped = [
+  { name: undefined, items: [home] },
+  ...groups.map((name) => ({ name, items: sections.filter((s) => s.group === name) })),
+  { name: undefined, items: [settings] },
 ];
-const primary = [all[0]!, ...sections.filter((s) => s.primary)];
+const primary = [home, ...sections.filter((s) => s.primary)];
 ---
 <nav class="side" aria-label="Main">
   <p class="brand" aria-hidden="true"><img src={withBase('favicon.svg')} alt="" width="32" height="32" /><span class="long">Corpus Medicus</span></p>
-  <ul>
-    {all.map((s) => (
-      <li>
-        <a href={withBase(s.slug)} aria-current={here(s.slug)}>
-          <Icon name={s.slug} />
-          <span class="long">{s.title}</span>
-          <span class="short">{s.short}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+  {grouped.map((g) => (
+    <div class="nav-group">
+      {g.name && <p class="nav-label">{g.name}</p>}
+      <ul>
+        {g.items.map((s) => (
+          <li>
+            <a href={withBase(s.slug)} aria-current={here(s.slug)} title={s.title}>
+              <Icon name={s.slug} />
+              <span class="long">{s.title}</span>
+              <span class="short">{s.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <button type="button" id="collapse" aria-pressed="false" aria-label="Collapse menu"><Icon name="collapse" /><span class="long">Collapse menu</span></button>
 </nav>
 
 <nav class="bar" aria-label="Quick">
@@ -37,11 +45,16 @@ const primary = [all[0]!, ...sections.filter((s) => s.primary)];
 
 <div id="drawer" class="drawer" popover>
   <nav aria-label="All sections">
-    <ul>
-      {all.map((s) => (
-        <li><a href={withBase(s.slug)} aria-current={here(s.slug)}><Icon name={s.slug} />{s.title}</a></li>
-      ))}
-    </ul>
+    {grouped.map((g) => (
+      <div>
+        {g.name && <p class="nav-label">{g.name}</p>}
+        <ul>
+          {g.items.map((s) => (
+            <li><a href={withBase(s.slug)} aria-current={here(s.slug)}><Icon name={s.slug} />{s.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
   </nav>
   <button type="button" popovertarget="drawer" popovertargetaction="hide">Close</button>
 </div>
