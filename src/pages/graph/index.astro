@@ -15,7 +15,7 @@ const nodes = data.nodes.map((n) => ({ id: n.id, name: n.name, kind: n.kind, hre
   <h1>{section.title}</h1>
   <p class="lead">{section.summary}</p>
   {data.edges.length === 0 ? (
-    <p class="notice"><strong>No connections yet.</strong> The map is built. Medical connections are added only after review.</p>
+    <p class="notice"><strong>No connections yet.</strong> The map is built. Medical connections will appear here as topics are added.</p>
   ) : (
     <Explorer nodes={nodes} edges={data.edges} client:load />
   )}

@@ -11,7 +11,7 @@ const experiments = await published();
   <h1>{section.title}</h1>
   <p class="lead">{section.summary}</p>
   {experiments.length === 0 ? (
-    <p class="notice"><strong>No experiments yet.</strong> The lab is built. Medical experiments are added only after review.</p>
+    <p class="notice"><strong>No experiments yet.</strong> The lab is built. Medical experiments will appear here as they are added.</p>
   ) : (
     <ul class="cards">
       {experiments.map((e) => <li><a href={withBase(`science-lab/${e.name}`)}><h2>{e.sim.title}</h2></a></li>)}

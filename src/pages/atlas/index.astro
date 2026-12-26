@@ -15,7 +15,7 @@ const studies = records.studies.filter((s) => isVisible(s.status));
   <h1>{section.title}</h1>
   <p class="lead">{section.summary}</p>
   {plates.length === 0 ? (
-    <p class="notice"><strong>No plates yet.</strong> The viewer is built. Medical plates are added only after review.</p>
+    <p class="notice"><strong>No plates yet.</strong> The viewer is built. Medical plates will appear here as they are added.</p>
   ) : (
     <ul class="cards">
       {plates.map((p) => <li><a href={withBase(`atlas/${p.id.slice('plate.'.length)}`)}><h2>{p.title}</h2><p>{p.description}</p></a></li>)}
@@ -23,7 +23,7 @@ const studies = records.studies.filter((s) => isVisible(s.status));
   )}
   <h2>Imaging</h2>
   {studies.length === 0 ? (
-    <p class="notice"><strong>No imaging yet.</strong> The radiology viewer is built. Pictures are added only with reuse rights and review.</p>
+    <p class="notice"><strong>No imaging yet.</strong> The radiology viewer is built. Pictures are added only with reuse rights.</p>
   ) : (
     <ul class="cards">
       {studies.map((s) => <li><a href={withBase(`atlas/imaging/${s.id.slice('study.'.length)}`)}><h3>{s.title}</h3><p>{s.description}</p></a></li>)}

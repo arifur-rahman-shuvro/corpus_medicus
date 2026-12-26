@@ -23,7 +23,7 @@ const images = Object.fromEntries(
   <h1>{section.title}</h1>
   <p class="lead">{section.summary}</p>
   {pool.length === 0 ? (
-    <p class="notice"><strong>No questions yet.</strong> The arena is built. Medical questions are added only after review.</p>
+    <p class="notice"><strong>No questions yet.</strong> The arena is built. Medical questions will appear here as they are added.</p>
   ) : (
     <Arena pool={pool} images={images} name="main" client:load />
   )}
