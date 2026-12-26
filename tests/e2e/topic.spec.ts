@@ -24,12 +24,19 @@ test('a check inside the lesson explains the answer', async ({ page }) => {
 
 test('home offers to continue the last lesson', async ({ page }) => {
   await page.goto('./demo/topic/');
+  // The private-note tools record the visit once they are on the page.
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
-  // The visit is written just after the page is ready, so look again until it is there.
-  await expect(async () => {
-    await page.goto('./');
-    await expect(page.getByRole('link', { name: /^Continue: Demo topic/ })).toBeVisible({ timeout: 1000 });
-  }).toPass();
+  await expect
+    .poll(() => page.evaluate(() => new Promise<number>((done) => {
+      const open = indexedDB.open('corpus-medica.v1');
+      open.onsuccess = () => {
+        const count = open.result.transaction('history').objectStore('history').count();
+        count.onsuccess = () => done(count.result);
+      };
+    })))
+    .toBeGreaterThan(0);
+  await page.goto('./');
+  await expect(page.getByRole('link', { name: /^Continue: Demo topic/ })).toBeVisible();
 });
 
 test('a case comes back where it was left', async ({ page }) => {
