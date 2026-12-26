@@ -29,6 +29,9 @@ test('home offers to continue the last lesson', async ({ page }) => {
   await expect
     .poll(() => page.evaluate(() => new Promise<number>((done) => {
       const open = indexedDB.open('corpus-medica.v1');
+      // Never create the database here: an empty one would stop the app making its tables.
+      open.onupgradeneeded = () => open.transaction!.abort();
+      open.onerror = () => done(0);
       open.onsuccess = () => {
         const count = open.result.transaction('history').objectStore('history').count();
         count.onsuccess = () => done(count.result);
