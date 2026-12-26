@@ -264,7 +264,10 @@ select, input[type="text"], textarea { border-radius: var(--radius-sm); backgrou
 .hero p { margin-bottom: var(--s4); font-size: var(--t-md); }
 .hero .row { margin: 0; }
 .hero :focus-visible { outline-color: var(--on-hero); }
+.today { min-height: 12rem; }
 .today h2 { margin-top: var(--s5); }
+:root:not(.js) .today { display: none; }
+@media (min-width: 48rem) { .today { min-height: 10rem; } }
 .continue { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s4); border: 1px solid var(--primary); border-radius: var(--radius); background: var(--soft); margin-bottom: var(--s3); }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); gap: var(--s3); margin: 0 0 var(--s4); }
 .stat { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: var(--s3) var(--s4); }

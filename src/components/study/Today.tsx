@@ -27,7 +27,9 @@ export default function Today({ catalogue, practise, revision, pages }: Props) {
   const weak = (all: Awaited<ReturnType<typeof loadStudy>>['mastery']) =>
     Object.entries(all).filter(([id, m]) => Object.hasOwn(catalogue.concepts, id) && (m.state === 'weak' || m.state === 'needs revision')).slice(0, 3);
   // If storage is blocked, Home still works; the Revision Center says why.
-  if (error || !data) return null;
+  if (error) return null;
+  // The frame is in the page from the start, so what follows does not jump when records arrive.
+  if (!data) return <section className="today" aria-label="Today"><h2>Today</h2></section>;
   return (
     <section className="today" aria-label="Today">
       <h2>Today</h2>
