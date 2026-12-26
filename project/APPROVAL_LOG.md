@@ -145,3 +145,10 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** No review status and no reviewer. Owner's words, in chat: "Lesson \"not reviewed\" etao likhbi nah,, ei feature ta i full badde" (don't even write "not reviewed"; drop this whole feature). Earlier: the owner will check lessons and report.
 - **Scope:** Status labels, the "reviewed" state, review records and the reviewer requirement are removed. CM-805 cancelled; D-05 closed. The "Needs update" warning stays, as it is for known errors.
 - **Constraints:** The site never claims medical review. The general disclaimer on the About page stays. Claude advised that learners will not be able to tell that lessons are not medically reviewed.
+
+### DEC-2026-12-26-002 — Audit improvement roadmap approved
+
+- **Date:** 2026-12-26
+- **Decision:** Build the improvement roadmap from the competitive and visual experience audit. Owner's words, in chat: "Now build it".
+- **Scope:** Steps R1 to R6 (clean-up, design foundations, lesson page, first topic, daily study loop, visual learning). R7 and R8 wait for content that needs them.
+- **Constraints:** The first topic still needs its own plan approved before production. No release decision. Static-only architecture unchanged.

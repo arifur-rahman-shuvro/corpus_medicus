@@ -3,6 +3,9 @@
   --bg: #FFFFFF; --surface: #F4F6F7; --text: #172026; --text-muted: #51606A;
   --primary: #0B6170; --on-primary: #FFFFFF; --border-strong: #6E7D86;
   --success: #1E6B3A; --warning: #7A4E00; --danger: #A12622;
+  --secondary: #5B3F99; --info: #1D4F91;
+  --tint-note: #E6F2F4; --tint-pearl: #F0EBFA; --tint-caution: #FBF1DC; --tint-danger: #FBE9E8;
+  --t-sm: .875rem; --t-md: 1.125rem; --t-lg: 1.375rem; --t-xl: 1.75rem; --measure: 68ch;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem;
   --radius: .75rem; --bar: 4rem;
@@ -12,6 +15,8 @@
   --bg: #0F1417; --surface: #192126; --text: #E8EEF1; --text-muted: #A9B7BF;
   --primary: #6CC9D8; --on-primary: #08272D; --border-strong: #74858F;
   --success: #7FD19B; --warning: #E8BD66; --danger: #FF9C97;
+  --secondary: #C3AEF5; --info: #9DC3F5;
+  --tint-note: #10282D; --tint-pearl: #231D36; --tint-caution: #2E2410; --tint-danger: #351A19;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -19,5 +24,7 @@
     --bg: #0F1417; --surface: #192126; --text: #E8EEF1; --text-muted: #A9B7BF;
     --primary: #6CC9D8; --on-primary: #08272D; --border-strong: #74858F;
     --success: #7FD19B; --warning: #E8BD66; --danger: #FF9C97;
+  --secondary: #C3AEF5; --info: #9DC3F5;
+  --tint-note: #10282D; --tint-pearl: #231D36; --tint-caution: #2E2410; --tint-danger: #351A19;
   }
 }

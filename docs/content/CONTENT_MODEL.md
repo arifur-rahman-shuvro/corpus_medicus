@@ -1,6 +1,6 @@
 # Content Model
 
-**Task:** CM-103 · **Status:** Approved. Implemented in `src/core/content/` and checked by `scripts/check-content.ts`, which runs before every build. Questions (`src/core/content/questions.ts`) were added in Phase 4; simulation definitions are TypeScript modules following `src/engines/simulation.ts`, stored as `src/simulations/<name>.sim.ts`; clinical cases (`src/core/content/cases.ts`) are YAML records in `cases/`. Prose folders are named after their topic ID. MDX pages cite with `<Cite ref="ref.id" />`.
+**Task:** CM-103 · **Status:** Approved. Implemented in `src/core/content/` and checked by `scripts/check-content.ts`, which runs before every build. Questions (`src/core/content/questions.ts`) were added in Phase 4; simulation definitions are TypeScript modules following `src/engines/simulation.ts`, stored as `src/simulations/<name>.sim.ts`; clinical cases (`src/core/content/cases.ts`) are YAML records in `cases/`. Prose folders are named after their topic ID. MDX pages cite with `<Cite ref="ref.id" />`, mark boxes with `<Callout kind="note|pearl|mistake|warning">` and may place published questions in the text with `<Check ids={['q.id']} />` (questions that need a picture are refused).
 
 ## 1. Files
 
@@ -42,7 +42,7 @@ Subjects, concepts, topics and relationships carry all of these. References, ass
 |---|---|
 | Subject | name, category (`preclinical`, `paraclinical`, `clinical`), description, relatedSubjectIds? |
 | Study | title, description, subjectIds, modality, width, height, sliceAssetIds (1+), presets?, findings? (id, label, description, slice, cx, cy, r), referenceIds (1+ unless draft) |
-| Topic | title, subjectIds (1+), difficulty (`beginner`, `intermediate`, `advanced`), prerequisiteIds?, conceptIds (1+), objectives (1+: id, text), sections (1+), referenceIds (1+ unless draft), assetIds?, review? |
+| Topic | title, subjectIds (1+), difficulty (`beginner`, `intermediate`, `advanced`), prerequisiteIds?, conceptIds (1+), objectives (1+: id, text), sections (1+), referenceIds (1+ unless draft), assetIds?, keyPoints? (three to five lines shown under the title) |
 | Concept | name, aliases?, definition, difficulty |
 | Reference | type (`textbook`, `article`, `guideline`, `curriculum`, `website`, `dataset`), title, authors or organisation, year, edition?, url or doi or isbn, accessDate (required for online sources), locator? |
 | Asset | path, format, kind, objectiveIds, priority (`essential`, `recommended`, `optional`), source, licence, attribution, alt, bytes, dimensions?, transparent?, variants?, usedBy, tool?, prompt?, lifecycle, validation? |

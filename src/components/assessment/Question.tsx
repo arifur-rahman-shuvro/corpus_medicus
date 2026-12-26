@@ -78,7 +78,7 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
                   {v ? 'True' : 'False'}
                 </label>
               ))}
-              {marks && s.explanation && <p className="muted">{s.explanation}</p>}
+              {marks && s.explanation && <p className="why">{s.explanation}</p>}
             </fieldset>
           ))}
           {check({ kind: 'truth', values: truth }, Object.keys(truth).length === q.statements.length)}
@@ -109,7 +109,7 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
                   />
                   <span>{o.text}{marks && (right(o.id) ? ' ✓ correct answer' : picks.includes(o.id) ? ' ✗ wrong' : '')}</span>
                 </label>
-                {marks && o.explanation && <p className="muted">{o.explanation}</p>}
+                {marks && o.explanation && <p className="why">{o.explanation}</p>}
               </div>
             ))}
           </fieldset>
@@ -227,8 +227,10 @@ export default function Question({ question: q, image, seed = 1, mode = 'practic
       <div aria-live="polite">
         {done && hideMarks && <p className="notice">Answer recorded. Marks come at the end.</p>}
         {marks && (
-          <div className="notice">
+          <div className={`notice explain ${result.score === 1 ? 'right' : result.score === 0 ? 'wrong' : 'partly'}`}>
+            <p className="verdict">{result.score === 1 ? '✓ Correct' : result.score === 0 ? '✗ Not correct' : '◐ Partly correct'}</p>
             <p><strong>{result.selfRated ? 'Your own rating' : 'Score'}: {Math.round(result.score * 100)}%</strong></p>
+            <p className="kicker">Key point</p>
             <p>{q.explanation}</p>
             <p className="muted">{saved}</p>
             <div className="row">

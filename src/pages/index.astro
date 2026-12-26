@@ -1,5 +1,6 @@
 ---
 import { join } from 'node:path';
+import Icon from '../components/ui/Icon.astro';
 import Today from '../components/study/Today';
 import { loadContent } from '../core/content/load';
 import { studyCatalogue } from '../core/study-catalogue';
@@ -21,6 +22,7 @@ const catalogue = studyCatalogue(loadContent(join(process.cwd(), 'src/content'))
     {sections.map((s) => (
       <li>
         <a href={withBase(s.slug)}>
+          <Icon name={s.slug} />
           <h3>{s.title}</h3>
           <p>{s.summary}</p>
         </a>

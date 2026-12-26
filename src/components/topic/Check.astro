@@ -1,0 +1,18 @@
+---
+/** A few questions at the point of reading, so recall happens while the section is fresh. */
+import Question from '../assessment/Question';
+const { ids } = Astro.props as { ids: string[] };
+const bank = Astro.locals.questions ?? [];
+const questions = ids.map((id) => {
+  const found = bank.find((q) => q.id === id);
+  if (!found) throw new Error(`Check: "${id}" is not a published question`);
+  if (found.format === 'image-identification' || found.format === 'anatomy-labelling') {
+    throw new Error(`Check: "${id}" needs a picture, which a check box cannot show`);
+  }
+  return found;
+});
+---
+<div class="check-yourself" data-pagefind-ignore>
+  <h2 class="kicker">Check yourself</h2>
+  {questions.map((question, i) => <Question question={question} seed={i + 2} client:idle />)}
+</div>

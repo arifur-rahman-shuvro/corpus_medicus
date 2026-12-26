@@ -31,10 +31,10 @@ export default function Library({ subjects, curricula, revision, scope }: Props)
       {categories.map((category) => {
         const group = subjects.filter((s) => s.category === category);
         return group.length === 0 ? null : (
-          <section key={category} aria-label={titles[category]}>
+          <section key={category} aria-label={titles[category]} className={`cat cat-${category}`}>
             <h2>{titles[category]}</h2>
             {group.map((s) => (
-              <section key={s.id}>
+              <section key={s.id} className="subject">
                 <h3>{s.name}</h3>
                 <p>{s.description}</p>
                 {s.related.length > 0 && <p className="muted">Related: {s.related.join(', ')}</p>}

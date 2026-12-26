@@ -1,6 +1,6 @@
 # Project Status
 
-**Last updated:** 2026-12-24
+**Last updated:** 2026-12-26
 
 ## Implemented and tested
 
@@ -25,6 +25,7 @@
 - Phase 8c: security, privacy, dependency and licence audit done (docs/testing/SECURITY_AUDIT.md); no critical or high issue known to be open.
 - Phase 9 preparation: manual release workflow, live smoke test and release notes (docs/release/RELEASE.md). Not released.
 - The review-status feature and CM-805 are removed (DEC-2026-12-26-001). Content has not been medically reviewed.
+- Audit steps R1 to R3 (DEC-2026-12-26-002): clean-up, meaning colours, icons, lesson page with key points, contents, callouts, in-text questions and side column; clearer answer panel. 149 unit and integration tests; 474 browser tests passed, 90 skipped.
 - A non-medical tool demo at `/demo/` (not indexed, not listed as a subject).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 

@@ -33,6 +33,13 @@ System font stack (no font download). Body 16 px minimum, line height 1.6, readi
 | 768–1199 px | rail |
 | 1200 px and up | sidebar, optional context panel |
 
+## Meaning colours, icons and lesson layout
+
+- `--secondary` marks clinical pearls, `--info` key points and notes, `--warning` common mistakes, `--danger` safety warnings. Each box also says what it is in words.
+- Each box has its own tint (`--tint-*`). Type steps: `--t-sm`, 1rem, `--t-md`, `--t-lg`, `--t-xl`. Lesson text is at most `--measure` (68 characters) wide.
+- Icons are small line drawings made for this project (`src/components/ui/Icon.astro`), decorative, always beside a text label.
+- Lesson page: breadcrumb, title, key points, contents, text. From 62rem, contents and connections sit in a column beside the text.
+
 ## Components and states
 
 Every component defines default, hover, focus, active, disabled, loading, empty and error. Errors say what happened and what to do.

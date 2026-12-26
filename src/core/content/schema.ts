@@ -47,6 +47,8 @@ export const schemas = {
     prerequisiteIds: list(id('topic')),
     objectives: z.array(z.strictObject({ id: id('objective'), text })).min(1),
     sections: z.array(z.enum(sectionNames)).min(1),
+    /** Three to five lines shown under the title. */
+    keyPoints: list(text),
     referenceIds: list(id('ref')),
     assetIds: list(id('asset')),
   }),

@@ -1,0 +1,13 @@
+---
+/** A marked box inside a lesson. The word carries the meaning; colour only helps. */
+const titles = { key: 'Key points', note: 'Note', pearl: 'Clinical pearl', mistake: 'Common mistake', warning: 'Warning' };
+interface Props {
+  kind: keyof typeof titles;
+}
+const { kind } = Astro.props;
+if (!(kind in titles)) throw new Error(`Callout: unknown kind "${kind}"`);
+---
+<div class={`callout callout-${kind}`}>
+  <p class="callout-title">{titles[kind]}</p>
+  <slot />
+</div>
