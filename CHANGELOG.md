@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.0 — 2026-12-26
+
+- Home offers to continue the last page you studied.
+- Clinical cases are kept on the device and resume where you left them; the summary shows the best choice for each decision.
+- Diagrams and atlas pictures have "Find the part".
+- Short transitions, off when reduced motion is set.
+
 ## 0.20.0 — 2026-12-26
 
 - Lesson pages: breadcrumb, key points, "On this page" contents, clinical pearl, mistake and warning boxes, "Check yourself" questions inside the text, and a side column on wide screens.

@@ -26,6 +26,7 @@
 - Phase 9 preparation: manual release workflow, live smoke test and release notes (docs/release/RELEASE.md). Not released.
 - The review-status feature and CM-805 are removed (DEC-2026-12-26-001). Content has not been medically reviewed.
 - Audit steps R1 to R3 (DEC-2026-12-26-002): clean-up, meaning colours, icons, lesson page with key points, contents, callouts, in-text questions and side column; clearer answer panel. 149 unit and integration tests; 474 browser tests passed, 90 skipped.
+- Audit steps R5 and R6: "Continue" on Home, cases resume, best choice in the case summary, "Find the part", short transitions. A header search box was not added (Search is already in both navigations and keeps recent searches); hiding radiology findings until asked already existed. Page view transitions were tried and dropped because they raised browser errors. 149 unit and integration tests; 483 browser tests passed, 90 skipped.
 - A non-medical tool demo at `/demo/` (not indexed, not listed as a subject).
 - [Baselines](../docs/testing/BASELINES.md) measured locally.
 

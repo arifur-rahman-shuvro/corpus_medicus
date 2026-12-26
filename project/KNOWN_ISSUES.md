@@ -55,7 +55,7 @@ Likelihood and impact: H, M, L.
 
 ## Limits after Phase 7c (2026-12-24)
 
-- A case restarts after a reload; scores are not saved and do not feed mastery or revision.
+- A case resumes on the same device; its scores do not feed mastery or revision.
 - No bookmarks, notes or images inside cases.
 - Case data is in the page, so a learner who reads the page source can see the answers.
 
