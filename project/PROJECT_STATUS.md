@@ -48,3 +48,5 @@ G0 and G1 passed. G2 passed (DEC-2026-12-24-001). Standing approval for G2 to G4
 ## Rules for updating this file
 
 Update only from verified repository state; separate implemented, tested, deployed and planned; include the date.
+
+- Visual redesign (0.22.0, DEC-2026-12-26-003). Not tested on a real phone. The first lesson plan still awaits approval.

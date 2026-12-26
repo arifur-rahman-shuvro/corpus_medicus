@@ -13,3 +13,7 @@ Ship only MIT, ISC, BSD, Apache-2.0, CC0 and CC BY material. MPL-2.0 and LGPL to
 ## Consequences
 
 Some good 3D sources are excluded. CI checks dependency licences.
+
+## Amendment 2026-12-26
+
+Self-hosted `@fontsource` font files may use the SIL Open Font License 1.1, so that a free heading font can ship (DEC-2026-12-26-003). The licence text is published in the third-party notices.

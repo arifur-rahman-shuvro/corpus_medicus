@@ -1,20 +1,36 @@
 ---
-/** Small line icons drawn for this project. Decorative: the label beside each one carries the meaning. */
-const paths: Record<string, string> = {
-  '': 'M4 11 12 4l8 7M6 10v10h12V10',
-  subjects: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11',
-  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4 4',
-  revision: 'M19 12a7 7 0 1 1-2-5M19 4v4h-4',
-  atlas: 'm12 4 9 5-9 5-9-5zM4 14l8 5 8-5',
-  'science-lab': 'M9 4h6M10 4v5l-5 9a1.5 1.5 0 0 0 1.5 2h11a1.5 1.5 0 0 0 1.500-2l-5-9V4M7.500 15h9',
-  'clinical-lab': 'M3 12h4l2-6 5 12 2-6h5',
-  arena: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6',
-  graph: 'M6 7a2 2 0 1 0 0-.1M18 8a2 2 0 1 0 0-.1M11 18a2 2 0 1 0 0-.1M8 7h8M7 9l3 7M17 10l-5 6',
-  studio: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
-  'my-learning': 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M5 20a7 6 0 0 1 14 0',
-  settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
-  more: 'M5 12h.01M12 12h.01M19 12h.01',
+/** Lucide icons (ISC licence). Decorative: the label beside each one carries the meaning. */
+import i0 from 'lucide-static/icons/house.svg?raw';
+import i1 from 'lucide-static/icons/library.svg?raw';
+import i2 from 'lucide-static/icons/search.svg?raw';
+import i3 from 'lucide-static/icons/rotate-cw.svg?raw';
+import i4 from 'lucide-static/icons/layers.svg?raw';
+import i5 from 'lucide-static/icons/flask-conical.svg?raw';
+import i6 from 'lucide-static/icons/activity.svg?raw';
+import i7 from 'lucide-static/icons/target.svg?raw';
+import i8 from 'lucide-static/icons/waypoints.svg?raw';
+import i9 from 'lucide-static/icons/images.svg?raw';
+import i10 from 'lucide-static/icons/user.svg?raw';
+import i11 from 'lucide-static/icons/sliders-horizontal.svg?raw';
+import i12 from 'lucide-static/icons/ellipsis.svg?raw';
+
+const icons: Record<string, string> = {
+  '': i0,
+  subjects: i1,
+  search: i2,
+  revision: i3,
+  atlas: i4,
+  'science-lab': i5,
+  'clinical-lab': i6,
+  arena: i7,
+  graph: i8,
+  studio: i9,
+  'my-learning': i10,
+  settings: i11,
+  more: i12,
 };
 const { name } = Astro.props as { name: string };
+// Only the drawing is kept; size and stroke come from the .icon style.
+const inner = icons[name]?.replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '') ?? '';
 ---
-<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={inner} />

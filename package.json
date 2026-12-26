@@ -1,6 +1,6 @@
 {
   "name": "corpus-medica",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -32,6 +32,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/plus-jakarta-sans": "6.0.0",
     "@playwright/test": "1.66.1",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
@@ -39,6 +40,7 @@
     "@types/three": "0.188.0",
     "@vitest/coverage-v8": "5.1.2",
     "fake-indexeddb": "6.2.9",
+    "lucide-static": "1.96.0",
     "pagefind": "1.6.0",
     "typescript": "6.0.3",
     "vitest": "5.1.2",

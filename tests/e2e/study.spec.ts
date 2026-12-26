@@ -37,7 +37,7 @@ test('notes, answers and backup stay on the device and round-trip', async ({ pag
   await expect(sba.getByText('Saved on this device.')).toBeVisible();
 
   await open(page, 'my-learning/');
-  await expect(page.getByText('Answers recorded: 1.')).toBeVisible();
+  await expect(page.locator('.stat', { hasText: 'Answers recorded' }).locator('b')).toHaveText('1');
   await expect(page.getByText('Chain drives the back wheel')).toBeVisible();
   await page.getByLabel('What did you study today?').fill('Tried the demo');
   await page.getByRole('button', { name: 'Add entry' }).click();
@@ -82,5 +82,5 @@ test('a flashcard comes back for revision', async ({ page }) => {
   await page.getByRole('button', { name: 'Turn card over' }).click();
   await page.getByRole('button', { name: 'Good' }).click();
   await expect(page.getByText('Saved on this device.')).toBeVisible();
-  await expect(page.getByText('Answers recorded: 2.')).toBeVisible();
+  await expect(page.locator('.stat', { hasText: 'Answers recorded' }).locator('b')).toHaveText('2');
 });
