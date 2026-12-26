@@ -62,7 +62,7 @@ export function parseBackup(text: string): Backup {
   } catch {
     throw new Error('The file is not valid JSON. It may be damaged or cut short.');
   }
-  if (!object(file) || file['format'] !== FORMAT || !object(file['data'])) throw new Error('This is not a Corpus Medica backup.');
+  if (!object(file) || file['format'] !== FORMAT || !object(file['data'])) throw new Error('This is not a Corpus Medicus backup.');
   if (file['formatVersion'] !== FORMAT_VERSION) throw new Error('This backup is from a different version of the app.');
 
   const data: Data = {};

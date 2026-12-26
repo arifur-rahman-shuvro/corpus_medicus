@@ -31,7 +31,7 @@ export default function OfflineManager() {
     <>
       <h2>Install the app</h2>
       {prompt ? (
-        <button type="button" className="primary" onClick={() => prompt.prompt().then(() => { window.cmInstall = undefined; setPrompt(undefined); })}>Install Corpus Medica</button>
+        <button type="button" className="primary" onClick={() => prompt.prompt().then(() => { window.cmInstall = undefined; setPrompt(undefined); })}>Install Corpus Medicus</button>
       ) : (
         <p className="muted">On Android Chrome, open the ⋮ menu and choose “Install app” or “Add to Home screen”. On an iPhone, use Share, then “Add to Home Screen”. If it is already installed, there is nothing to do.</p>
       )}

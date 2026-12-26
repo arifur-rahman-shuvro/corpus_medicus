@@ -13,9 +13,9 @@ const tones = ['teal', 'violet', 'blue', 'amber'];
 const catalogue = studyCatalogue(loadContent(join(process.cwd(), 'src/content')).records);
 const pages = { ...Object.fromEntries(Object.entries(demoPages).map(([id, path]) => [id, withBase(path)])), ...catalogue.pages };
 ---
-<Base title="Corpus Medica" current="">
+<Base title="Corpus Medicus" current="">
   <div class="hero">
-    <h1>Corpus Medica</h1>
+    <h1>Corpus Medicus</h1>
     <p>Visualise, understand and connect medicine.</p>
     <div class="row">
       <a class="button" href={withBase('demo')}>Try the demo</a>

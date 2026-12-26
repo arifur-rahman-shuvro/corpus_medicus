@@ -158,3 +158,9 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Date:** 2026-12-26
 - **Decision:** Improve the interface further using the owner's resource list, before the first lesson plan. The part of the list headed "Trivuz" refers to a separate app; the rest applies.
 - **Choices made by Claude, open to change:** One self-hosted heading font under OFL-1.1 (ADR-007 amended; the list names Google Fonts). Lucide icons. Component ideas in the style of shadcn/ui written in plain CSS, so no Tailwind or component library was added. GSAP, React Bits and Fontshare left out because their licences are not on the allowed list.
+
+### DEC-2026-12-26-004 — Name is Corpus Medicus
+
+- **Date:** 2026-12-26
+- **Decision:** Use the name "Corpus Medicus" everywhere (owner, in chat). Earlier entries were updated to match.
+- **Kept unchanged:** the internal database name `corpus-medica.v1` and backup format id `corpus-medica-backup`, so saved data and old backups still load.

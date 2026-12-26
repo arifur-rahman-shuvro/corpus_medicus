@@ -43,7 +43,7 @@ Footer of every content page:
 
 About page:
 
-> Corpus Medica is a study aid for medical learners. It does not diagnose, treat or advise about any person. Content may be incomplete or out of date; each page shows its review status and date. Practice questions are original and are not official examination material. In an emergency, contact local emergency services.
+> Corpus Medicus is a study aid for medical learners. It does not diagnose, treat or advise about any person. Content may be incomplete or out of date; each page shows its review status and date. Practice questions are original and are not official examination material. In an emergency, contact local emergency services.
 
 ## 7. Success measures
 
