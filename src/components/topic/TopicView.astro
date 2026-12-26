@@ -24,12 +24,28 @@ interface Props {
   objectives: { id: string; text: string }[];
   prerequisites?: { title: string; href: string }[];
   references: Reference[];
+  keyPoints?: string[];
+  /** Headings of the lesson text, for the contents list. */
+  headings?: { depth: number; slug: string; text: string }[];
+  /** Published questions that <Check> may show. */
+  questions?: import('../../core/content/questions').Question[];
 }
-const { id, subjects = [], curricula = [], aliases = [], title, status, difficulty, updated, objectives, prerequisites = [], references } = Astro.props;
+const { id, subjects = [], curricula = [], aliases = [], title, status, difficulty, updated, objectives, prerequisites = [], references, keyPoints = [], headings = [], questions = [] } = Astro.props;
+import { withBase } from '../../core/urls';
+const contents = [
+  { slug: 'objectives', text: 'Learning objectives' },
+  ...headings.filter((h) => h.depth === 2),
+  { slug: 'references', text: 'References' },
+];
 // Read by <Cite> while the slot renders.
 Astro.locals.references = references.map((r) => r.id);
+Astro.locals.questions = questions;
 ---
 <article class="topic" data-pagefind-body data-download={id} data-title={title} data-subject={subjects[0] ?? ''}>
+  <div class="topic-main">
+  <nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
+    <a href={withBase('subjects')}>Subject Library</a>{subjects[0] && <span> / {subjects[0]}</span>}
+  </nav>
   <h1>{title}</h1>
   <span data-pagefind-filter="type:topic"></span>
   <span data-pagefind-filter={`difficulty:${difficulty}`}></span>
@@ -39,7 +55,17 @@ Astro.locals.references = references.map((r) => r.id);
   {aliases.length > 0 && <p class="muted">Also called: {aliases.join(', ')}</p>}
   <div data-pagefind-ignore><DownloadButton scopeId={id} client:idle /></div>
   {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this page may be out of date or wrong.</p>}
-  <h2>Learning objectives</h2>
+  {keyPoints.length > 0 && (
+    <div class="callout callout-key">
+      <p class="callout-title">Key points</p>
+      <ul>{keyPoints.map((k) => <li>{k}</li>)}</ul>
+    </div>
+  )}
+  <details class="toc toc-phone" data-pagefind-ignore>
+    <summary>On this page</summary>
+    <nav aria-label="On this page"><ul>{contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
+  </details>
+  <h2 id="objectives">Learning objectives</h2>
   <ul>{objectives.map((o) => <li>{o.text}</li>)}</ul>
   {prerequisites.length > 0 && (
     <>
@@ -48,7 +74,7 @@ Astro.locals.references = references.map((r) => r.id);
     </>
   )}
   <slot />
-  <h2>References</h2>
+  <h2 id="references">References</h2>
   <ol class="references">
     {references.map((r) => (
       <li id={r.id}>
@@ -58,5 +84,13 @@ Astro.locals.references = references.map((r) => r.id);
       </li>
     ))}
   </ol>
-  <div data-pagefind-ignore><StudyTools targetId={id} title={title} client:idle /></div>
+  </div>
+  <div class="topic-aside">
+    <nav class="toc toc-wide" aria-label="On this page" data-pagefind-ignore>
+      <p class="kicker">On this page</p>
+      <ul>{contents.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </nav>
+    <slot name="connected" />
+  </div>
+  <div class="topic-study" data-pagefind-ignore><StudyTools targetId={id} title={title} client:idle /></div>
 </article>

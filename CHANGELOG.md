@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.0 — 2026-12-26
+
+- Lesson pages: breadcrumb, key points, "On this page" contents, clinical pearl, mistake and warning boxes, "Check yourself" questions inside the text, and a side column on wide screens.
+- Questions: clearer answer panel (verdict, score, key point, why each option).
+- Icons in navigation and home cards, a brand mark on wider screens, subject colour accents.
+- Removed leftover review wording; diagrams now show the picture before its controls.
+
 ## 0.19.0 — 2026-12-26
 
 - Removed the review-status feature: no "In review" or "Reviewed" labels, no reviewer records. Content status is now draft, published, needs-update or retired.

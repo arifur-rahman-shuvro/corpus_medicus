@@ -1,16 +1,18 @@
 ---
 import { join } from 'node:path';
 import Base from '../../layouts/Base.astro';
+import Callout from '../../components/topic/Callout.astro';
+import Check from '../../components/topic/Check.astro';
 import Cite from '../../components/topic/Cite.astro';
 import ConceptLinks from '../../components/topic/ConceptLinks.astro';
 import TopicView from '../../components/topic/TopicView.astro';
 import { loadContent } from '../../core/content/load';
-import { publishedTopics } from '../../core/content/schema';
+import { isVisible, publishedTopics } from '../../core/content/schema';
 import { withBase } from '../../core/urls';
 
 export function getStaticPaths() {
   const { records } = loadContent(join(process.cwd(), 'src/content'));
-  const prose = import.meta.glob<{ Content: any }>('/src/content/topics/*/index.mdx', { eager: true });
+  const prose = import.meta.glob<{ Content: any; getHeadings: () => { depth: number; slug: string; text: string }[] }>('/src/content/topics/*/index.mdx', { eager: true });
   const topics = publishedTopics(records.topics);
   const names = Object.fromEntries([
     ...records.topics.map((t) => [t.id, t.title]),
@@ -29,6 +31,8 @@ export function getStaticPaths() {
           .filter((c) => records.mappings.some((m) => m.curriculumId === c.id && (m.targetId === topic.id || topic.conceptIds.includes(m.targetId)) && m.status !== 'superseded'))
           .map((c) => c.name),
         Content: prose[`/src/content/topics/${slug}/index.mdx`]?.Content,
+        headings: prose[`/src/content/topics/${slug}/index.mdx`]?.getHeadings() ?? [],
+        questions: records.assessments.filter((q) => isVisible(q.status)),
         references: topic.referenceIds.map((id) => records.references.find((r) => r.id === id)!),
         prerequisites: topics
           .filter((t) => topic.prerequisiteIds.includes(t.id))
@@ -38,7 +42,7 @@ export function getStaticPaths() {
     };
   });
 }
-const { topic, aliases, subjects, curricula, names, Content, references, prerequisites, edges } = Astro.props;
+const { topic, aliases, subjects, curricula, names, Content, references, prerequisites, edges, headings, questions } = Astro.props;
 ---
 <Base title={topic.title} current="subjects">
   <TopicView
@@ -53,8 +57,11 @@ const { topic, aliases, subjects, curricula, names, Content, references, prerequ
     objectives={topic.objectives}
     prerequisites={prerequisites}
     references={references}
+    keyPoints={topic.keyPoints}
+    headings={headings}
+    questions={questions}
   >
-    {Content && <Content components={{ Cite }} />}
-    <ConceptLinks nodeId={topic.id} edges={edges} names={names} />
+    {Content && <Content components={{ Cite, Callout, Check }} />}
+    <ConceptLinks slot="connected" nodeId={topic.id} edges={edges} names={names} />
   </TopicView>
 </Base>

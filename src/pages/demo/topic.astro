@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Callout from '../../components/topic/Callout.astro';
+import Check from '../../components/topic/Check.astro';
 import Cite from '../../components/topic/Cite.astro';
 import ConceptLinks from '../../components/topic/ConceptLinks.astro';
 import TopicView from '../../components/topic/TopicView.astro';
@@ -7,8 +9,8 @@ import Compare from '../../components/visual/Compare.astro';
 import Diagram from '../../components/visual/Diagram';
 import Steps from '../../components/visual/Steps';
 import Timeline from '../../components/visual/Timeline.astro';
-import { bicycle, dayPlan, linkNames, links, shapes, teaSteps } from '../../demo/data';
-import { Content } from '../../demo/topic.mdx';
+import { bicycle, dayPlan, linkNames, links, questions, shapes, teaSteps } from '../../demo/data';
+import { Content, getHeadings } from '../../demo/topic.mdx';
 ---
 <Base noindex title="Demo topic">
   <TopicView
@@ -19,13 +21,16 @@ import { Content } from '../../demo/topic.mdx';
     difficulty="beginner"
     updated="2026-12-23"
     objectives={[{ id: 'objective.demo-01', text: 'Name the parts that move a bicycle.' }]}
+    keyPoints={['Pedals turn a chain.', 'The chain turns the back wheel.', 'The front wheel steers.']}
+    headings={getHeadings()}
+    questions={questions}
     references={[{ id: 'ref.demo', title: 'Placeholder reference for this demo, not a real source' }]}
   >
-    <Content components={{ Cite }} />
+    <Content components={{ Cite, Callout, Check }} />
     <Diagram model={bicycle} client:load />
     <Steps title="Demo steps: making tea" steps={teaSteps} client:load />
     <Timeline title="Demo timeline: a study day" events={dayPlan} />
     <Compare {...shapes} />
-    <ConceptLinks nodeId="chain" edges={links} names={linkNames} />
+    <ConceptLinks slot="connected" nodeId="chain" edges={links} names={linkNames} />
   </TopicView>
 </Base>

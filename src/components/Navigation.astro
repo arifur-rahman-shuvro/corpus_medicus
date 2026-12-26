@@ -1,4 +1,5 @@
 ---
+import Icon from './ui/Icon.astro';
 import { sections } from '../config/sections';
 import { withBase } from '../core/urls';
 
@@ -15,10 +16,12 @@ const all = [
 const primary = [all[0]!, ...sections.filter((s) => s.primary)];
 ---
 <nav class="side" aria-label="Main">
+  <p class="brand" aria-hidden="true"><img src={withBase('favicon.svg')} alt="" width="32" height="32" /><span class="long">Corpus Medica</span></p>
   <ul>
     {all.map((s) => (
       <li>
         <a href={withBase(s.slug)} aria-current={here(s.slug)}>
+          <Icon name={s.slug} />
           <span class="long">{s.title}</span>
           <span class="short">{s.short}</span>
         </a>
@@ -28,15 +31,15 @@ const primary = [all[0]!, ...sections.filter((s) => s.primary)];
 </nav>
 
 <nav class="bar" aria-label="Quick">
-  {primary.map((s) => <a href={withBase(s.slug)} aria-current={here(s.slug)}>{s.short}</a>)}
-  <button type="button" popovertarget="drawer">More</button>
+  {primary.map((s) => <a href={withBase(s.slug)} aria-current={here(s.slug)}><Icon name={s.slug} />{s.short}</a>)}
+  <button type="button" popovertarget="drawer"><Icon name="more" />More</button>
 </nav>
 
 <div id="drawer" class="drawer" popover>
   <nav aria-label="All sections">
     <ul>
       {all.map((s) => (
-        <li><a href={withBase(s.slug)} aria-current={here(s.slug)}>{s.title}</a></li>
+        <li><a href={withBase(s.slug)} aria-current={here(s.slug)}><Icon name={s.slug} />{s.title}</a></li>
       ))}
     </ul>
   </nav>

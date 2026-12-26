@@ -6,7 +6,7 @@ const colours = ['yellow', 'green', 'blue'];
 
 /** Text of the lesson itself, without these tools. */
 function lesson(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>('.topic p:not(.study *), .topic li:not(.study *)')];
+  return [...document.querySelectorAll<HTMLElement>('.topic p:not(.study *, .toc *, .crumbs *, .question *), .topic li:not(.study *, .toc *)')];
 }
 
 /** Paint saved highlights where the browser can, without changing the page. Returns those not found. */
