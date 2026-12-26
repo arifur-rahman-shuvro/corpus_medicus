@@ -11,7 +11,5 @@ export function publishProblems(sim: Simulation, name: string, records: Records)
   if (!sim.referenceIds.length) problems.push('a published experiment needs a reference');
   for (const id of sim.objectiveIds) if (!objectives.has(id)) problems.push(`unknown objective "${id}"`);
   for (const id of sim.referenceIds) if (!references.has(id)) problems.push(`unknown reference "${id}"`);
-  // "reviewed" cannot be claimed until experiments can record who reviewed them.
-  if (sim.status === 'reviewed') problems.push('status "reviewed" is not supported yet: no review record');
   return problems;
 }

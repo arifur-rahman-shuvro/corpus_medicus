@@ -47,7 +47,7 @@ About page:
 
 ## 7. Success measures
 
-No analytics are collected, so success is judged by owner review, reviewer findings, reported errors, and tests against the [budgets](../design/DESIGN_SYSTEM.md).
+No analytics are collected, so success is judged by owner checks, reported errors, and tests against the [budgets](../design/DESIGN_SYSTEM.md).
 
 ## 8. Foundation is complete when
 

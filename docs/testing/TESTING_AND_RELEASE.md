@@ -14,7 +14,7 @@
 | Accessibility | axe plus manual | see design system |
 | Visual | Playwright screenshots | shell at 360, 768, 1280 px |
 | Performance | Lighthouse | budgets |
-| Scientific | human review | content, visuals, simulations |
+| Scientific | owner check | content, visuals, simulations |
 
 Engines: every rule and boundary tested; line coverage at least 90%. No blanket target elsewhere.
 

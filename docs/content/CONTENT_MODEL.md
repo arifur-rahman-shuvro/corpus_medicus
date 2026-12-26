@@ -58,12 +58,9 @@ Sections come from this list, none mandatory: overview, objectives, prerequisite
 | Status | Meaning | Visible to learners |
 |---|---|---|
 | draft | being written | no |
-| in-review | complete, not yet reviewed | yes, with a notice |
-| reviewed | passed the [review policy](SCIENTIFIC_REVIEW_POLICY.md) | yes |
+| published | checked by the owner | yes |
 | needs-update | known to be outdated or wrong in part | yes, with a warning |
 | retired | replaced | redirect only |
-
-`reviewed` requires `review: {reviewer, role, date, version}`. Raising `version` without a new review returns the record to `in-review`.
 
 ## 6. Citations
 
@@ -71,7 +68,7 @@ Cite with `<Cite ref="ref.id" at="ch. 9" />`. Factual clinical and quantitative 
 
 ## 7. Build failures
 
-Duplicate or malformed ID; unknown ID; cycle in prerequisites; missing asset file or alt text; `reviewed` without a review block; published record without references; synthetic fixture in production content.
+Duplicate or malformed ID; unknown ID; cycle in prerequisites; missing asset file or alt text; published record without references; synthetic fixture in production content.
 
 ## 8. Fixtures
 

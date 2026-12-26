@@ -1,6 +1,6 @@
 /** The 14 question formats of docs/architecture/ASSESSMENT_ENGINE.md. */
 import { z } from 'zod';
-import { contentStatus, difficulty, id, review, SCHEMA_VERSION } from './schema.ts';
+import { contentStatus, difficulty, id, SCHEMA_VERSION } from './schema.ts';
 
 const text = z.string().trim().min(1);
 const key = z.string().regex(/^[a-z0-9-]+$/);
@@ -12,7 +12,6 @@ const common = {
   version: z.int().positive(),
   status: contentStatus,
   updated: z.iso.date(),
-  review: review.optional(),
   replacedBy: id('q').optional(),
   stem: text,
   explanation: text,

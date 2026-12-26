@@ -59,11 +59,11 @@ Possible formats include SVG, raster image, animation, interactive graph, 3D mod
 
 Create structured content, visuals, interactions, cases, and assessments using the approved architecture and existing reusable engines. Explain mechanisms and clinical relevance. Keep content separate from presentation and curriculum mappings.
 
-## Stage 8 — Scientific and asset review
+## Stage 8 — Scientific and asset check
 
 Check relevant anatomical, embryological, histological, physiological, biochemical, pathological, pharmacological, and clinical claims. Verify calculations and simulation assumptions. Review visual orientation, structures, labels, spatial relationships, and licensing.
 
-AI-generated assets require review. Do not label content Reviewed without documented human review or explicit verification under project policy.
+The owner looks over the lesson and its assets before it is published. No review status is shown.
 
 ## Stage 9 — Integration
 
@@ -97,6 +97,6 @@ Report:
 - Documentation updated.
 - Next recommended topic/task.
 
-Use honest content statuses: Draft, In Review, Reviewed, Needs Update.
+Content statuses: Draft, Published, Needs Update.
 
 A topic is not complete if essential requirements remain missing or unverified.

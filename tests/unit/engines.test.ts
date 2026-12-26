@@ -136,7 +136,7 @@ describe('graph and charts', () => {
     expect([format(5.25), format(120.4)]).toEqual(['5.25', '120']);
   });
   it('leaves drafts and retired topics unpublished', () => {
-    const list = (['draft', 'in-review', 'reviewed', 'needs-update', 'retired'] as const).map((status) => ({ status }));
-    expect(publishedTopics(list).map((t) => t.status)).toEqual(['in-review', 'reviewed', 'needs-update']);
+    const list = (['draft', 'published', 'needs-update', 'retired'] as const).map((status) => ({ status }));
+    expect(publishedTopics(list).map((t) => t.status)).toEqual(['published', 'needs-update']);
   });
 });

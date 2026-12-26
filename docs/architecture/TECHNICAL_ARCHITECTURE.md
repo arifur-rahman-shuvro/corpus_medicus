@@ -47,11 +47,11 @@ Curriculum data points at knowledge; knowledge never points at a curriculum. Add
 | Asset | id, path, type, objective, source, licence, attribution, validation, status |
 | Question | id, format, stem, options, answer, per-option explanation, objectiveIds, referenceIds, difficulty, reviewStatus |
 | Curriculum | id, framework type, authority, geography, version, source, dates, status |
-| Mapping | curriculumId, outcomeId, targetId, depth, priority, evidence, rationale, status, reviewer, reviewDue |
+| Mapping | curriculumId, outcomeId, targetId, depth, priority, evidence, rationale, status, reviewDue |
 | Relationship | sourceId, targetId, type, explanation, evidence, status |
 | Simulation | id, variables with units and ranges, equations, assumptions, limitations, test cases |
 
-Content status: `draft`, `in-review`, `reviewed`, `needs-update`. Mapping status adds `verified` and `superseded`. `reviewed` requires reviewer and date, enforced at build.
+Content status: `draft`, `published`, `needs-update`, `retired`. Mapping status: `draft`, `in-review`, `verified`, `needs-update`, `superseded`.
 
 ## 3. Engines
 

@@ -1,6 +1,6 @@
 /** Clinical case records: docs/content/CLINICAL_CASE_STANDARDS.md. */
 import { z } from 'zod';
-import { contentStatus, difficulty, id, review, SCHEMA_VERSION } from './schema.ts';
+import { contentStatus, difficulty, id, SCHEMA_VERSION } from './schema.ts';
 
 const text = z.string().trim().min(1);
 const key = z.string().regex(/^[a-z0-9-]+$/);
@@ -49,7 +49,6 @@ export const caseSchema = z.strictObject({
   version: z.int().positive(),
   status: contentStatus,
   updated: z.iso.date(),
-  review: review.optional(),
   replacedBy: id('case').optional(),
   title: text,
   summary: text,

@@ -22,7 +22,7 @@ Change a value with a slider or the − and + buttons; see results, graph and ta
 
 ## Checks before publishing
 
-A published experiment stops the build if its test cases or direction checks fail, a value at any input limit gives no result, or an objective or reference ID is unknown or missing. A named reviewer is still needed for `reviewed`.
+A published experiment stops the build if its test cases or direction checks fail, a value at any input limit gives no result, or an objective or reference ID is unknown or missing.
 
 ## Offline and search
 

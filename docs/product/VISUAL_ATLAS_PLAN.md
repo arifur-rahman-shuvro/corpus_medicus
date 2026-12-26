@@ -17,7 +17,7 @@ Later in CM-701, not dropped:
 ## Screens
 
 - `atlas/`: published plates, or an honest empty state, and a link to the demo.
-- `atlas/<name>/`: one plate. Only reviewed or in-review plates are built.
+- `atlas/<name>/`: one plate. Draft and retired plates are not built.
 - `demo/atlas/`: the demo plate.
 
 ## A plate

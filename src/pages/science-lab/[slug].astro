@@ -13,7 +13,6 @@ const { name, id, title, status, references } = Astro.props;
 ---
 <Base title={title} current="science-lab">
   <LabPage name={name} id={id} title={title}>
-    {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
     {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
   </LabPage>
   <h2>References</h2>

@@ -19,7 +19,7 @@ Change a variable, see the response, inspect graph and table, read the mechanism
 1. Test cases with expected values taken from a cited source or worked by hand, with a stated tolerance (default 1% for equations; wider only with a written reason).
 2. Direction tests: raising an input moves each output the documented way.
 3. Boundary tests at min, max and default.
-4. A named reviewer checks behaviour before `reviewed`.
+4. The owner checks behaviour before it is published.
 
 As built: see [SCIENCE_LAB_PLAN.md](../product/SCIENCE_LAB_PLAN.md). Definitions also carry `mechanism` and `directions`.
 

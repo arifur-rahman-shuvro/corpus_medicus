@@ -46,8 +46,6 @@ describe('content rules', () => {
     ['an unknown field', 'concepts/one.yaml', null, 'colour: red\n', 'Unrecognized key'],
     ['an unknown ID', alpha, '[concept.zz-test-one]', '[concept.zz-test-none]', 'unknown ID'],
     ['a prerequisite cycle', alpha, 'sections:', 'prerequisiteIds: [topic.zz-test-beta]\nsections:', 'cycle'],
-    ['"reviewed" without a reviewer', alpha, 'status: in-review', 'status: reviewed', 'needs a review'],
-    ['a review of an old version', alpha, 'status: in-review', 'status: reviewed\nreview: { reviewer: Z, role: Z, date: 2026-12-01, version: 2 }', 'another version'],
     ['a published topic without references', alpha, 'referenceIds: [ref.zz-test-source]', 'referenceIds: []', 'at least one reference'],
     ['a question with an unknown concept', 'assessments/zz-test.yaml', '[concept.zz-test-one]', '[concept.zz-test-none]', 'unknown ID'],
     ['a question with a missing answer option', 'assessments/zz-test.yaml', 'answer: a', 'answer: z', 'not an option'],
@@ -58,18 +56,13 @@ describe('content rules', () => {
     ['empty alt text', 'assets/square.yaml', 'alt: A plain square.', 'alt: ""', 'alt'],
     ['a share-alike licence', 'assets/square.yaml', 'licence: own-work', 'licence: CC-BY-SA-4.0', 'licence'],
     ['an online source without access date', 'references/source.yaml', 'accessDate: 2026-12-23\n', '', 'needs accessDate'],
-    ['"verified" without a reviewer', 'mappings/first.yaml', 'status: draft', 'status: verified', 'needs reviewer'],
+    ['"verified" without dates', 'mappings/first.yaml', 'status: draft', 'status: verified', 'needs verifiedOn'],
     ['a mapping to another version', 'mappings/first.yaml', 'curriculumVersion: "1"', 'curriculumVersion: "2"', 'does not match'],
     ['mapping an accreditation standard', 'curricula/framework.yaml', 'type: institutional', 'type: accreditation-standard', 'never mapped'],
     ['citing an unknown reference', 'topics/zz-test-alpha/index.mdx', null, '<Cite ref="ref.zz-test-none" />\n', 'unknown reference'],
     ['invalid YAML', 'concepts/one.yaml', null, ': : [\n', 'invalid YAML'],
   ] as const)('rejects %s', (_name, file, from, to, message) => {
     expect(check(broken(file, from, to)).errors.join('\n')).toContain(message);
-  });
-
-  it('accepts a current, complete review', () => {
-    const root = broken(alpha, 'status: in-review', 'status: reviewed\nreview: { reviewer: Z, role: Z, date: 2026-12-01, version: 1 }');
-    expect(check(root).errors).toEqual([]);
   });
 
   it('warns about overdue reviews without failing', () => {
@@ -84,8 +77,8 @@ describe('content rules', () => {
   });
 
   it('hides drafts and retired records', () => {
-    expect(['draft', 'in-review', 'reviewed', 'needs-update', 'retired'].filter((s) => isVisible(s as never)))
-      .toEqual(['in-review', 'reviewed', 'needs-update']);
+    expect(['draft', 'published', 'needs-update', 'retired'].filter((s) => isVisible(s as never)))
+      .toEqual(['published', 'needs-update']);
   });
 
   it('stops the build command on broken content', () => {
@@ -104,7 +97,7 @@ describe('atlas plates', () => {
 id: plate.zz-test-square
 schemaVersion: 1
 version: 1
-status: in-review
+status: published
 updated: 2026-12-23
 title: ZZ Test Plate
 description: Synthetic record.
@@ -152,7 +145,7 @@ describe('clinical cases', () => {
     const root = broken('subjects/zz-test.yaml', null, '');
     const { records } = loadContent(join(fixtures, 'content'));
     const record = {
-      ...demo, id: 'case.zz-test-one', status: 'in-review' as const,
+      ...demo, id: 'case.zz-test-one', status: 'published' as const,
       subjectIds: ['subject.zz-test-subject'], conceptIds: ['concept.zz-test-one'],
       objectiveIds: [records.topics[0]!.objectives[0]!.id], referenceIds: [records.references[0]!.id], ...change,
     };
@@ -173,7 +166,7 @@ describe('radiology studies', () => {
 id: study.zz-test-one
 schemaVersion: 1
 version: 1
-status: in-review
+status: published
 updated: 2026-12-25
 title: ZZ Test Study
 description: Synthetic record.

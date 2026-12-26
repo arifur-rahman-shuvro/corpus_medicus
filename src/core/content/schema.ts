@@ -12,17 +12,15 @@ const text = z.string().trim().min(1);
 const date = z.iso.date();
 const list = <T extends z.ZodType>(item: T) => z.array(item).default([]);
 
-export const contentStatus = z.enum(['draft', 'in-review', 'reviewed', 'needs-update', 'retired']);
+export const contentStatus = z.enum(['draft', 'published', 'needs-update', 'retired']);
 export const mappingStatus = z.enum(['draft', 'in-review', 'verified', 'needs-update', 'superseded']);
 
-export const review = z.strictObject({ reviewer: text, role: text, date, version: z.int().positive() });
 const base = { schemaVersion: z.literal(SCHEMA_VERSION) };
 const tracked = {
   ...base,
   version: z.int().positive(),
   status: contentStatus,
   updated: date,
-  review: review.optional(),
   replacedBy: anyId.optional(),
 };
 
@@ -137,12 +135,12 @@ export const schemas = {
     sequence: z.int().positive().optional(),
     assessmentRelevance: z.enum(['stated', 'not-stated']),
     evidence: text, rationale: text, status: mappingStatus,
-    reviewer: text.optional(), verifiedOn: date.optional(), reviewDue: date.optional(),
+    verifiedOn: date.optional(), reviewDue: date.optional(),
   }),
   guidelines: z.strictObject({
     ...base, id: id('guideline'), jurisdiction: text, organisation: text, title: text, version: text,
     publicationDate: date, accessDate: date, url: z.url(), population: text,
-    targetIds: z.array(anyId).min(1), status: contentStatus, review: review.optional(), reviewDue: date,
+    targetIds: z.array(anyId).min(1), status: contentStatus, reviewDue: date,
   }),
 } as const;
 

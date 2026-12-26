@@ -27,7 +27,6 @@ const { title, description, width, height, presets, findings, status } = study;
 ---
 <Base title={title} current="atlas">
   <StudyPage id={study.id} subjects={subjects} credits={credits} study={{ title, description, width, height, presets, findings, slices }}>
-    {status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
     {status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
   </StudyPage>
   <h2>References</h2>

@@ -20,9 +20,7 @@ const { record, subjects, references } = Astro.props;
 ---
 <Base title={record.title} current="clinical-lab">
   <CasePage record={record} subjects={subjects}>
-    {record.status === 'in-review' && <p class="notice"><strong>In review.</strong> Not yet checked by a medical reviewer.</p>}
     {record.status === 'needs-update' && <p class="notice warning"><strong>Needs update.</strong> Parts of this may be out of date or wrong.</p>}
-    {record.status === 'reviewed' && <p class="notice"><strong>Reviewed</strong> by {record.review?.reviewer}.</p>}
   </CasePage>
   <h2>References</h2>
   <ul>{references.map((r) => <li>{r.url ? <a href={r.url} rel="noopener noreferrer">{r.title}</a> : r.title}</li>)}</ul>

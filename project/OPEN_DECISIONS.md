@@ -4,4 +4,4 @@ Decided items move to [APPROVAL_LOG.md](APPROVAL_LOG.md). D-01 to D-04 and D-06 
 
 | ID | Decision | Recommendation | Needed by |
 |---|---|---|---|
-| D-05 | Who medically reviews topics | Name a qualified person. Without one, topics stay `in-review` | Phase 10 |
+| D-05 | Who medically reviews topics | Closed: no review feature (DEC-2026-12-26-001) | — |
