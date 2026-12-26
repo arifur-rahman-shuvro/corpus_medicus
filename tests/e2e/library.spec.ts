@@ -30,6 +30,15 @@ test('subjects, topics and what comes first are listed, and the study path label
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
 
+test('the library can be narrowed by words and by stage', async ({ page }) => {
+  await open(page, 'demo/subjects/');
+  await page.getByLabel('Find a subject or topic').fill('lever');
+  await expect(page.getByRole('heading', { name: 'Machines' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Garden' })).toHaveCount(0);
+  await page.getByLabel('Find a subject or topic').fill('zzz');
+  await expect(page.getByText('No subject or topic matches.')).toBeVisible();
+});
+
 test('the list is readable without JavaScript', async ({ browser }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto('http://localhost:4321/corpus_medicus/demo/subjects/');

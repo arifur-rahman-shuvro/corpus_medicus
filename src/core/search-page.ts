@@ -158,3 +158,9 @@ recent.querySelector(':scope > button')!.addEventListener('click', () => void se
 void showFilters().catch(() => {});
 void showRecent().catch(() => {});
 form.hidden = false;
+// Quick find hands its words over in the address.
+const asked = new URLSearchParams(location.search).get('q')?.trim();
+if (asked) {
+  input.value = asked;
+  void run(asked);
+}

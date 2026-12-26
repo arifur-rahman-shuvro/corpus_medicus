@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
+import TopBar from '../components/shell/TopBar.astro';
 import { withBase } from '../core/urls';
 
 interface Props {
@@ -31,6 +32,7 @@ const { title, description = 'A visual, offline-first medical learning platform.
     <a class="skip" href="#main">Skip to content</a>
     <Navigation current={current} />
     <div class="page">
+      <TopBar current={current} />
       <div id="update" class="notice" role="status" data-pagefind-ignore hidden>
         <p>A new version is ready. <button type="button">Update now</button></p>
       </div>
