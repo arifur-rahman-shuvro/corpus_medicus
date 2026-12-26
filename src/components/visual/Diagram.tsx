@@ -57,6 +57,8 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
   const [selected, setSelected] = useState<string>();
   const [view, setView] = useState(() => fit(model));
   const [recall, setRecall] = useState(false);
+  /** The part to be found, while the learner is looking for it. */
+  const [target, setTarget] = useState<string>();
 
   useEffect(() => {
     if (!focus) return;
@@ -71,6 +73,14 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
   const shown = model.layers.filter((l) => !hidden.includes(l.id));
   const parts = shown.flatMap((l) => l.parts);
   const part = parts.find((p) => p.id === selected);
+  const sought = parts.find((p) => p.id === target);
+  // Another part each time, in the order shown.
+  const seek = () => {
+    const at = parts.findIndex((p) => p.id === target);
+    const next = at < 0 ? parts[Math.floor(Math.random() * parts.length)] : parts[(at + 1) % parts.length];
+    setSelected(undefined);
+    setTarget(next?.id);
+  };
   // Zooming with the buttons goes towards the chosen part.
   const step = (factor: number) =>
     setView((v) => {
@@ -115,6 +125,12 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
           <p className="muted">Pinch or use the buttons to zoom. When zoomed, drag or use the move buttons.</p>
         </>
       )}
+      {sought && (
+        <p className="notice find" role="status">
+          <strong>Find: {sought.label}.</strong>{' '}
+          {!part ? 'Choose it on the picture or from the numbered list.' : part.id === sought.id ? '✓ Found it.' : `✗ That is ${part.label}. Try again.`}
+        </p>
+      )}
       <div className="row" role="group" aria-label="Layers">
         {model.layers.map((l) => (
           <label key={l.id} className="check">
@@ -136,19 +152,21 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
           </>
         )}
         <button type="button" aria-pressed={recall} onClick={() => setRecall((r) => !r)}>Recall mode</button>
+        <button type="button" aria-pressed={sought !== undefined} disabled={!parts.length} onClick={() => (sought ? setTarget(undefined) : seek())}>Find the part</button>
+        {sought && part?.id === sought.id && parts.length > 1 && <button type="button" onClick={seek}>Next part</button>}
       </div>
       <ol className="chips">
         {parts.map((p, i) => (
           <li key={p.id}>
             <button type="button" className={lit(p.id) ? 'lit' : undefined} aria-pressed={p.id === selected} onClick={() => setSelected(p.id)}>
-              {recall && p.id !== selected ? `Part ${i + 1}: show name` : p.label}
+              {(recall || sought) && p.id !== selected ? `Part ${i + 1}${sought ? '' : ': show name'}` : p.label}
               {lit(p.id) && <span className="unseen"> (in this step)</span>}
             </button>
           </li>
         ))}
       </ol>
       <p className="detail" aria-live="polite">
-        {part ? <><strong>{part.label}.</strong> {part.description}</> : 'Choose a part to read about it.'}
+        {part && !sought ? <><strong>{part.label}.</strong> {part.description}</> : sought ? '' : 'Choose a part to read about it.'}
       </p>
       <details>
         <summary>Text description</summary>

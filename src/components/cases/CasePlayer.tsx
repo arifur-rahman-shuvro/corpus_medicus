@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { CaseRecord, CaseStep } from '../../core/content/cases';
+import { setSetting, setting } from '../../core/store/records';
 import { scoreDecision } from '../../engines/case';
 
 type Data = Pick<CaseRecord, 'steps' | 'uncertainty'>;
@@ -13,17 +14,19 @@ interface StepProps {
   score: number | undefined;
   /** The learner has moved on, so an unanswered decision is closed: later facts would give it away. */
   passed: boolean;
-  onScore: (score: number) => void;
+  onScore: (score: number, picks: string[]) => void;
+  /** Choices restored from an earlier visit. */
+  saved: string[] | undefined;
 }
 
-function Step({ step, number, total, score, passed, onScore }: StepProps) {
+function Step({ step, number, total, score, passed, onScore, saved }: StepProps) {
   const name = useId();
-  const [picks, setPicks] = useState<string[]>([]);
+  const [picks, setPicks] = useState<string[]>(saved ?? []);
   const heading = useRef<HTMLHeadingElement>(null);
   // A newly revealed step is announced and scrolled to.
   useEffect(() => {
-    if (number > 1) heading.current?.focus();
-  }, [number]);
+    if (number > 1 && !saved) heading.current?.focus();
+  }, []);
   const d = step.decision;
   const done = score !== undefined || passed;
 
@@ -52,7 +55,7 @@ function Step({ step, number, total, score, passed, onScore }: StepProps) {
             ))}
           </fieldset>
           {!done && (
-            <button type="button" className="primary" disabled={!picks.length} onClick={() => onScore(scoreDecision(d, picks))}>Check answer</button>
+            <button type="button" className="primary" disabled={!picks.length} onClick={() => onScore(scoreDecision(d, picks), picks)}>Check answer</button>
           )}
           <p aria-live="polite">{done && <strong>{score === undefined ? 'Skipped. The answers are shown above.' : `Score: ${percent(score)}`}</strong>}</p>
         </>
@@ -61,15 +64,43 @@ function Step({ step, number, total, score, passed, onScore }: StepProps) {
   );
 }
 
+interface Run {
+  /** The case's step ids, so an edited case starts afresh. */
+  steps: string;
+  shown: number;
+  scores: Record<string, number>;
+  picks: Record<string, string[]>;
+  finished: boolean;
+}
+
 export default function CasePlayer({ data }: { data: Data }) {
-  const [shown, setShown] = useState(1);
-  const [scores, setScores] = useState<Record<string, number>>({});
-  const [finished, setFinished] = useState(false);
-  // A restart remounts the steps, clearing their picks.
+  const steps = data.steps.map((s) => s.id).join();
+  const fresh: Run = { steps, shown: 1, scores: {}, picks: {}, finished: false };
+  const [state, setState] = useState(fresh);
+  // Remounts the steps, to clear or restore their choices.
   const [run, setRun] = useState(0);
   const summary = useRef<HTMLHeadingElement>(null);
+  const touched = useRef(false);
+  const key = () => `case:${location.pathname}`;
+  const change = (next: Run) => {
+    touched.current = true;
+    setState(next);
+    // Kept with the other study data, so backup and "delete all" cover it. Blocked storage only loses the resume.
+    void setSetting(key(), JSON.stringify(next)).catch(() => {});
+  };
   useEffect(() => {
-    if (finished) summary.current?.focus();
+    setting(key()).then((text) => {
+      if (!text || touched.current) return;
+      const found = JSON.parse(text) as Run;
+      if (found.steps !== steps || !(found.shown >= 1 && found.shown <= data.steps.length)) return;
+      setState(found);
+      setRun((n) => n + 1);
+    }).catch(() => {});
+  }, []);
+  const { shown, scores, finished, picks } = state;
+  useEffect(() => {
+    // Move to the summary when the learner finishes now, not when an old run is restored.
+    if (finished && touched.current) summary.current?.focus();
   }, [finished]);
   const total = data.steps.length;
   const current = data.steps[shown - 1]!;
@@ -78,10 +109,10 @@ export default function CasePlayer({ data }: { data: Data }) {
   return (
     <>
       {data.steps.slice(0, shown).map((step, i) => (
-        <Step key={`${run}-${step.id}`} step={step} number={i + 1} total={total} score={scores[step.id]} passed={finished || i < shown - 1} onScore={(s) => setScores((all) => ({ ...all, [step.id]: s }))} />
+        <Step key={`${run}-${step.id}`} step={step} number={i + 1} total={total} score={scores[step.id]} passed={finished || i < shown - 1} saved={picks[step.id]} onScore={(s, chosen) => change({ ...state, scores: { ...scores, [step.id]: s }, picks: { ...picks, [step.id]: chosen } })} />
       ))}
       {!finished && (
-        <button type="button" onClick={() => (shown < total ? setShown(shown + 1) : setFinished(true))}>
+        <button type="button" onClick={() => change(shown < total ? { ...state, shown: shown + 1 } : { ...state, finished: true })}>
           {skipping ? 'Skip and ' : ''}{shown < total ? (skipping ? 'show next step' : 'Show next step') : skipping ? 'finish' : 'Finish case'}
         </button>
       )}
@@ -90,12 +121,15 @@ export default function CasePlayer({ data }: { data: Data }) {
           <h2 ref={summary} tabIndex={-1}>Your decisions</h2>
           <ul>
             {data.steps.filter((s) => s.decision).map((s) => (
-              <li key={s.id}>{title(s.kind)}: {scores[s.id] === undefined ? 'skipped' : percent(scores[s.id]!)}</li>
+              <li key={s.id}>
+                {title(s.kind)}: {scores[s.id] === undefined ? 'skipped' : percent(scores[s.id]!)}
+                <span className="muted"> · Best: {s.decision!.options.filter((o) => o.correct).map((o) => o.text).join('; ')}</span>
+              </li>
             ))}
           </ul>
           <h3>What is uncertain</h3>
           <p>{data.uncertainty}</p>
-          <button type="button" onClick={() => { setShown(1); setScores({}); setFinished(false); setRun(run + 1); window.scrollTo(0, 0); }}>Start again</button>
+          <button type="button" onClick={() => { change(fresh); setRun(run + 1); window.scrollTo(0, 0); }}>Start again</button>
         </section>
       )}
     </>

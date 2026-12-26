@@ -69,6 +69,16 @@ fieldset input { width: 1.25rem; height: 1.25rem; accent-color: var(--primary); 
   .side .short { display: none; }
   .page { margin-left: 16rem; }
 }
+.continue { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; }
+
+/* Short, quiet motion, only for people who have not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  a, button, summary { transition: border-color .1s; }
+  details[open] > :not(summary), .explain, .find { animation: appear .2s ease-out; }
+}
+/* Movement only: fading text would be hard to read while it arrives. */
+@keyframes appear { from { transform: translateY(4px); } }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

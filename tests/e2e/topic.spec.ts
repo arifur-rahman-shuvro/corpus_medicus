@@ -21,3 +21,42 @@ test('a check inside the lesson explains the answer', async ({ page }) => {
   await expect(check.getByText('✗ Not correct')).toBeVisible();
   await expect(check.getByText('Key point', { exact: true })).toBeVisible();
 });
+
+test('home offers to continue the last lesson', async ({ page }) => {
+  await page.goto('./demo/topic/');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  // The visit is written just after the page is ready, so look again until it is there.
+  await expect(async () => {
+    await page.goto('./');
+    await expect(page.getByRole('link', { name: /^Continue: Demo topic/ })).toBeVisible({ timeout: 1000 });
+  }).toPass();
+});
+
+test('a case comes back where it was left', async ({ page }) => {
+  await page.goto('./demo/case/');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await page.getByRole('button', { name: /show next step/i }).click();
+  await expect(page.getByRole('heading', { name: /^Step 2 of/ })).toBeVisible();
+  await page.waitForTimeout(300);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: /^Step 2 of/ })).toBeVisible();
+});
+
+test('find the part says right or wrong', async ({ page }) => {
+  await page.goto('./demo/topic/');
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  const figure = page.locator('figure.diagram').first();
+  await figure.scrollIntoViewIfNeeded();
+  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  await figure.getByRole('button', { name: 'Find the part' }).click();
+  const sought = (await figure.locator('.find strong').innerText()).replace(/^Find: |\.$/g, '');
+  const parts = figure.locator('.chips button');
+  // Try parts in turn until the right one.
+  for (let i = 0; i < (await parts.count()); i++) {
+    await parts.nth(i).click();
+    if (await figure.getByText('✓ Found it.').isVisible()) break;
+    await expect(figure.locator('.find')).toContainText('✗ That is');
+  }
+  await expect(figure.locator('.find')).toContainText('✓ Found it.');
+  await expect(figure.locator('.chips button[aria-pressed="true"]')).toHaveText(sought);
+});

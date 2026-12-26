@@ -1,14 +1,14 @@
 # Next Task
 
-**Task:** Release decision (Phase 9).
-**Status:** Waiting for the owner. Preparation is done; nothing is released.
-**Prerequisites:** `docs/release/RELEASE.md`; the limits in `project/KNOWN_ISSUES.md`.
+**Task:** First medical topic (audit step R4).
+**Status:** Waiting for the owner to approve [the topic plan](topics/CARDIAC_CYCLE_PLAN.md).
+**Prerequisites:** Approved plan; source material from the owner, or permission to research open sources.
 
-## Acceptance criteria, once the owner decides to release
+## Acceptance criteria
 
-- Version 1.0.0 and changelog; the preview's automatic deployment turned off.
-- The owner runs the Release workflow; its live smoke test passes; the owner accepts the site.
+- The lesson, figures and questions in the plan, every claim cited.
+- `npm run verify` passes; the owner checks the lesson before it is published.
 
 ## Still open
 
-The first topic, chosen by the owner. Separate domain and licence file. Owner checks: TalkBack and largest font, speed and memory on a phone.
+Release decision (Phase 9, `docs/release/RELEASE.md`). Separate domain and licence file. Owner checks on a phone: TalkBack, largest font, speed and memory.

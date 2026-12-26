@@ -7,8 +7,10 @@ import { studyCatalogue } from '../core/study-catalogue';
 import Base from '../layouts/Base.astro';
 import { sections } from '../config/sections';
 import { withBase } from '../core/urls';
+import { demoPages } from '../demo/data';
 
 const catalogue = studyCatalogue(loadContent(join(process.cwd(), 'src/content')).records);
+const pages = { ...Object.fromEntries(Object.entries(demoPages).map(([id, path]) => [id, withBase(path)])), ...catalogue.pages };
 ---
 <Base title="Corpus Medica" current="">
   <h1>Corpus Medica</h1>
@@ -16,7 +18,7 @@ const catalogue = studyCatalogue(loadContent(join(process.cwd(), 'src/content'))
   <div class="notice">
     <p><strong>Early preview.</strong> The learning tools are ready. There are no medical lessons yet. <a href={withBase('demo')}>Try the learning tools with test data</a>.</p>
   </div>
-  <Today catalogue={catalogue} practise={withBase('arena')} revision={withBase('revision')} client:load />
+  <Today catalogue={catalogue} pages={pages} practise={withBase('arena')} revision={withBase('revision')} client:load />
   <h2>Sections</h2>
   <ul class="cards">
     {sections.map((s) => (
