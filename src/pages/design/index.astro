@@ -1,0 +1,32 @@
+---
+import Callout from '../../components/topic/Callout.astro';
+import Base from '../../layouts/Base.astro';
+
+const colours = ['primary', 'secondary', 'bg', 'surface', 'soft', 'success', 'warning', 'danger', 'info'];
+---
+<Base title="Design system" noindex description="The shared colours, type and components.">
+  <h1>Design system</h1>
+  <p class="lead">The shared parts every page is built from. Switch the theme in the top bar to check both.</p>
+  <h2>Colours</h2>
+  <ul class="swatches">{colours.map((c) => <li><span class={`sw-${c}`}></span><code>--{c}</code></li>)}</ul>
+  <h2>Type</h2>
+  <div class="panel"><h2>Section heading</h2><h3>Small heading</h3><p>Body text for long reading, such as 5 × 10⁹/L or SpO₂ 98%.</p><p class="muted">Secondary text</p><code>code</code></div>
+  <h2>Buttons</h2>
+  <div class="row"><button type="button" class="primary">Primary</button><button type="button">Default</button><button type="button" aria-pressed="true">Selected</button><button type="button" disabled>Disabled</button></div>
+  <h2>Fields</h2>
+  <label class="stack"><span>Text field</span><input type="text" /></label>
+  <label class="stack"><span>Field with an error</span><input type="text" aria-invalid="true" aria-describedby="demo-error" /><span id="demo-error">Error: say what to fix.</span></label>
+  <label class="check"><input type="checkbox" /> Checkbox</label>
+  <h2>Feedback</h2>
+  <p class="notice">A notice.</p>
+  <p class="notice warning">A warning that says what happened and what to do.</p>
+  <Callout kind="key">A key point.</Callout>
+  <Callout kind="pearl">A clinical pearl.</Callout>
+  <Callout kind="mistake">A common mistake.</Callout>
+  <Callout kind="warning">A safety warning.</Callout>
+  <h2>Loading and empty</h2>
+  <div class="panel" role="group" aria-label="Loading example"><span class="skeleton"></span><span class="skeleton short-line"></span></div>
+  <p class="muted">Nothing yet.</p>
+  <h2>Numbers</h2>
+  <div class="stats"><p class="stat"><span>Label</span> <b>12</b></p><p class="stat"><span>Another</span> <b>85%</b></p></div>
+</Base>

@@ -1,0 +1,34 @@
+---
+import Icon from '../ui/Icon.astro';
+import { sections } from '../../config/sections';
+import { withBase } from '../../core/urls';
+
+interface Props {
+  current?: string | undefined;
+}
+const { current } = Astro.props;
+const section = sections.find((s) => s.slug === current);
+const where = section ? [section.group, section.title] : current === '' ? ['Home'] : [];
+const places = [{ slug: '', title: 'Home', group: 'Start' }, ...sections, { slug: 'settings', title: 'Settings', group: 'App' }, { slug: 'about', title: 'About and privacy', group: 'App' }];
+---
+<header class="top" data-pagefind-ignore>
+  <p class="where">{where.map((w, i) => <span>{i > 0 && <span aria-hidden="true"> › </span>}{w}</span>)}</p>
+  <p class="offline-mark" role="status" id="net"></p>
+  <button type="button" id="open-palette" title="Quick find (Ctrl K)" aria-keyshortcuts="Control+K Meta+K">
+    <Icon name="search" /><span>Quick find</span>
+  </button>
+  <button type="button" id="theme-toggle"><Icon name="theme" /><span class="unseen">Change theme</span></button>
+</header>
+
+<dialog id="palette" aria-label="Quick find" data-pagefind-ignore>
+  <label class="stack"><span>Go to a page or search</span><input type="text" id="palette-input" autocomplete="off" enterkeyhint="go" /></label>
+  <ul>
+    {places.map((p) => <li data-name={`${p.title} ${p.group}`.toLowerCase()}><a href={withBase(p.slug)}><span>{p.title}</span><small>{p.group}</small></a></li>)}
+  </ul>
+  <p><a id="palette-search" href={withBase('search')}>Search lessons and notes</a></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script>
+  import '../../core/shell';
+</script>
