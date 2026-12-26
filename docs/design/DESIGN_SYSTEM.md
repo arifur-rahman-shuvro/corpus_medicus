@@ -25,7 +25,7 @@ Colour is never the only signal. Contrast is checked in CI.
 
 ## Type, space, layout
 
-System font stack (no font download). Body 16 px minimum, line height 1.6, reading width about 70 characters. Scale 14, 16, 18, 22, 28 px. Spacing 4, 8, 12, 16, 24, 32, 48. Radius 8 and 12.
+Body text uses the system font stack; headings use self-hosted Plus Jakarta Sans (Latin file about 26 KB). Body 16 px minimum, line height 1.6, reading width about 70 characters. Scale 14, 16, 18, 22, 28 px. Spacing 4, 8, 12, 16, 24, 32, 48. Radius 12 and 16. Cards are white on a tinted page with a soft border and shadow; inputs and buttons keep the stronger border.
 
 | Width | Navigation |
 |---|---|
@@ -37,7 +37,8 @@ System font stack (no font download). Body 16 px minimum, line height 1.6, readi
 
 - `--secondary` marks clinical pearls, `--info` key points and notes, `--warning` common mistakes, `--danger` safety warnings. Each box also says what it is in words.
 - Each box has its own tint (`--tint-*`). Type steps: `--t-sm`, 1rem, `--t-md`, `--t-lg`, `--t-xl`. Lesson text is at most `--measure` (68 characters) wide.
-- Icons are small line drawings made for this project (`src/components/ui/Icon.astro`), decorative, always beside a text label.
+- Icons are Lucide (`src/components/ui/Icon.astro`), decorative, always beside a text label.
+- Home has a title band, then Today, then section tiles (two across on a phone). Answer choices are full-width rows.
 - Lesson page: breadcrumb, title, key points, contents, text. From 62rem, contents and connections sit in a column beside the text.
 
 ## Components and states

@@ -152,3 +152,9 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Decision:** Build the improvement roadmap from the competitive and visual experience audit. Owner's words, in chat: "Now build it".
 - **Scope:** Steps R1 to R6 (clean-up, design foundations, lesson page, first topic, daily study loop, visual learning). R7 and R8 wait for content that needs them.
 - **Constraints:** The first topic still needs its own plan approved before production. No release decision. Static-only architecture unchanged.
+
+### DEC-2026-12-26-003 — Visual redesign from the owner's resource list
+
+- **Date:** 2026-12-26
+- **Decision:** Improve the interface further using the owner's resource list, before the first lesson plan. The part of the list headed "Trivuz" refers to a separate app; the rest applies.
+- **Choices made by Claude, open to change:** One self-hosted heading font under OFL-1.1 (ADR-007 amended; the list names Google Fonts). Lucide icons. Component ideas in the style of shadcn/ui written in plain CSS, so no Tailwind or component library was added. GSAP, React Bits and Fontshare left out because their licences are not on the allowed list.

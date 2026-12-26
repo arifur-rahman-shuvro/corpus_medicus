@@ -9,22 +9,29 @@ import { sections } from '../config/sections';
 import { withBase } from '../core/urls';
 import { demoPages } from '../demo/data';
 
+const tones = ['teal', 'violet', 'blue', 'amber'];
 const catalogue = studyCatalogue(loadContent(join(process.cwd(), 'src/content')).records);
 const pages = { ...Object.fromEntries(Object.entries(demoPages).map(([id, path]) => [id, withBase(path)])), ...catalogue.pages };
 ---
 <Base title="Corpus Medica" current="">
-  <h1>Corpus Medica</h1>
-  <p class="lead">Visualise, understand and connect medicine.</p>
+  <div class="hero">
+    <h1>Corpus Medica</h1>
+    <p>Visualise, understand and connect medicine.</p>
+    <div class="row">
+      <a class="button" href={withBase('demo')}>Try the demo</a>
+      <a class="button ghost" href={withBase('arena')}>Practise</a>
+    </div>
+  </div>
   <div class="notice">
-    <p><strong>Early preview.</strong> The learning tools are ready. There are no medical lessons yet. <a href={withBase('demo')}>Try the learning tools with test data</a>.</p>
+    <p><strong>Early preview.</strong> The learning tools are ready. There are no medical lessons yet. The demo uses test data.</p>
   </div>
   <Today catalogue={catalogue} pages={pages} practise={withBase('arena')} revision={withBase('revision')} client:load />
   <h2>Sections</h2>
-  <ul class="cards">
-    {sections.map((s) => (
+  <ul class="cards sections">
+    {sections.map((s, n) => (
       <li>
         <a href={withBase(s.slug)}>
-          <Icon name={s.slug} />
+          <span class={`chip tone-${tones[n % tones.length]}`}><Icon name={s.slug} /></span>
           <h3>{s.title}</h3>
           <p>{s.summary}</p>
         </a>

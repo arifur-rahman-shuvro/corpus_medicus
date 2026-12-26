@@ -23,7 +23,7 @@ export default function Today({ catalogue, practise, revision, pages }: Props) {
   // If storage is blocked, Home still works; the Revision Center says why.
   if (error || !data) return null;
   return (
-    <section aria-label="Today">
+    <section className="today" aria-label="Today">
       <h2>Today</h2>
       {data.last && (
         <p><a className="continue" href={pages[data.last.targetId]}>Continue: {data.last.title}</a></p>
@@ -32,7 +32,7 @@ export default function Today({ catalogue, practise, revision, pages }: Props) {
         !data.last && <p>Nothing studied on this device yet. <a href={practise}>Try some questions</a>.</p>
       ) : (
         <>
-          <p>Cards due: {data.due.length}. <a href={revision}>Open the Revision Center</a></p>
+          <p className="panel">Cards due: {data.due.length}. <a href={revision}>Open the Revision Center</a></p>
           <Suggestions suggestions={data.suggestions.slice(0, 3)} catalogue={catalogue} practise={practise} revision={revision} change={change} />
         </>
       )}

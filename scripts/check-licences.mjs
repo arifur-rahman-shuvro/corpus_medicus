@@ -14,6 +14,8 @@ for (const [path, pkg] of Object.entries(lock.packages)) {
   const licence = pkg.license ?? 'UNKNOWN';
   const parts = licence.replace(/[()]/g, '').split(/\s+(?:AND|OR)\s+/);
   if (parts.every((p) => allowed.has(p))) continue;
+  // Open Font Licence, for self-hosted font files only (DEC-2026-12-26-003).
+  if (licence === 'OFL-1.1' && name.startsWith('@fontsource')) continue;
   if (licence.includes(' OR ') && parts.some((p) => allowed.has(p))) continue;
   if (parts.every((p) => allowed.has(p) || buildOnly.test(p))) restricted.add(`${name} (${licence})`);
   else bad.push(`${name}: ${licence}`);

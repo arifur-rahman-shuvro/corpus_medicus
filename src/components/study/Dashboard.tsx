@@ -35,10 +35,10 @@ async function saveBackup() {
 
 function Part({ title, count, children }: { title: string; count: number; children: ReactNode }) {
   return (
-    <>
+    <section className="panel">
       <h2>{title}</h2>
       {count === 0 ? <p className="muted">Nothing yet.</p> : children}
-    </>
+    </section>
   );
 }
 
@@ -98,7 +98,11 @@ export default function Dashboard({ questions, pages, titles, concepts, image }:
       {data.backupDue && <p className="notice">You have had unsaved changes for over 30 days. Save a backup below.</p>}
 
       <h2>Revision</h2>
-      <p>Due now: {data.due.length}. Cards: {data.cards.length}. Answers recorded: {data.attempts}.</p>
+      <div className="stats">
+        <p className="stat"><span>Due now</span> <b>{data.due.length}</b></p>
+        <p className="stat"><span>Cards</span> <b>{data.cards.length}</b></p>
+        <p className="stat"><span>Answers recorded</span> <b>{data.attempts}</b></p>
+      </div>
       <Due key={session} due={data.due} questions={questions} image={image} onSaved={() => change(async () => {})} />
       {data.cards.length > 0 && data.due.length === 0 && (
         <p className="muted">Next card due {date(Math.min(...data.cards.map(store.dueAt)))}.</p>

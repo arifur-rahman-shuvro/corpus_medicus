@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.22.0 — 2026-12-26
+
+- New visual design: cards, a heading font, Lucide icons, a Home title band with two actions, coloured section tiles, clearer current-page marker.
+- Answer choices are full-width tap rows. Revision Center and learning space are grouped into panels with number tiles.
+
 ## 0.21.0 — 2026-12-26
 
 - Home offers to continue the last page you studied.

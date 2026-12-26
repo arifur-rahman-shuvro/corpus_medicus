@@ -38,10 +38,14 @@ export default function RevisionCenter({ catalogue, questions, image, practise, 
   return (
     <>
       {error && <p role="alert" className="notice warning">{error}</p>}
+      <section className="panel">
       <h2>Due now: {data.due.length}</h2>
       {data.due.length === 0 && <p className="muted">No cards are due.</p>}
       <Due due={data.due} questions={questions} image={image} onSaved={() => change(async () => {})} />
 
+      </section>
+
+      <section className="panel">
       <h2>Suggested next</h2>
       {data.suggestions.length === 0 ? (
         <p className="muted">Nothing to suggest yet. <a href={practise}>Answer some questions</a> and weak spots will show here.</p>
@@ -49,6 +53,9 @@ export default function RevisionCenter({ catalogue, questions, image, practise, 
         <Suggestions suggestions={data.suggestions} catalogue={catalogue} practise={practise} revision="#main" scope={scope} change={change} />
       )}
 
+      </section>
+
+      <section className="panel">
       <h2>Your concepts</h2>
       {concepts.length === 0 ? (
         <p className="muted">Nothing yet.</p>
@@ -56,6 +63,9 @@ export default function RevisionCenter({ catalogue, questions, image, practise, 
         <ul>{concepts.map(([id, m]) => <li key={id}><strong>{catalogue.concepts[id]}: {m.state}</strong> ({m.reason})</li>)}</ul>
       )}
 
+      </section>
+
+      <section className="panel">
       <h2>Your study path</h2>
       <p className="muted">Saved only on this device. The curriculum choice changes what is suggested first; the other boxes are your own record. Nothing is ever hidden.</p>
       {pathFields.map((field) => (
@@ -82,6 +92,7 @@ export default function RevisionCenter({ catalogue, questions, image, practise, 
         })}>Save study path</button>
         <span aria-live="polite">{saved ? 'Saved on this device.' : ''}</span>
       </div>
+      </section>
     </>
   );
 }
