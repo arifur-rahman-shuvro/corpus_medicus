@@ -7,9 +7,9 @@ const open = async (page: Page) => {
 };
 const map = (page: Page) => page.locator('.graph-map');
 
-test('the map is honest about having no connections', async ({ page }) => {
+test('the map lists the real connections and links the demo', async ({ page }) => {
   await page.goto('/corpus_medicus/graph/');
-  await expect(page.getByText('No connections yet.')).toBeVisible();
+  await expect(page.getByLabel('Start from')).toBeVisible();
   await page.getByRole('link', { name: 'Try the map with demo data' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Demo map');
 });

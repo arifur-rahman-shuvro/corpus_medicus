@@ -6,7 +6,7 @@ test('a case unfolds step by step, never blocks and can restart', async ({ page 
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto('/corpus_medicus/clinical-lab/');
-  await expect(page.getByText('No cases yet.')).toBeVisible();
+  await expect(page.getByRole('link', { name: /The tooth that would not go numb/ })).toBeVisible();
   await page.getByRole('link', { name: 'Try the lab with a demo case' }).click();
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
   await expect(page.getByText('Sam rode over broken glass')).toHaveCount(0);

@@ -212,6 +212,7 @@ h2.kicker { color: var(--primary); }
 /* Lesson page: one column; from 62rem a contents and connections column beside it */
 .topic-main, .topic-study { max-width: var(--measure); min-width: 0; }
 .topic-main h2:not(.kicker) { border-top: 1px solid var(--border-strong); padding-top: var(--s4); }
+.topic-main > img { display: block; max-width: 100%; height: auto; border-radius: .5rem; border: 1px solid var(--border); }
 .crumbs { font-size: var(--t-sm); color: var(--text-muted); }
 .crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .toc ul { list-style: none; padding: 0; margin: 0; }
@@ -359,3 +360,5 @@ h1 + .muted { font-size: var(--t-sm); }
 .sw-soft { background: var(--soft); } .sw-success { background: var(--success); } .sw-warning { background: var(--warning); } .sw-danger { background: var(--danger); } .sw-info { background: var(--info); }
 .skeleton { display: block; height: 1rem; border-radius: .5rem; background: var(--border); margin-bottom: var(--s2); }
 .skeleton.short-line { width: 60%; }
+/* Holds the space so the references below do not jump when the experiment arrives. */
+.lab-loading { min-height: 100vh; }

@@ -1,0 +1,50 @@
+- id: rel.resting-to-graded
+  sourceId: concept.resting-potential
+  targetId: concept.graded-potential
+  type: prerequisite
+  explanation: A graded potential is a change away from the resting potential.
+  referenceIds: [ref.newman-2013]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: rel.graded-to-action
+  sourceId: concept.graded-potential
+  targetId: concept.action-potential
+  type: mechanistic
+  explanation: A graded depolarisation that reaches threshold starts an action potential.
+  referenceIds: [ref.taylor-2020]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: rel.action-to-refractory
+  sourceId: concept.action-potential
+  targetId: concept.refractory-period
+  type: mechanistic
+  explanation: Sodium channel inactivation and potassium outflow leave the membrane refractory.
+  referenceIds: [ref.sonawane-2023]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: rel.refractory-to-saltatory
+  sourceId: concept.refractory-period
+  targetId: concept.saltatory-conduction
+  type: functional
+  explanation: The refractory patch behind the impulse keeps it moving one way.
+  referenceIds: [ref.sonawane-2023]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: rel.block-to-action
+  sourceId: concept.sodium-channel-block
+  targetId: concept.action-potential
+  type: pharmacological
+  explanation: Local anaesthetics block the sodium channels that the action potential needs.
+  referenceIds: [ref.taylor-2020]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27

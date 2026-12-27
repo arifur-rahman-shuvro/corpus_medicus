@@ -10,5 +10,5 @@ export default function Lab({ name }: { name: string }) {
     simulations[name]!().then(setSim, () => setFailed(true));
   }, [name]);
   if (failed) return <p role="alert">The experiment could not be loaded. Check your connection and reload.</p>;
-  return sim ? <SimulationPanel sim={sim} /> : <p>Loading the experiment…</p>;
+  return sim ? <SimulationPanel sim={sim} /> : <p className="lab-loading">Loading the experiment…</p>;
 }

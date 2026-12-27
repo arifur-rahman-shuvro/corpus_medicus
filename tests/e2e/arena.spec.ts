@@ -27,9 +27,9 @@ const stored = (page: Page) =>
       }),
   );
 
-test('the arena is honest about having no questions', async ({ page }) => {
+test('the arena offers a test from the real questions and links the demo', async ({ page }) => {
   await page.goto('/corpus_medicus/arena/');
-  await expect(page.getByText('No questions yet.')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start test' })).toBeVisible();
   await page.getByRole('link', { name: 'Try the arena with demo questions' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Demo arena');
 });

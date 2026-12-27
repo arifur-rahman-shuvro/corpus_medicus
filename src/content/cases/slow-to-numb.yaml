@@ -1,0 +1,54 @@
+id: case.slow-to-numb
+schemaVersion: 1
+version: 1
+status: published
+updated: 2026-12-27
+title: The tooth that would not go numb
+summary: An invented patient with a painful, infected tooth. Work out why the injection is struggling.
+fictional: true
+difficulty: intermediate
+subjectIds: [subject.physiology]
+conceptIds: [concept.sodium-channel-block, concept.action-potential]
+objectiveIds: [objective.action-potential-06]
+referenceIds: [ref.taylor-2020, ref.catterall-2023]
+uncertainty: Poor numbing has several possible causes, including where the injection was placed and how much time was allowed. Acidity is one part of the explanation, not always the whole.
+steps:
+  - id: presentation
+    kind: presentation
+    information:
+      - Rafi, an invented patient, has a throbbing tooth with swelling and redness in the gum around it.
+  - id: history
+    kind: history
+    information:
+      - A local anaesthetic was injected into the swollen gum several minutes ago. Rafi still feels sharp pain when the area is touched.
+    decision:
+      question: What does a local anaesthetic have to do before it can stop pain signals?
+      options:
+        - { id: enter, text: 'Cross the nerve membrane and block sodium channels from inside', correct: true, feedback: 'The uncharged form crosses; the charged form then blocks the channel.' }
+        - { id: pump, text: 'Switch off the sodium–potassium pump', correct: false, feedback: 'The pump is not its target.' }
+        - { id: coat, text: 'Coat the outside of the myelin', correct: false, feedback: 'It has to reach the channel itself.' }
+  - id: examination
+    kind: examination
+    information:
+      - The gum is hot, red and tender, with a collection of pus.
+    decision:
+      question: Why can this tissue weaken the anaesthetic?
+      options:
+        - { id: acid, text: 'It is more acidic, so more of the drug is charged and cannot cross the membrane', correct: true, feedback: 'Less uncharged drug means less gets into the nerve.' }
+        - { id: cold, text: 'It is colder, so sodium channels stay open', correct: false, feedback: 'Inflamed tissue is warm, and this is not the mechanism.' }
+        - { id: thick, text: 'The nerve has grown extra myelin', correct: false, feedback: 'Infection does not add myelin.' }
+  - id: reasoning
+    kind: reasoning
+    information:
+      - Later, with numbing in place, Rafi says the sharp pain has gone but he can still feel pressure.
+    decision:
+      question: What fits this best?
+      options:
+        - { id: order, text: 'Thin pain fibres are blocked more easily than some larger fibres', correct: true, feedback: 'Fibre types differ in how easily they are blocked.' }
+        - { id: fail, text: 'The drug has had no effect at all', correct: false, feedback: 'The loss of sharp pain shows that it has.' }
+        - { id: brain, text: 'The drug is acting on the brain instead of the nerve', correct: false, feedback: 'A local injection acts on the nerve nearby.' }
+  - id: feedback
+    kind: feedback
+    information:
+      - 'The thread: pain needs action potentials, action potentials need sodium channels, and the drug must get inside the nerve to block them.'
+      - This case teaches the mechanism only. It is not advice on treating a dental infection.

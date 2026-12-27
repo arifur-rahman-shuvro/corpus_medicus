@@ -1,0 +1,89 @@
+- id: ref.taylor-2020
+  schemaVersion: 1
+  type: article
+  title: 'Basic pharmacology of local anaesthetics'
+  authors: [A Taylor, G McLeod]
+  year: 2020
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7808030/
+  accessDate: 2026-12-27
+  doi: 10.1016/j.bjae.2019.10.002
+- id: ref.sonawane-2023
+  schemaVersion: 1
+  type: article
+  title: '“Knowing It Before Blocking It,” the ABCD of the peripheral nerves: part A (nerve anatomy and physiology)'
+  authors: [K Sonawane, H Dixit, A Jayaraj, N Thota, C Sekar]
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10416754/
+  accessDate: 2026-12-27
+  doi: 10.7759/cureus.41771
+- id: ref.catterall-2023
+  schemaVersion: 1
+  type: article
+  title: 'Voltage gated sodium and calcium channels: discovery, structure, function, and pharmacology'
+  authors: [W A Catterall]
+  year: 2023
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC10761118/
+  accessDate: 2026-12-27
+  doi: 10.1080/19336950.2023.2281714
+- id: ref.seidl-2013
+  schemaVersion: 1
+  type: article
+  title: 'Regulation of conduction time along axons'
+  authors: [A H Seidl]
+  year: 2013
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3849146/
+  accessDate: 2026-12-27
+  doi: 10.1016/j.neuroscience.2013.06.047
+- id: ref.newman-2013
+  schemaVersion: 1
+  type: article
+  title: 'MetaNeuron: a free neuron simulation program for teaching cellular neurophysiology'
+  authors: [M H Newman, E A Newman]
+  year: 2013
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3852865/
+  accessDate: 2026-12-27
+- id: ref.armstrong-2003
+  schemaVersion: 1
+  type: article
+  title: 'The Na/K pump, Cl ion, and osmotic stabilization of cells'
+  authors: [C M Armstrong]
+  year: 2003
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC156359/
+  accessDate: 2026-12-27
+  doi: 10.1073/pnas.0931278100
+- id: ref.hodgkin-huxley-1952
+  schemaVersion: 1
+  type: article
+  title: 'A quantitative description of membrane current and its application to conduction and excitation in nerve'
+  authors: [A L Hodgkin, A F Huxley]
+  year: 1952
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/
+  accessDate: 2026-12-27
+  doi: 10.1113/jphysiol.1952.sp004764
+- id: ref.bonzanni-2020
+  schemaVersion: 1
+  type: article
+  title: 'Defined extracellular ionic solutions to study and manipulate the cellular resting membrane potential'
+  authors: [M Bonzanni, S L Payne, M Adelfio, D L Kaplan, M Levin, M J Oudin]
+  year: 2020
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6994931/
+  accessDate: 2026-12-27
+  doi: 10.1242/bio.048553
+- id: ref.naudin-2022
+  schemaVersion: 1
+  type: article
+  title: 'Systematic generation of biophysically detailed models with generalization capability for non-spiking neurons'
+  authors: [L Naudin, J L Jiménez Laredo, Q Liu, N Corson]
+  year: 2022
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9106219/
+  accessDate: 2026-12-27
+  doi: 10.1371/journal.pone.0268380
+- id: ref.ramon-1979
+  schemaVersion: 1
+  type: article
+  title: 'Propagation of action potentials in squid giant axons. Repetitive firing at regions of membrane inhomogeneities'
+  authors: [F Ramón, J W Moore]
+  year: 1979
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2215186/
+  accessDate: 2026-12-27
+  doi: 10.1085/jgp.73.5.595

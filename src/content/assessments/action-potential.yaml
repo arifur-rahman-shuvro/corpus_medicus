@@ -1,0 +1,207 @@
+- id: q.action-potential-01
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: single-best-answer
+  difficulty: beginner
+  objectiveIds: [objective.action-potential-01]
+  conceptIds: [concept.resting-potential]
+  referenceIds: [ref.armstrong-2003, ref.sonawane-2023]
+  stem: 'Why is the inside of a resting nerve cell negative?'
+  explanation: 'The resting membrane is far more permeable to potassium than to sodium, so potassium leaking out leaves the inside negative.'
+  options:
+    - { id: k, text: 'Potassium leaks out more readily than sodium leaks in' }
+    - { id: na, text: 'Sodium channels are open at rest' }
+    - { id: pump, text: 'The pump moves more negative than positive ions in' }
+    - { id: cl, text: 'Sodium is pumped into the cell' }
+  answer: k
+- id: q.action-potential-02
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: single-best-answer
+  difficulty: beginner
+  objectiveIds: [objective.action-potential-03]
+  conceptIds: [concept.action-potential]
+  referenceIds: [ref.taylor-2020]
+  stem: 'Which event produces the upstroke of a nerve action potential?'
+  explanation: 'Opening of voltage-gated sodium channels lets sodium flow in, which depolarises the membrane further.'
+  options:
+    - { id: nai, text: 'Sodium entering through voltage-gated channels' }
+    - { id: ko, text: 'Potassium leaving through voltage-gated channels' }
+    - { id: pump, text: 'Faster working of the sodium–potassium pump' }
+    - { id: nao, text: 'Sodium leaving through leak channels' }
+  answer: nai
+- id: q.action-potential-03
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: pathway-ordering
+  difficulty: intermediate
+  objectiveIds: [objective.action-potential-03]
+  conceptIds: [concept.action-potential]
+  referenceIds: [ref.taylor-2020, ref.sonawane-2023]
+  stem: 'Put these events in order.'
+  explanation: 'Threshold, sodium entry, sodium inactivation with potassium exit, then a brief dip below rest.'
+  items:
+    - { id: thr, text: 'A stimulus depolarises the membrane to threshold' }
+    - { id: na, text: 'Sodium channels open and sodium rushes in' }
+    - { id: k, text: 'Sodium channels inactivate and potassium leaves' }
+    - { id: hyp, text: 'The voltage dips below the resting value' }
+- id: q.action-potential-04
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: single-best-answer
+  difficulty: intermediate
+  objectiveIds: [objective.action-potential-04]
+  conceptIds: [concept.refractory-period]
+  referenceIds: [ref.sonawane-2023]
+  stem: 'During the absolute refractory period, what does a very strong second stimulus do?'
+  explanation: 'No stimulus can start a new action potential then, because sodium channels are inactivated.'
+  options:
+    - { id: none, text: 'Produces no new action potential' }
+    - { id: big, text: 'Produces a taller action potential' }
+    - { id: small, text: 'Produces a smaller action potential at once' }
+    - { id: long, text: 'Makes the first one travel backwards' }
+  answer: none
+- id: q.action-potential-05
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: single-best-answer
+  difficulty: beginner
+  objectiveIds: [objective.action-potential-05]
+  conceptIds: [concept.saltatory-conduction]
+  referenceIds: [ref.seidl-2013]
+  stem: 'In a myelinated axon, where is the action potential regenerated?'
+  explanation: 'Voltage-gated sodium channels are concentrated at the nodes of Ranvier.'
+  options:
+    - { id: node, text: 'At the nodes of Ranvier' }
+    - { id: under, text: 'Evenly under the myelin' }
+    - { id: glia, text: 'Inside the Schwann cell' }
+    - { id: end, text: 'Only at the two ends of the axon' }
+  answer: node
+- id: q.action-potential-06
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: mcq
+  difficulty: intermediate
+  objectiveIds: [objective.action-potential-02]
+  conceptIds: [concept.graded-potential]
+  referenceIds: [ref.naudin-2022, ref.newman-2013, ref.sonawane-2023]
+  stem: 'Graded potentials and action potentials. Mark each statement true or false.'
+  explanation: 'Graded potentials vary in size and fade with distance; action potentials are all or none and are renewed along the axon.'
+  statements:
+    - { id: a, text: 'A graded potential loses size as it spreads', answer: true }
+    - { id: b, text: 'A stronger stimulus gives a taller action potential', answer: false }
+    - { id: c, text: 'Graded potentials arriving close together can add up', answer: true }
+    - { id: d, text: 'An action potential fades away halfway along a healthy axon', answer: false }
+- id: q.action-potential-07
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: clinical-vignette
+  difficulty: intermediate
+  objectiveIds: [objective.action-potential-06]
+  conceptIds: [concept.sodium-channel-block]
+  referenceIds: [ref.taylor-2020]
+  stem: 'A local anaesthetic is injected next to an abscess and works poorly. What is the best explanation?'
+  explanation: 'Acidic inflamed tissue leaves more drug in the charged form, which crosses the nerve membrane poorly.'
+  options:
+    - { id: acid, text: 'Acidic tissue keeps more drug charged, so less enters the nerve' }
+    - { id: k, text: 'Infection turns sodium channels into potassium channels' }
+    - { id: myelin, text: 'The abscess adds myelin to the nerve' }
+    - { id: pump, text: 'The drug needs the sodium pump, which is switched off' }
+  answer: acid
+- id: q.action-potential-08
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: single-best-answer
+  difficulty: intermediate
+  objectiveIds: [objective.action-potential-06]
+  conceptIds: [concept.action-potential]
+  referenceIds: [ref.ramon-1979]
+  stem: 'In a model axon, most voltage-gated potassium channels are blocked. What happens to the action potential?'
+  explanation: 'Repolarisation depends partly on potassium leaving, so with those channels blocked the spike lasts longer.'
+  options:
+    - { id: long, text: 'It lasts longer' }
+    - { id: short, text: 'It becomes shorter' }
+    - { id: none, text: 'It cannot start' }
+    - { id: rest, text: 'The upstroke is lost but the fall is unchanged' }
+  answer: long
+- id: q.action-potential-09
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: flashcard
+  difficulty: beginner
+  objectiveIds: [objective.action-potential-01]
+  conceptIds: [concept.resting-potential]
+  referenceIds: [ref.taylor-2020]
+  stem: 'Typical resting potential of a nerve cell?'
+  back: 'About −70 mV'
+  explanation: 'Inside negative.'
+- id: q.action-potential-10
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: flashcard
+  difficulty: beginner
+  objectiveIds: [objective.action-potential-04]
+  conceptIds: [concept.action-potential]
+  referenceIds: [ref.taylor-2020]
+  stem: 'Usual teaching value for threshold?'
+  back: 'About −55 mV'
+  explanation: 'It varies between neurons and conditions.'
+- id: q.action-potential-11
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: flashcard
+  difficulty: beginner
+  objectiveIds: [objective.action-potential-03]
+  conceptIds: [concept.action-potential]
+  referenceIds: [ref.taylor-2020]
+  stem: 'Three states of the voltage-gated sodium channel?'
+  back: 'Resting, open, inactivated'
+  explanation: 'Inactivated channels must recover before they can open again.'
+- id: q.action-potential-12
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: flashcard
+  difficulty: beginner
+  objectiveIds: [objective.action-potential-05]
+  conceptIds: [concept.saltatory-conduction]
+  referenceIds: [ref.seidl-2013]
+  stem: 'Which cells make myelin?'
+  back: 'Oligodendrocytes (central) and Schwann cells (peripheral)'
+  explanation: 'Central means brain and spinal cord.'
+- id: q.action-potential-13
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+  format: flashcard
+  difficulty: beginner
+  objectiveIds: [objective.action-potential-06]
+  conceptIds: [concept.sodium-channel-block]
+  referenceIds: [ref.taylor-2020]
+  stem: 'What do local anaesthetics block?'
+  back: 'Voltage-gated sodium channels'
+  explanation: 'They bind from the inner side.'

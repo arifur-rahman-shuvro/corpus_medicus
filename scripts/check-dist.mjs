@@ -34,7 +34,9 @@ for (const file of files.filter((f) => f.endsWith('.html'))) {
     if (!policy?.includes(`sha256-${hash}`)) errors.push(`${name}: inline ${tag} without a policy hash`);
   }
   if (/<[^>]+\sstyle="/i.test(html)) errors.push(`${name}: style attribute`);
-  for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+  // A plain link may cite an outside source; anything the page loads must still be our own.
+  const loaded = html.replace(/<a\s[^>]*?href="https:\/\/[^"]*"[^>]*>/g, '<a>');
+  for (const [, url] of loaded.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     if (url.startsWith('#')) continue;
     if (!url.startsWith(base)) errors.push(`${name}: link outside base path: ${url}`);
     else if (!existsSync(toFile(url.split(/[?#]/)[0]))) errors.push(`${name}: broken link: ${url}`);

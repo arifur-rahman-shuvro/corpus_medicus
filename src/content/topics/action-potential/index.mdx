@@ -1,0 +1,98 @@
+import Diagram from '../../../components/visual/Diagram';
+import LineChart from '../../../components/visual/LineChart';
+import Steps from '../../../components/visual/Steps';
+import Timeline from '../../../components/visual/Timeline.astro';
+import { conduction, membrane, phases, refractory, strong, weak } from '../../../lessons/action-potential';
+import { withBase } from '../../../core/urls';
+
+## The resting potential
+
+A cell that is not signalling still holds a voltage across its membrane, inside negative. In nerve cells it is usually quoted as about −70 mV.<Cite ref="ref.taylor-2020" /><Cite ref="ref.sonawane-2023" />
+
+Two things set it: the concentration gradients of the ions, and how easily each ion can cross.<Cite ref="ref.bonzanni-2020" />
+
+- Potassium is high inside and sodium is high outside.<Cite ref="ref.sonawane-2023" />
+- At rest the membrane lets potassium through far more readily than sodium. One model of a resting cell uses a sodium permeability one fiftieth that of potassium.<Cite ref="ref.armstrong-2003" />
+- So potassium leaks out, the inside becomes negative, and the voltage settles towards the potassium end of the range.
+- The sodium–potassium pump moves three sodium ions out for every two potassium ions in. It keeps the gradients; its own direct share of the voltage is small.<Cite ref="ref.armstrong-2003" />
+
+<Diagram client:idle model={{ ...membrane, image: withBase('images/topics/neuron-membrane.svg') }} />
+
+<Check ids={['q.action-potential-01']} />
+
+## Graded potentials and threshold
+
+An input first produces a **graded potential**: a local change whose size depends on the stimulus.<Cite ref="ref.naudin-2022" /> It loses size as it spreads, and inputs arriving close together can add up.<Cite ref="ref.newman-2013" />
+
+If the membrane is depolarised to **threshold**, about −55 mV in the usual teaching value, an **action potential** starts.<Cite ref="ref.taylor-2020" /> Threshold is not a fixed number: it shifts with the channels present, recent activity and temperature.<Cite ref="ref.newman-2013" />
+
+The two graphs below come from the Hodgkin–Huxley equations for a squid axon,<Cite ref="ref.hodgkin-huxley-1952" /> so their voltages differ from the human teaching values above. Compare their shapes.
+
+<LineChart title="A weak stimulus: a small bump that dies away" xLabel="Time (ms)" yLabel="Voltage (mV)" series={weak} yRange={[-80, 60]} />
+
+<LineChart title="A stronger stimulus: an action potential" xLabel="Time (ms)" yLabel="Voltage (mV)" series={strong} yRange={[-80, 60]} />
+
+The action potential is **all or none**. Once threshold is passed, a stronger stimulus does not make a bigger spike.<Cite ref="ref.sonawane-2023" /> A nerve signals a stronger input mainly by firing more often.
+
+<Callout kind="pearl">
+Try it yourself: <a href={withBase('science-lab/action-potential')}>make the model nerve fire</a>. Predict what will happen before you move each control.
+</Callout>
+
+## Phases and channels
+
+Voltage-gated sodium channels have three working states: resting (closed but ready), open and inactivated.<Cite ref="ref.taylor-2020" /> Depolarisation moves charged segments of the channel, which opens it; within a few milliseconds a part of the protein shuts the channel from inside.<Cite ref="ref.catterall-2023" />
+
+<Steps client:idle title="The action potential step by step" steps={phases} />
+
+<Check ids={['q.action-potential-02', 'q.action-potential-03']} />
+
+## Refractory periods
+
+<Timeline title="After the spike starts (typical nerve fibre)" events={refractory} />
+
+These timings are approximate.<Cite ref="ref.sonawane-2023" /> The refractory period limits how often a fibre can fire.
+
+<Check ids={['q.action-potential-04']} />
+
+## Conduction along the axon
+
+<img src={withBase('images/topics/myelinated-axon.svg')} alt="An axon wrapped in myelin, with the impulse jumping from one gap to the next." width="600" height="190" loading="lazy" />
+
+Myelin is made by glial cells: oligodendrocytes in the brain and spinal cord, Schwann cells in peripheral nerves. Sodium channels are crowded into the gaps, the **nodes of Ranvier**.<Cite ref="ref.seidl-2013" />
+
+<Steps client:idle title="How the impulse travels" steps={conduction} />
+
+Speed also depends on axon diameter, myelin thickness and the distance between nodes.<Cite ref="ref.seidl-2013" /> The fastest nerve fibres conduct at up to about 120 m/s.<Cite ref="ref.sonawane-2023" />
+
+<Check ids={['q.action-potential-05']} />
+
+## Blocking the channels
+
+**Local anaesthetics** block voltage-gated sodium channels. The uncharged form crosses the membrane; inside, the charged form binds in the channel, reversibly and more strongly as the concentration rises.<Cite ref="ref.taylor-2020" /> They act more on nerves that are firing rapidly, because open channels give the drug a way in.<Cite ref="ref.catterall-2023" />
+
+As the dose at the nerve rises, the spike becomes smaller, threshold rises and conduction slows, until it fails.<Cite ref="ref.taylor-2020" />
+
+- Inflamed or infected tissue is more acidic, so more of the drug is charged and less gets into the nerve. The block is weaker.<Cite ref="ref.taylor-2020" />
+- Fibres differ in how easily they are blocked. Thin myelinated (Aδ) pain fibres are blocked early, while large motor fibres need more. Sources disagree about where the thinnest unmyelinated (C) fibres come in the order.<Cite ref="ref.taylor-2020" /><Cite ref="ref.sonawane-2023" />
+
+**Blocking potassium channels** instead slows repolarisation, so the action potential lasts longer, as tetraethylammonium (TEA) does in squid axons.<Cite ref="ref.ramon-1979" /> The model nerve experiment shows the same effect.
+
+<Callout kind="note">
+Now try the invented patient case: <a href={withBase('clinical-lab/slow-to-numb')}>the tooth that would not go numb</a>.
+</Callout>
+
+<Check ids={['q.action-potential-07']} />
+
+## Common mistakes
+
+<Callout kind="mistake">
+The pump does not cause the spike. The upstroke and fall come from sodium entering and potassium leaving through channels.<Cite ref="ref.sonawane-2023" /> The pump keeps those gradients up over time.<Cite ref="ref.armstrong-2003" />
+</Callout>
+
+<Callout kind="mistake">
+One action potential does not use up the gradients. Only a tiny share of the ions cross each time.
+</Callout>
+
+<Callout kind="mistake">
+A stronger stimulus does not give a taller action potential. It can make the fibre fire more often.
+</Callout>

@@ -113,3 +113,9 @@ Likelihood and impact: H, M, L.
 - Other sites under the same github.io address share this app's browser storage.
 - The site cannot forbid being framed by another page on GitHub Pages.
 - No independent security test has been done.
+
+## Action potential lesson (2026-12-27)
+
+- Not reviewed by a person with medical training. Source checks used extracts of the articles, not full-text reading.
+- The experiment models a squid axon, not a human nerve.
+- No licence was confirmed for several cited articles; only facts are used, in new wording.

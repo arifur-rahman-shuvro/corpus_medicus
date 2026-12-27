@@ -170,3 +170,9 @@ Record material owner decisions here. Include date, decision, scope, rationale, 
 - **Date:** 2026-12-26
 - **Decision:** The owner supplied a master build directive and a "think beyond the plan" addendum: audit, then continue through phases without approval for each step, keeping static-only, offline-first architecture and existing user data.
 - **Unchanged:** A medical topic still needs its plan approved before production.
+
+### DEC-2026-12-27-001 — Action potential lesson
+
+- **Date:** 2026-12-27
+- **Decision:** The owner approved the topic plan and asked for the build. Owner's words, in chat: "Approved, build now".
+- **Choice made by Claude, open to change:** peer-reviewed articles replace OpenStax as the source.
