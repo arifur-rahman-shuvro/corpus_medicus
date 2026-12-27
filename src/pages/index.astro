@@ -23,7 +23,7 @@ const pages = { ...Object.fromEntries(Object.entries(demoPages).map(([id, path])
     </div>
   </div>
   <div class="notice">
-    <p><strong>Early preview.</strong> The learning tools are ready. There are no medical lessons yet. The demo uses test data.</p>
+    <p><strong>Early preview.</strong> The first medical lesson is <a href={withBase('topics/action-potential/')}>the action potential</a>. More are to come. The demo uses test data.</p>
   </div>
   <Today catalogue={catalogue} pages={pages} practise={withBase('arena')} revision={withBase('revision')} client:load />
   <h2>Sections</h2>

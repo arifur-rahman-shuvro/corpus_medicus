@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('the lab is honest about having no experiments and links the demos', async ({ page }) => {
+test('the lab lists the real experiment and links the demos', async ({ page }) => {
   await page.goto('/corpus_medicus/science-lab/');
-  await expect(page.getByText('No experiments yet.')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Make a nerve fire/ })).toBeVisible();
   await page.getByRole('link', { name: 'A swinging pendulum' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Demo pendulum');
 });

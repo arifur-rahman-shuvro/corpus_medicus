@@ -1,0 +1,28 @@
+- id: asset.neuron-membrane
+  schemaVersion: 1
+  path: images/topics/neuron-membrane.svg
+  format: svg
+  kind: diagram
+  objectiveIds: [objective.action-potential-01, objective.action-potential-03]
+  priority: essential
+  source: drawn for this lesson (schematic, not to scale)
+  licence: own-work
+  attribution: Corpus Medicus
+  alt: A nerve cell membrane with a potassium leak channel, a voltage-gated sodium channel, a voltage-gated potassium channel and the sodium-potassium pump.
+  bytes: 1261
+  usedBy: [topic.action-potential]
+  lifecycle: integrated
+- id: asset.myelinated-axon
+  schemaVersion: 1
+  path: images/topics/myelinated-axon.svg
+  format: svg
+  kind: diagram
+  objectiveIds: [objective.action-potential-05]
+  priority: essential
+  source: drawn for this lesson (schematic, not to scale)
+  licence: own-work
+  attribution: Corpus Medicus
+  alt: An axon wrapped in myelin, with the impulse jumping from one gap to the next.
+  bytes: 1392
+  usedBy: [topic.action-potential]
+  lifecycle: integrated

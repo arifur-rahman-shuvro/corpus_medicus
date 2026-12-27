@@ -1,0 +1,32 @@
+id: topic.action-potential
+schemaVersion: 1
+version: 1
+status: published
+updated: 2026-12-27
+title: The action potential
+difficulty: intermediate
+subjectIds: [subject.physiology]
+conceptIds:
+  - concept.resting-potential
+  - concept.graded-potential
+  - concept.action-potential
+  - concept.refractory-period
+  - concept.saltatory-conduction
+  - concept.sodium-channel-block
+objectives:
+  - { id: objective.action-potential-01, text: 'Explain the resting potential from ion gradients and membrane permeability.' }
+  - { id: objective.action-potential-02, text: 'Tell a graded potential apart from an action potential.' }
+  - { id: objective.action-potential-03, text: 'Describe each phase of the action potential and the channels behind it.' }
+  - { id: objective.action-potential-04, text: 'Explain threshold, the all-or-none rule and the refractory periods.' }
+  - { id: objective.action-potential-05, text: 'Compare conduction in myelinated and unmyelinated axons.' }
+  - { id: objective.action-potential-06, text: 'Predict what blocking sodium or potassium channels does, including how local anaesthetics work.' }
+sections: [objectives, foundations, mechanisms, visuals, clinical, assessment, misconceptions, references]
+keyPoints:
+  - At rest the inside is negative (about −70 mV), mainly because the membrane leaks potassium far more than sodium.
+  - A graded potential varies in size and fades; an action potential is all or none and is renewed along the axon.
+  - Voltage-gated sodium channels cause the upstroke; their inactivation and potassium outflow cause the fall.
+  - In the absolute refractory period no stimulus works; in the relative period a stronger one does.
+  - Myelin lets the impulse jump between nodes, which is much faster.
+  - Local anaesthetics block voltage-gated sodium channels from inside the cell.
+referenceIds: [ref.taylor-2020, ref.sonawane-2023, ref.catterall-2023, ref.seidl-2013, ref.newman-2013, ref.armstrong-2003, ref.bonzanni-2020, ref.hodgkin-huxley-1952, ref.naudin-2022, ref.ramon-1979]
+assetIds: [asset.neuron-membrane, asset.myelinated-axon]

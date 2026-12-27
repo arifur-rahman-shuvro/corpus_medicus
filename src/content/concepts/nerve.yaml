@@ -1,0 +1,54 @@
+- id: concept.resting-potential
+  name: Resting membrane potential
+  definition: The voltage across a cell membrane when the cell is not signalling, with the inside negative.
+  difficulty: beginner
+  aliases: [resting potential, RMP]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: concept.graded-potential
+  name: Graded potential
+  definition: A local voltage change whose size depends on the stimulus and which fades with distance.
+  difficulty: beginner
+  aliases: [local potential]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: concept.action-potential
+  name: Action potential
+  definition: A brief, self-renewing reversal of membrane voltage that travels along an excitable cell.
+  difficulty: intermediate
+  aliases: [nerve impulse, spike]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: concept.refractory-period
+  name: Refractory period
+  definition: The time after an action potential when another one is impossible or needs a stronger stimulus.
+  difficulty: intermediate
+  aliases: [absolute refractory period, relative refractory period]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: concept.saltatory-conduction
+  name: Saltatory conduction
+  definition: Conduction in which the action potential is renewed only at the gaps in the myelin sheath.
+  difficulty: intermediate
+  aliases: [myelinated conduction, nodes of Ranvier]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27
+- id: concept.sodium-channel-block
+  name: Sodium channel block
+  definition: Stopping voltage-gated sodium channels from passing ions, as local anaesthetics do.
+  difficulty: intermediate
+  aliases: [local anaesthetic block]
+  schemaVersion: 1
+  version: 1
+  status: published
+  updated: 2026-12-27

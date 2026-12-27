@@ -91,6 +91,8 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
   const { dragged, handlers } = usePanZoom(model, setView, step);
   // Markers and outlines keep the same size on screen at any zoom.
   const scale = 1 / view.zoom;
+  // Numbers stay readable when a wide picture is shrunk to fit a phone.
+  const lettering = scale * Math.max(1, model.width / 320);
 
   return (
     <figure className="diagram">
@@ -118,7 +120,7 @@ export default function Diagram({ model, alternate, focus, onSelect }: Props) {
               </g>
             ))}
             {parts.map((p, i) => (
-              <text key={p.id} transform={`translate(${p.at[0]} ${p.at[1]}) scale(${scale})`} aria-hidden="true">{i + 1}</text>
+              <text key={p.id} transform={`translate(${p.at[0]} ${p.at[1]}) scale(${lettering})`} aria-hidden="true">{i + 1}</text>
             ))}
           </svg>
           {view.zoom > 1 && <PanButtons size={model} setView={setView} />}

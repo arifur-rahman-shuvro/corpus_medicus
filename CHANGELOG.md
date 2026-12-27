@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.24.0 — 2026-12-27
+
+- First medical lesson: the action potential, with a membrane diagram, graphs, step-throughs, a timeline, 13 questions and flashcards, a model nerve experiment (Hodgkin–Huxley equations), an invented clinical case and concept links.
+- Diagram numbers stay readable on wide pictures; reference lists have a full stop before the title.
+
 ## 0.23.0 — 2026-12-26
 
 - New app shell: menu grouped by Learn, Practise, Retain, Explore and My space, collapsible on wide screens; top bar with Quick find (Ctrl or Command + K), theme switch and offline mark.

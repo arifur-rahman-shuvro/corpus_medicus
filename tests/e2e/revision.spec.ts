@@ -9,10 +9,10 @@ const suggested = (page: Page, title: string) => page.getByRole('link', { name: 
 
 test('a new learner gets an honest start on Home and in the Revision Center', async ({ page }) => {
   await open(page, '');
-  await expect(page.getByText('Nothing studied on this device yet.')).toBeVisible();
+  await expect(page.getByText('This fills in as you study.')).toBeVisible();
   await open(page, 'revision/');
   await expect(page.getByRole('heading', { name: 'Due now: 0' })).toBeVisible();
-  await expect(page.getByText('Nothing to suggest yet.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'The action potential', exact: true }).first()).toBeVisible();
   await expect(page.getByText('No curriculum has been added yet.')).toBeVisible();
 });
 

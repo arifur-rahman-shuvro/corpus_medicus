@@ -6,9 +6,10 @@ const open = async (page: Page, path: string) => {
   await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
 };
 
-test('the library is honest about having no subjects', async ({ page }) => {
+test('the library lists the real subject and its lesson, and links the demo', async ({ page }) => {
   await open(page, 'subjects/');
-  await expect(page.getByText('No subjects yet.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Physiology' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'The action potential' })).toBeVisible();
   await page.getByRole('link', { name: 'Try the library with demo data' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Demo library');
 });

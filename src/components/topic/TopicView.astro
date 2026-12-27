@@ -78,8 +78,8 @@ Astro.locals.questions = questions;
   <ol class="references">
     {references.map((r) => (
       <li id={r.id}>
-        {[r.authors?.join(', ') || r.organisation, r.year].filter(Boolean).join(', ')}
-        {r.url ? <><a href={r.url} rel="noopener noreferrer">{r.title}</a><span class="muted"> (online)</span></> : <span> {r.title}</span>}
+        {[r.authors?.join(', ') || r.organisation, r.year].filter(Boolean).join(', ')}.{' '}
+        {r.url ? <><a href={r.url} rel="noopener noreferrer">{r.title}</a><span class="muted"> (online)</span></> : <span>{r.title}</span>}
         {r.accessDate && <span class="muted"> (accessed {r.accessDate})</span>}
       </li>
     ))}

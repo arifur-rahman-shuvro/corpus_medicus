@@ -1,6 +1,6 @@
 # Topic plan: The action potential (proposal)
 
-**Status:** Requested by the owner on 2026-12-27. Awaiting approval of this outline (workflow stage 3). No lesson content has been written.
+**Status:** Approved by the owner on 2026-12-27 (DEC-2026-12-27-001) and built in 0.24.0.
 
 ## Scope
 
@@ -41,12 +41,8 @@ Also: about 12 questions and flashcards in total, and concept links in the Knowl
 
 ## Sources
 
-- OpenStax, *Anatomy and Physiology 2e*, nervous tissue chapter, action potential section. The book is published under CC BY 4.0. Text will be written afresh and cited.
-- Optional: a physiology textbook or lecture notes from the owner, to check facts.
+Peer-reviewed articles, listed in `src/content/references/action-potential.yaml`; text written afresh.
 
-Voltages and timings differ between sources and cells; the lesson will say which source each number comes from.
+Changed from the proposal: OpenStax is not used. Its page states two different licences and asks not to be fed to AI tools without permission. StatPearls pages could not be opened (bot check), so they are not used either.
 
-## What the owner decides
-
-1. Approve this outline, or say what to add or remove.
-2. Allow research from open sources, or supply pages or notes.
+Voltages and timings differ between sources and cells. The experiment uses squid axon constants, and the lesson says so.

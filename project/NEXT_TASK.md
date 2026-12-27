@@ -7,4 +7,4 @@
 
 ## Also waiting on the owner
 
-The first medical topic is the action potential (requested 2026-12-27): approve [the plan](topics/ACTION_POTENTIAL_PLAN.md) and allow open-source research or supply material. Once approved it comes before phase 4. The cardiac cycle plan is parked. Release decision (Phase 9, `docs/release/RELEASE.md`).
+Look over the action potential lesson on the live site and report anything wrong or unclear; fixes to it come before phase 4. The cardiac cycle plan is parked (its source list names OpenStax and must be revised before any build). Release decision (Phase 9, `docs/release/RELEASE.md`).

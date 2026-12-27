@@ -39,7 +39,7 @@ test.describe('narrow screen and large text', () => {
       const small = await page.evaluate(() =>
         [...document.querySelectorAll('button, select, input, summary, textarea, a')].flatMap((e) => {
           // Links inside a sentence are exempt.
-          if (!e.getBoundingClientRect().width || e.closest('p, .unseen') || e.matches('.skip, li:not(.links > li) > a')) return [];
+          if (!e.getBoundingClientRect().width || e.closest('p, .unseen, sup.cite, .cite') || e.matches('.skip, li:not(.links > li) > a')) return [];
           const box = e.matches('[type=checkbox], [type=radio]') ? (e.closest('label') ?? e).getBoundingClientRect() : e.getBoundingClientRect();
           return box.height < 43.5 || box.width < 23.5 ? [`${e.tagName} ${e.textContent!.trim()}`] : [];
         }),
